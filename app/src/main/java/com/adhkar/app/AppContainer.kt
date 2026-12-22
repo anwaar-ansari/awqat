@@ -5,6 +5,8 @@ import androidx.room.Room
 import com.adhkar.app.core.db.AdhkarDatabase
 import com.adhkar.app.core.db.seed.SeedLoader
 import com.adhkar.app.core.prayer.PrayerProviderFactory
+import com.adhkar.app.core.reminders.ReminderPlanner
+import com.adhkar.app.core.reminders.ReminderScheduler
 import com.adhkar.app.core.settings.SettingsRepository
 import com.adhkar.app.core.timeline.WindowEngine
 import com.adhkar.app.data.AdhkarRepository
@@ -24,6 +26,7 @@ class AppContainer(context: Context) {
 
     val database: AdhkarDatabase =
         Room.databaseBuilder(context, AdhkarDatabase::class.java, AdhkarDatabase.NAME)
+            .addMigrations(AdhkarDatabase.MIGRATION_1_2)
             .build()
 
     val settingsRepository = SettingsRepository(context)
@@ -31,6 +34,13 @@ class AppContainer(context: Context) {
 
     val windowEngine = WindowEngine()
     val prayerProviderFactory = PrayerProviderFactory()
+    val reminderPlanner = ReminderPlanner(windowEngine)
+    val reminderScheduler = ReminderScheduler(
+        context.applicationContext,
+        settingsRepository,
+        reminderPlanner,
+        prayerProviderFactory,
+    )
 
     val includeUnverified = BuildConfig.DEBUG
     val adhkarRepository = AdhkarRepository(database.adhkarDao(), includeUnverified)

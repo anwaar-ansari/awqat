@@ -23,4 +23,6 @@ data class AdhkarEntry(
     val audioPath: String?,
     val verified: Boolean,
     val sortOrder: Int,
+    /** Beginner-friendly short set (Essential reading mode); editorial, data-driven. */
+    val essential: Boolean = false,
 )

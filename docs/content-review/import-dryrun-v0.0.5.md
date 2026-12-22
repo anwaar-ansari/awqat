@@ -1,6 +1,6 @@
 # OpenDua import dry-run — dataset v0.0.5
 
-Generated: 2026-12-22T11:54:41.496453300Z
+Generated: 2026-12-22T12:04:52.253194200Z
 Pinned URL: https://opendua.org/v0.0.5/catalogue.json
 SHA-256: `3178b3d06c4248e25454f762b36814480c40c34a76558542e756eeab3c3d15f8` · 746193 bytes (cached at `tools\cache\catalogue-v0.0.5.json`)
 
@@ -110,6 +110,19 @@ Entries in the ambiguous collections (titles are dataset metadata, shown for rev
 ## Unknown slugs (must be resolved before approval)
 
 _none_
+
+## Essential-mode proposal (editorial picks, no text changed)
+
+Rule: first invocation of each timeline collection plus the single repentance dua.
+
+- `after-eating-1` -> entry-000180
+- `before-eating-1` -> entry-000178
+- `before-sleeping-1` -> entry-000099
+- `repentance-and-seeking-forgiveness-3` -> entry-000250
+- `seek-allahs-protection-for-children` -> entry-000146
+- `when-entering-the-home` -> entry-000018
+- `when-leaving-the-home-1` -> entry-000016
+- `when-you-wake-up-1` -> entry-000001
 
 ## Field coverage gaps (resolve during scholar review)
 

@@ -21,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import com.adhkar.app.AppContainer
 import com.adhkar.app.ui.settings.SettingsScreen
 import com.adhkar.app.ui.sources.SourcesScreen
+import com.adhkar.app.ui.tasbih.TasbihScreen
 import com.adhkar.app.ui.timeline.TimelineScreen
 
 private data class TopRoute(val route: String, val label: String, val icon: ImageVector)
@@ -66,7 +67,11 @@ fun AdhkarApp(container: AppContainer) {
                 TimelineScreen(
                     container = container,
                     onOpenSettings = { navController.navigate("settings") },
+                    onOpenTasbih = { navController.navigate("tasbih") },
                 )
+            }
+            composable("tasbih") {
+                TasbihScreen(onBack = { navController.popBackStack() })
             }
             composable("settings") { SettingsScreen(container) }
             composable("sources") { SourcesScreen(container) }

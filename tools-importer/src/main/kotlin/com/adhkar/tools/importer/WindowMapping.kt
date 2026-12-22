@@ -217,4 +217,25 @@ object WindowMapping {
         mapping[collectionSlug] ?: Mapping.Unknown(
             "Collection slug not in the mapping table. Review before import.",
         )
+
+    /**
+     * Essential-mode proposal (beginner-friendly short set). These are
+     * *editorial* picks expressed as entry slugs from the dataset; no text
+     * is altered. Rule of thumb: the first invocation of each timeline
+     * collection (waking, leaving home, before/after eating, entering home,
+     * children, before sleeping) plus the single repentance dua. Reviewable
+     * and adjustable without touching religious text.
+     */
+    val essentialSlugs: Set<String> = setOf(
+        "when-you-wake-up-1",
+        "when-leaving-the-home-1",
+        "before-eating-1",
+        "after-eating-1",
+        "when-entering-the-home",
+        "seek-allahs-protection-for-children",
+        "before-sleeping-1",
+        "repentance-and-seeking-forgiveness-3",
+    )
+
+    fun isEssentialProposal(entrySlug: String): Boolean = entrySlug in essentialSlugs
 }

@@ -4,9 +4,13 @@ import android.content.Context
 import android.location.LocationManager
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.prayer.PrayerProviderFactory
+import com.adhkar.app.core.reminders.ReminderScheduler
 import com.adhkar.app.core.settings.LocationMode
 import com.adhkar.app.core.settings.LocationPref
+import com.adhkar.app.core.settings.ReadingMode
+import com.adhkar.app.core.settings.RemindersPref
 import com.adhkar.app.core.settings.SettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,11 +27,14 @@ data class SettingsUiState(
     val isDeviceMode: Boolean = false,
     val times: List<Pair<String, String>> = emptyList(),
     val methodLabel: String = "Muslim World League · Shafi Asr",
+    val readingMode: ReadingMode = ReadingMode.ESSENTIAL,
+    val reminders: RemindersPref = RemindersPref(),
 )
 
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     private val prayerProviderFactory: PrayerProviderFactory,
+    private val reminderScheduler: ReminderScheduler,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -36,16 +43,30 @@ class SettingsViewModel(
 
     init {
         viewModelScope.launch {
-            settingsRepository.locationFlow.collect { rebuild(it) }
+            kotlinx.coroutines.flow.combine(
+                settingsRepository.locationFlow,
+                settingsRepository.readingModeFlow,
+                settingsRepository.remindersFlow,
+            ) { location, mode, reminders ->
+                Triple(location, mode, reminders)
+            }.collect { (location, mode, reminders) ->
+                rebuild(location, mode, reminders)
+            }
         }
     }
 
     fun setCity(city: com.adhkar.app.core.prayer.City) {
-        viewModelScope.launch { settingsRepository.setCity(city) }
+        viewModelScope.launch {
+            settingsRepository.setCity(city)
+            reminderScheduler.reschedule()
+        }
     }
 
     fun clearLocation() {
-        viewModelScope.launch { settingsRepository.clearLocation() }
+        viewModelScope.launch {
+            settingsRepository.clearLocation()
+            reminderScheduler.reschedule()
+        }
     }
 
     /** Called after the coarse-location permission is granted. */
@@ -59,16 +80,37 @@ class SettingsViewModel(
                     ?: lm.getLastKnownLocation(LocationManager.PASSIVE_PROVIDER)
             }.getOrNull() ?: return@launch
             settingsRepository.setDeviceLocation(location.latitude, location.longitude)
+            reminderScheduler.reschedule()
         }
     }
 
-    private fun rebuild(location: LocationPref) {
+    fun setReadingMode(mode: ReadingMode) {
+        viewModelScope.launch { settingsRepository.setReadingMode(mode) }
+    }
+
+    fun setRemindersEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setRemindersEnabled(enabled)
+            reminderScheduler.reschedule()
+        }
+    }
+
+    fun setReminderWindow(window: AdhkarWindow, enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setReminderWindow(window, enabled)
+            reminderScheduler.reschedule()
+        }
+    }
+
+    private fun rebuild(location: LocationPref, mode: ReadingMode, reminders: RemindersPref) {
         if (!location.isUsable || location.latitude == null || location.longitude == null) {
             _state.update {
                 it.copy(
                     locationLabel = null,
                     isDeviceMode = location.mode == LocationMode.DEVICE,
                     times = emptyList(),
+                    readingMode = mode,
+                    reminders = reminders,
                 )
             }
             return
@@ -88,6 +130,8 @@ class SettingsViewModel(
                     location.cityName
                 },
                 isDeviceMode = location.mode == LocationMode.DEVICE,
+                readingMode = mode,
+                reminders = reminders,
                 times = listOf(
                     "Fajr" to formatter.format(times.fajr),
                     "Sunrise" to formatter.format(times.sunrise),

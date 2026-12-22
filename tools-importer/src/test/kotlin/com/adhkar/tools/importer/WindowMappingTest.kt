@@ -54,6 +54,15 @@ class WindowMappingTest {
     }
 
     @Test
+    fun `essential proposal only picks slugs from timeline-mapped collections`() {
+        WindowMapping.essentialSlugs.forEach { slug ->
+            val stem = slug.replace(Regex("-\\d+$"), "")
+            val decision = WindowMapping.decisionFor(stem)
+            assertTrue("essential slug $slug is not in a timeline window", decision is Mapping.ToWindow)
+        }
+    }
+
+    @Test
     fun `all catalogue stem patterns resolve through the mapping`() {
         // Longest-match guard: "before-performing-ablution" must not resolve
         // via a shorter slug that happens to be a prefix.

@@ -7,82 +7,159 @@ import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.prayer.PrayerProviderFactory
 import com.adhkar.app.core.settings.LocationMode
 import com.adhkar.app.core.settings.LocationPref
+import com.adhkar.app.core.settings.ReadingMode
 import com.adhkar.app.core.settings.SettingsRepository
-import com.adhkar.app.core.timeline.WindowAt
 import com.adhkar.app.core.timeline.WindowEngine
 import com.adhkar.app.data.AdhkarRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.format.DateTimeFormatter
 
-data class WindowRow(
+data class WindowChip(
     val window: AdhkarWindow,
     val label: String,
-    val entryCount: Int,
+    val count: Int,
     val isCurrent: Boolean,
-    val timeLabel: String,
 )
 
 data class TimelineUiState(
     val loading: Boolean = true,
-    val currentWindow: AdhkarWindow? = null,
-    val currentWindowTimeLabel: String = "",
-    val rows: List<WindowRow> = emptyList(),
-    val estimated: Boolean = false,
+    val hasLocation: Boolean = false,
     val locationLabel: String? = null,
+    val currentWindow: AdhkarWindow? = null,
+    val currentWindowLabel: String = "Choose a city to begin",
+    val currentWindowTimeLabel: String = "",
+    val selectedWindow: AdhkarWindow? = null,
+    val selectedWindowLabel: String = "",
+    val isViewingNow: Boolean = true,
+    val readingMode: ReadingMode = ReadingMode.ESSENTIAL,
+    /** Entries visible for the selected window in the active reading mode. */
+    val entries: List<AdhkarEntry> = emptyList(),
+    /** How many entries the selected window has when nothing is filtered. */
+    val fullCountForSelected: Int = 0,
+    val chips: List<WindowChip> = emptyList(),
+    /** Tap counter progress per entry id (0..repeatCount). */
+    val counts: Map<String, Int> = emptyMap(),
+    val estimated: Boolean = false,
     val showUnverifiedBanner: Boolean = false,
 )
 
 class TimelineViewModel(
     private val engine: WindowEngine,
-    adhkarRepository: AdhkarRepository,
+    private val adhkarRepository: AdhkarRepository,
     private val settingsRepository: SettingsRepository,
     private val prayerProviderFactory: PrayerProviderFactory,
     private val clock: Clock,
     private val includeUnverified: Boolean,
 ) : ViewModel() {
 
+    private data class Input(
+        val location: LocationPref,
+        val mode: ReadingMode,
+        val entries: List<AdhkarEntry>,
+    )
+
     private val _uiState = MutableStateFlow(TimelineUiState())
     val uiState: StateFlow<TimelineUiState> = _uiState.asStateFlow()
 
-    private var lastInput: Pair<LocationPref, List<AdhkarEntry>>? = null
+    /** null = follow the current window; otherwise a pinned window id. */
+    private val pinnedWindowId = MutableStateFlow<String?>(null)
+    private val counts = MutableStateFlow<Map<String, Int>>(emptyMap())
+    private var lastInput: Input? = null
 
     init {
         viewModelScope.launch {
             combine(
                 settingsRepository.locationFlow,
+                settingsRepository.readingModeFlow,
                 adhkarRepository.observeAll(),
-            ) { location, entries -> location to entries }
-                .collect { input ->
-                    lastInput = input
-                    rebuild(input.first, input.second)
-                }
+                pinnedWindowId,
+            ) { location, mode, entries, pinned ->
+                Triple(Input(location, mode, entries), pinned, Unit)
+            }.collect { (input, _) ->
+                lastInput = input
+                rebuild(input)
+            }
+        }
+        viewModelScope.launch {
+            counts.collect { map -> _uiState.update { it.copy(counts = map) } }
+        }
+        // Keep "now" fresh while the screen is open.
+        viewModelScope.launch {
+            while (isActive) {
+                delay(30_000)
+                refresh()
+            }
         }
     }
 
-    /** Recomputes "now" (called when the screen resumes). */
+    /** Recomputes "now" (also called when the screen resumes). */
     fun refresh() {
-        lastInput?.let { rebuild(it.first, it.second) }
+        lastInput?.let(::rebuild)
     }
 
-    private fun rebuild(location: LocationPref, entries: List<AdhkarEntry>) {
-        val counts = entries.groupingBy { it.window }.eachCount()
-        val banner = includeUnverified && entries.any { !it.verified }
+    fun selectWindow(window: AdhkarWindow) {
+        val current = _uiState.value.currentWindow
+        pinnedWindowId.value = if (window == current) null else window.id
+    }
+
+    fun followNow() {
+        pinnedWindowId.value = null
+    }
+
+    fun setReadingMode(mode: ReadingMode) {
+        viewModelScope.launch { settingsRepository.setReadingMode(mode) }
+    }
+
+    fun onTapEntry(entry: AdhkarEntry) {
+        val target = entry.repeatCount.coerceAtLeast(1)
+        counts.update { map ->
+            val current = map[entry.id] ?: 0
+            if (current >= target) map else map + (entry.id to current + 1)
+        }
+    }
+
+    fun onResetEntry(entry: AdhkarEntry) {
+        counts.update { it - entry.id }
+    }
+
+    private fun rebuild(input: Input) {
+        val location = input.location
+        val mode = input.mode
+        val all = input.entries
+        val banner = includeUnverified && all.any { !it.verified }
+
+        fun visible(entries: List<AdhkarEntry>): List<AdhkarEntry> =
+            if (mode == ReadingMode.ESSENTIAL) entries.filter { it.essential } else entries
+
+        fun countFor(window: AdhkarWindow): Int = visible(all.filter { it.window == window }).size
 
         if (!location.isUsable || location.latitude == null || location.longitude == null) {
             _uiState.update { state ->
                 state.copy(
                     loading = false,
+                    hasLocation = false,
                     locationLabel = null,
                     currentWindow = null,
+                    currentWindowLabel = "Choose a city to begin",
                     currentWindowTimeLabel = "",
+                    selectedWindow = null,
+                    selectedWindowLabel = "",
+                    isViewingNow = true,
+                    readingMode = mode,
+                    entries = emptyList(),
+                    fullCountForSelected = 0,
+                    chips = AdhkarWindow.timelineOrder.map { w ->
+                        WindowChip(w, w.label, countFor(w), isCurrent = false)
+                    },
                     estimated = false,
-                    rows = plainRows(counts, current = null),
                     showUnverifiedBanner = banner,
                 )
             }
@@ -92,48 +169,51 @@ class TimelineViewModel(
         val zone = location.resolvedZone
         val provider = prayerProviderFactory.providerFor(location.latitude, location.longitude)
         val now = clock.instant()
-        val at: WindowAt = engine.windowAt(now, zone, provider)
+        val at = engine.windowAt(now, zone, provider)
         val cycle = engine.dayWindows(now.atZone(zone).toLocalDate(), zone, provider)
         val formatter = DateTimeFormatter.ofPattern("HH:mm").withZone(zone)
-        val spanByWindow = cycle.spans.associateBy { it.window }
-
-        val rows = AdhkarWindow.timelineOrder.map { window ->
-            val span = spanByWindow[window]
-            WindowRow(
-                window = window,
-                label = window.label,
-                entryCount = counts[window] ?: 0,
-                isCurrent = window == at.window,
-                timeLabel = span?.let { formatter.format(it.start) + " – " + formatter.format(it.end) } ?: "",
-            )
+        val timeByWindow = cycle.spans.associate { span ->
+            span.window to (formatter.format(span.start) + " – " + formatter.format(span.end))
         }
+
+        val current = at.window
+        val pinned = pinnedWindowId.value?.let(AdhkarWindow::fromId)?.takeIf {
+            it in AdhkarWindow.timelineOrder
+        }
+        val selected = pinned ?: current
+
+        val selectedAll = all.filter { it.window == selected }
+        val selectedVisible = visible(selectedAll).sortedBy { it.sortOrder }
 
         _uiState.update { state ->
             state.copy(
                 loading = false,
-                currentWindow = at.window,
-                currentWindowTimeLabel = at.span
-                    ?.let { formatter.format(it.start) + " – " + formatter.format(it.end) } ?: "",
-                rows = rows,
-                estimated = at.estimated,
+                hasLocation = true,
                 locationLabel = if (location.mode == LocationMode.DEVICE) {
                     "Device location"
                 } else {
                     location.cityName
                 },
+                currentWindow = current,
+                currentWindowLabel = current.label,
+                currentWindowTimeLabel = timeByWindow[current] ?: "",
+                selectedWindow = selected,
+                selectedWindowLabel = selected.label,
+                isViewingNow = selected == current,
+                readingMode = mode,
+                entries = selectedVisible,
+                fullCountForSelected = selectedAll.size,
+                chips = AdhkarWindow.timelineOrder.map { w ->
+                    WindowChip(
+                        window = w,
+                        label = w.label,
+                        count = countFor(w),
+                        isCurrent = w == current,
+                    )
+                },
+                estimated = at.estimated,
                 showUnverifiedBanner = banner,
             )
         }
     }
-
-    private fun plainRows(counts: Map<AdhkarWindow, Int>, current: AdhkarWindow?): List<WindowRow> =
-        AdhkarWindow.timelineOrder.map { window ->
-            WindowRow(
-                window = window,
-                label = window.label,
-                entryCount = counts[window] ?: 0,
-                isCurrent = window == current,
-                timeLabel = "",
-            )
-        }
 }

@@ -12,6 +12,7 @@ datastore = "1.3.0"
 serializationJson = "1.13.0"
 coroutines = "1.11.0"
 adhan = "0.0.7"
+work = "2.10.5"
 junit = "4.13.2"
 
 [libraries]
@@ -35,6 +36,7 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 adhan = { group = "com.batoulapps.adhan", name = "adhan2", version.ref = "adhan" }
+androidx-work-runtime = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]

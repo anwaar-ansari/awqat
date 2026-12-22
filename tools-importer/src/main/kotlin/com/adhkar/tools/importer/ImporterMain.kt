@@ -281,6 +281,15 @@ private fun buildReport(catalogue: Catalogue, decisions: List<EntryDecision>): S
         }
         if (unknown.isEmpty()) appendLine("_none_")
         appendLine()
+        appendLine("## Essential-mode proposal (editorial picks, no text changed)")
+        appendLine()
+        appendLine("Rule: first invocation of each timeline collection plus the single repentance dua.")
+        appendLine()
+        WindowMapping.essentialSlugs.sorted().forEach { slug ->
+            val hits = decisions.filter { it.entry.slug == slug }
+            appendLine("- `$slug` -> ${hits.joinToString { it.entry.id } }")
+        }
+        appendLine()
         appendLine("## Field coverage gaps (resolve during scholar review)")
         appendLine()
         appendLine("- **Grading:** OpenDua exposes structured references; this tool does NOT interpret")
@@ -354,6 +363,7 @@ private fun buildSeed(catalogue: Catalogue, decisions: List<EntryDecision>): See
                     grading = "",
                     audioPath = null,
                     verified = false,
+                    essential = WindowMapping.isEssentialProposal(decision.entry.slug),
                     sortOrder = index,
                 )
             }

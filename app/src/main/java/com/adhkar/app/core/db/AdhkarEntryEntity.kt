@@ -20,6 +20,7 @@ data class AdhkarEntryEntity(
     val audioPath: String?,
     val verified: Boolean,
     val sortOrder: Int,
+    val essential: Boolean = false,
 )
 
 fun AdhkarEntryEntity.toDomain(): AdhkarEntry = AdhkarEntry(
@@ -36,6 +37,7 @@ fun AdhkarEntryEntity.toDomain(): AdhkarEntry = AdhkarEntry(
     audioPath = audioPath,
     verified = verified,
     sortOrder = sortOrder,
+    essential = essential,
 )
 
 fun AdhkarEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
@@ -52,4 +54,5 @@ fun AdhkarEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
     audioPath = audioPath,
     verified = verified,
     sortOrder = sortOrder,
+    essential = essential,
 )

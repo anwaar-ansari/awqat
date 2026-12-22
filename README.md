@@ -15,9 +15,11 @@ DataStore · Adhan Kotlin (on-device prayer times) · WorkManager/AlarmManager
 ## Build order (approval-gated)
 
 1. **Phase 1** — project setup, data model, seed import tooling, prayer
-   times (manual city or device location). *(current)*
-2. Phase 2 — timeline reading experience: Now card, tap counter, digital
-   tasbih, Essential/Full modes, gentle reminders.
+   times (manual city or device location). *(done — OpenDua v0.0.5 seed
+   imported on approval; entries unverified pending scholar review)*
+2. **Phase 2** — Now card (one dua at a time, swipe, tap counter, digital
+   tasbih), Essential/Full reading modes, gentle per-window reminders.
+   *(done)*
 3. Phase 3 — search, favourites, audio, settings, widgets.
 4. Phase 4 — beginner features (30-day path, memorise mode, word meanings)
    and regular-reader features (custom routines, one-tap reading).

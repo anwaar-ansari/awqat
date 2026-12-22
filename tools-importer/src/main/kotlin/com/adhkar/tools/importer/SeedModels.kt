@@ -36,6 +36,7 @@ data class SeedEntry(
     val grading: String = "",
     val audioPath: String? = null,
     val verified: Boolean = false,
+    val essential: Boolean = false,
     val sortOrder: Int = 0,
 )
 
@@ -44,5 +45,8 @@ object SeedJson {
         ignoreUnknownKeys = true
         prettyPrint = true
         prettyPrintIndent = "  "
+        // Write every field explicitly (verified=false, grading="", ...) so the
+        // seed is self-describing for human review.
+        encodeDefaults = true
     }
 }

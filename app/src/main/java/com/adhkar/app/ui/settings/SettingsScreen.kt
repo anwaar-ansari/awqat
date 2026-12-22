@@ -2,6 +2,8 @@ package com.adhkar.app.ui.settings
 
 import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -16,10 +18,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,13 +38,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adhkar.app.AppContainer
+import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.prayer.City
 import com.adhkar.app.core.prayer.CityCatalog
+import com.adhkar.app.core.settings.ReadingMode
 import java.time.Clock
 
 @Composable
@@ -49,6 +58,7 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
                 SettingsViewModel(
                     settingsRepository = container.settingsRepository,
                     prayerProviderFactory = container.prayerProviderFactory,
+                    reminderScheduler = container.reminderScheduler,
                     clock = Clock.systemDefaultZone(),
                 )
             }
@@ -58,10 +68,16 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var showCityPicker by remember { mutableStateOf(false) }
 
-    val permissionLauncher = rememberLauncherForActivityResult(
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         if (granted) viewModel.useDeviceLocation(context)
+    }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) viewModel.setRemindersEnabled(true)
     }
 
     Column(
@@ -71,6 +87,40 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        // ---- Reading mode -----------------------------------------------------
+        Text("Reading mode", style = MaterialTheme.typography.titleMedium)
+        Card {
+            Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                SingleChoiceSegmentedButtonRow {
+                    SegmentedButton(
+                        selected = state.readingMode == ReadingMode.ESSENTIAL,
+                        onClick = { viewModel.setReadingMode(ReadingMode.ESSENTIAL) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                        label = { Text("Essential") },
+                    )
+                    SegmentedButton(
+                        selected = state.readingMode == ReadingMode.FULL,
+                        onClick = { viewModel.setReadingMode(ReadingMode.FULL) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                        label = { Text("Full") },
+                    )
+                }
+                Text(
+                    if (state.readingMode == ReadingMode.ESSENTIAL) {
+                        "Essential: a short starter set for each window."
+                    } else {
+                        "Full: every imported entry for the window."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
+        // ---- Location -----------------------------------------------------------
         Text("Location", style = MaterialTheme.typography.titleMedium)
         Card {
             Column(
@@ -105,7 +155,7 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
                         checked = state.isDeviceMode && state.locationLabel != null,
                         onCheckedChange = { want ->
                             if (want) {
-                                permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                                locationPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                             } else {
                                 viewModel.clearLocation()
                             }
@@ -115,6 +165,7 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
             }
         }
 
+        // ---- Prayer times -------------------------------------------------------
         Text("Prayer times today", style = MaterialTheme.typography.titleMedium)
         if (state.times.isEmpty()) {
             Card {
@@ -138,12 +189,80 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
                 }
             }
         }
-
         Text(
-            "Calculation: ${state.methodLabel}. Adjustable method and Asr settings arrive with the reminder phase.",
+            "Calculation: ${state.methodLabel}. Adjustable method and Asr settings arrive in a later phase.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+
+        // ---- Gentle reminders ---------------------------------------------------
+        Text("Gentle reminders", style = MaterialTheme.typography.titleMedium)
+        Card {
+            Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Remind me when a window begins", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            "One quiet notification per chosen window. No streaks, no guilt — skip any time.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = state.reminders.enabled,
+                        onCheckedChange = { want ->
+                            if (!want) {
+                                viewModel.setRemindersEnabled(false)
+                            } else {
+                                val needsPermission = Build.VERSION.SDK_INT >= 33 &&
+                                    ContextCompat.checkSelfPermission(
+                                        context,
+                                        Manifest.permission.POST_NOTIFICATIONS,
+                                    ) != PackageManager.PERMISSION_GRANTED
+                                if (needsPermission) {
+                                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    viewModel.setRemindersEnabled(true)
+                                }
+                            }
+                        },
+                    )
+                }
+
+                if (state.reminders.enabled) {
+                    HorizontalDivider()
+                    AdhkarWindow.timelineOrder.forEach { window ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                window.label,
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Switch(
+                                checked = window in state.reminders.windows,
+                                onCheckedChange = { on -> viewModel.setReminderWindow(window, on) },
+                            )
+                        }
+                    }
+                    if (state.locationLabel == null) {
+                        Text(
+                            "Choose a city above so reminders know when each window starts.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
+            }
+        }
     }
 
     if (showCityPicker) {

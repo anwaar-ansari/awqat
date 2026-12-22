@@ -5,6 +5,11 @@
          user opts in from Settings. The app works fully offline. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- Gentle reminders: notification permission on Android 13+, and re-arming
+         the alarm after reboot. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:name=".AdhkarApplication"
         android:allowBackup="true"
@@ -22,6 +27,23 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Fired by the AlarmManager alarm for a window start. -->
+        <receiver
+            android:name=".core.reminders.ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Re-arms the reminder alarm after boot, clock or timezone changes. -->
+        <receiver
+            android:name=".core.reminders.ReminderRescheduleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

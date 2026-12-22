@@ -89,6 +89,9 @@ dependencies {
     // On-device prayer time calculation.
     implementation(libs.adhan)
 
+    // Gentle reminders: periodic safety-net reschedule (alarms use AlarmManager).
+    implementation(libs.androidx.work.runtime)
+
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 }

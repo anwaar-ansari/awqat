@@ -1,11 +1,13 @@
 package com.adhkar.app.core.settings
 
 import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.prayer.City
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -15,6 +17,20 @@ import java.time.ZoneId
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 
 enum class LocationMode { CITY, DEVICE }
+
+/** Essential = short curated set for beginners; Full = every entry in the window. */
+enum class ReadingMode { ESSENTIAL, FULL }
+
+/**
+ * Gentle reminders: a single quiet notification when a window begins.
+ * Master switch plus per-window switches; default off until the user opts in.
+ */
+data class RemindersPref(
+    val enabled: Boolean = false,
+    val windows: Set<AdhkarWindow> = AdhkarWindow.timelineOrder.toSet(),
+) {
+    fun isOn(window: AdhkarWindow): Boolean = enabled && window in windows
+}
 
 /**
  * Resolved location preference. [isUsable] means prayer times can be
@@ -47,23 +63,47 @@ class SettingsRepository(private val context: Context) {
         val LATITUDE = doublePreferencesKey("latitude")
         val LONGITUDE = doublePreferencesKey("longitude")
         val ZONE_ID = stringPreferencesKey("zone_id")
+
+        val READING_MODE = stringPreferencesKey("reading_mode")
+        val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")
+        val REMINDERS_WINDOWS = stringPreferencesKey("reminders_windows")
     }
 
-    val locationFlow: Flow<LocationPref> = context.settingsDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs ->
-            LocationPref(
-                mode = if (prefs[Keys.MODE] == LocationMode.DEVICE.name) {
-                    LocationMode.DEVICE
-                } else {
-                    LocationMode.CITY
-                },
-                cityName = prefs[Keys.CITY_NAME],
-                latitude = prefs[Keys.LATITUDE],
-                longitude = prefs[Keys.LONGITUDE],
-                zoneId = prefs[Keys.ZONE_ID],
-            )
+    private val prefsFlow: Flow<androidx.datastore.preferences.core.Preferences> =
+        context.settingsDataStore.data.catch { emit(emptyPreferences()) }
+
+    val locationFlow: Flow<LocationPref> = prefsFlow.map { prefs ->
+        LocationPref(
+            mode = if (prefs[Keys.MODE] == LocationMode.DEVICE.name) {
+                LocationMode.DEVICE
+            } else {
+                LocationMode.CITY
+            },
+            cityName = prefs[Keys.CITY_NAME],
+            latitude = prefs[Keys.LATITUDE],
+            longitude = prefs[Keys.LONGITUDE],
+            zoneId = prefs[Keys.ZONE_ID],
+        )
+    }
+
+    val readingModeFlow: Flow<ReadingMode> = prefsFlow.map { prefs ->
+        if (prefs[Keys.READING_MODE] == ReadingMode.FULL.name) ReadingMode.FULL else ReadingMode.ESSENTIAL
+    }
+
+    val remindersFlow: Flow<RemindersPref> = prefsFlow.map { prefs ->
+        val stored = prefs[Keys.REMINDERS_WINDOWS]
+        val windows = if (stored == null) {
+            AdhkarWindow.timelineOrder.toSet()
+        } else {
+            stored.split(',')
+                .mapNotNull { AdhkarWindow.fromId(it.trim()) }
+                .toSet()
         }
+        RemindersPref(
+            enabled = prefs[Keys.REMINDERS_ENABLED] ?: false,
+            windows = windows,
+        )
+    }
 
     suspend fun setCity(city: City) {
         context.settingsDataStore.edit { prefs ->
@@ -92,6 +132,31 @@ class SettingsRepository(private val context: Context) {
             prefs.remove(Keys.LATITUDE)
             prefs.remove(Keys.LONGITUDE)
             prefs.remove(Keys.ZONE_ID)
+        }
+    }
+
+    suspend fun setReadingMode(mode: ReadingMode) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.READING_MODE] = mode.name
+        }
+    }
+
+    suspend fun setRemindersEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.REMINDERS_ENABLED] = enabled
+        }
+    }
+
+    suspend fun setReminderWindow(window: AdhkarWindow, enabled: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            val stored = prefs[Keys.REMINDERS_WINDOWS]
+            val current = if (stored == null) {
+                AdhkarWindow.timelineOrder.toSet()
+            } else {
+                stored.split(',').mapNotNull { AdhkarWindow.fromId(it.trim()) }.toSet()
+            }
+            val updated = if (enabled) current + window else current - window
+            prefs[Keys.REMINDERS_WINDOWS] = updated.joinToString(",") { it.id }
         }
     }
 }

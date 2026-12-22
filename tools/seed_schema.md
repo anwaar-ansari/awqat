@@ -29,6 +29,7 @@ The seed file is the only way content enters the app. It lives at
       "grading": "",              // empty until cross-check + scholar review
       "audioPath": null,          // bundled audio filename from Phase 3
       "verified": false,          // release builds show only verified entries
+      "essential": false,         // in the beginner-friendly Essential short set
       "sortOrder": 0
     }
   ]
