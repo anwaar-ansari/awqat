@@ -31,6 +31,7 @@ The seed file is the only way content enters the app. It lives at
       "verified": false,          // release builds show only verified entries
       "essential": false,         // in the beginner-friendly Essential short set
       "variant": "",              // optional contextual variant label ("when-forgotten", ...)
+      "wordMeanings": {},         // optional: Arabic word -> short gloss (approved source only)
       "sortOrder": 0
     }
   ]

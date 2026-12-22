@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
@@ -24,6 +25,11 @@ import androidx.navigation.navArgument
 import com.adhkar.app.AppContainer
 import com.adhkar.app.ui.detail.EntryDetailScreen
 import com.adhkar.app.ui.favourites.FavouritesScreen
+import com.adhkar.app.ui.path.PathScreen
+import com.adhkar.app.ui.routines.EntryPickerScreen
+import com.adhkar.app.ui.routines.RoutineEditorScreen
+import com.adhkar.app.ui.routines.RoutineReaderScreen
+import com.adhkar.app.ui.routines.RoutinesScreen
 import com.adhkar.app.ui.search.SearchScreen
 import com.adhkar.app.ui.settings.SettingsScreen
 import com.adhkar.app.ui.sources.SourcesScreen
@@ -34,6 +40,7 @@ private data class TopRoute(val route: String, val label: String, val icon: Imag
 
 private val topRoutes = listOf(
     TopRoute("timeline", "Timeline", Icons.Filled.Home),
+    TopRoute("path", "Path", Icons.Filled.MenuBook),
     TopRoute("search", "Search", Icons.Filled.Search),
     TopRoute("favourites", "Favourites", Icons.Filled.Favorite),
     TopRoute("settings", "Settings", Icons.Filled.Settings),
@@ -78,7 +85,11 @@ fun AdhkarApp(container: AppContainer) {
                     container = container,
                     onOpenSettings = { navController.navigate("settings") },
                     onOpenTasbih = { navController.navigate("tasbih") },
+                    onOpenRoutines = { navController.navigate("routines") },
                 )
+            }
+            composable("path") {
+                PathScreen(container = container)
             }
             composable("search") {
                 SearchScreen(
@@ -103,6 +114,49 @@ fun AdhkarApp(container: AppContainer) {
             }
             composable("tasbih") {
                 TasbihScreen(onBack = { navController.popBackStack() })
+            }
+            composable("routines") {
+                RoutinesScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() },
+                    onOpenRoutine = { id -> navController.navigate("routine/$id") },
+                    onStartRoutine = { id -> navController.navigate("routine/$id/read") },
+                )
+            }
+            composable(
+                route = "routine/{routineId}",
+                arguments = listOf(navArgument("routineId") { type = NavType.LongType }),
+            ) { entry ->
+                val routineId = entry.arguments?.getLong("routineId") ?: 0L
+                RoutineEditorScreen(
+                    container = container,
+                    routineId = routineId,
+                    onBack = { navController.popBackStack() },
+                    onAddEntry = { navController.navigate("routine/$routineId/picker") },
+                    onStart = { navController.navigate("routine/$routineId/read") },
+                )
+            }
+            composable(
+                route = "routine/{routineId}/picker",
+                arguments = listOf(navArgument("routineId") { type = NavType.LongType }),
+            ) { entry ->
+                val routineId = entry.arguments?.getLong("routineId") ?: 0L
+                EntryPickerScreen(
+                    container = container,
+                    routineId = routineId,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(
+                route = "routine/{routineId}/read",
+                arguments = listOf(navArgument("routineId") { type = NavType.LongType }),
+            ) { entry ->
+                val routineId = entry.arguments?.getLong("routineId") ?: 0L
+                RoutineReaderScreen(
+                    container = container,
+                    routineId = routineId,
+                    onBack = { navController.popBackStack() },
+                )
             }
             composable(
                 route = "entry/{entryId}",

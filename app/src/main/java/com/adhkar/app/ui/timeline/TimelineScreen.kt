@@ -21,6 +21,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Button
@@ -65,6 +66,7 @@ fun TimelineScreen(
     container: AppContainer,
     onOpenSettings: () -> Unit = {},
     onOpenTasbih: () -> Unit = {},
+    onOpenRoutines: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val viewModel: TimelineViewModel = viewModel(
@@ -81,6 +83,7 @@ fun TimelineScreen(
             }
         },
     )
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val audioState by container.audioController.state.collectAsStateWithLifecycle()
 
@@ -94,7 +97,7 @@ fun TimelineScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        TimelineHeader(state, onOpenTasbih)
+        TimelineHeader(state, onOpenTasbih, onOpenRoutines)
         if (!state.hasLocation) {
             ChooseCityCard(onOpenSettings)
         } else {
@@ -107,7 +110,11 @@ fun TimelineScreen(
 }
 
 @Composable
-private fun TimelineHeader(state: TimelineUiState, onOpenTasbih: () -> Unit) {
+private fun TimelineHeader(
+    state: TimelineUiState,
+    onOpenTasbih: () -> Unit,
+    onOpenRoutines: () -> Unit,
+) {
     val dark = isSystemInDarkTheme()
     val gradient = skyGradientFor(state.currentWindow ?: AdhkarWindow.ISHA_SLEEP, dark)
     val textColor = if (dark) Color(0xFFF2F5FA) else Color(0xFF17263B)
@@ -156,28 +163,53 @@ private fun TimelineHeader(state: TimelineUiState, onOpenTasbih: () -> Unit) {
             }
         }
 
-        Surface(
-            onClick = onOpenTasbih,
-            shape = RoundedCornerShape(50),
-            color = textColor.copy(alpha = 0.14f),
+        Row(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(12.dp)
-                .height(48.dp),
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    Icons.Filled.TouchApp,
-                    contentDescription = null,
-                    tint = textColor,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text("Tasbih", color = textColor, style = MaterialTheme.typography.labelLarge)
-            }
+            HeaderPill(
+                label = "Tasbih",
+                icon = Icons.Filled.TouchApp,
+                textColor = textColor,
+                onClick = onOpenTasbih,
+            )
+            HeaderPill(
+                label = "Routines",
+                icon = Icons.AutoMirrored.Filled.List,
+                textColor = textColor,
+                onClick = onOpenRoutines,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeaderPill(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    textColor: Color,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(50),
+        color = textColor.copy(alpha = 0.14f),
+        modifier = Modifier.height(48.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = textColor,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(label, color = textColor, style = MaterialTheme.typography.labelLarge)
         }
     }
 }

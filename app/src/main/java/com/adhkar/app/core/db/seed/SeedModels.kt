@@ -41,6 +41,8 @@ data class SeedEntry(
     val verified: Boolean = false,
     val essential: Boolean = false,
     val variant: String = "",
+    /** Optional word-by-word glosses supplied by an approved seed. */
+    val wordMeanings: Map<String, String> = emptyMap(),
     val sortOrder: Int = 0,
 )
 
@@ -60,6 +62,7 @@ fun SeedEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
     sortOrder = sortOrder,
     essential = essential,
     variant = variant,
+    wordMeanings = if (wordMeanings.isEmpty()) "" else SeedParser.json.encodeToString(wordMeanings),
 )
 
 object SeedParser {

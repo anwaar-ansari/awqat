@@ -24,8 +24,10 @@ DataStore · Adhan Kotlin (on-device prayer times) · WorkManager/AlarmManager
    translation), favourites, bundled OpenDua recitation audio (1× / 0.75× /
    0.5× speeds, repeat, plays from assets), display settings (hide
    transliteration / translation), home + lock-screen widget. *(done)*
-4. Phase 4 — beginner features (30-day path, memorise mode, word meanings)
-   and regular-reader features (custom routines, one-tap reading).
+4. **Phase 4** — 30-day path (one new dua a day), memorise mode (words
+   hidden gradually, tap to peek), tap-an-Arabic-word meanings (data-driven
+   from seed `wordMeanings`), custom routines with reordering, continuous
+   one-tap routine reader. *(done)*
 5. Phase 5 — situational/seasonal sets, private duas, progress calendar,
    family mode, shareable cards.
 

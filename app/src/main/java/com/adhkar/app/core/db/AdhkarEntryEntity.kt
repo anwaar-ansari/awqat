@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.adhkar.app.core.model.AdhkarEntry
 import com.adhkar.app.core.model.AdhkarWindow
+import kotlinx.serialization.json.Json
 
 @Entity(tableName = "adhkar_entries")
 data class AdhkarEntryEntity(
@@ -22,7 +23,20 @@ data class AdhkarEntryEntity(
     val sortOrder: Int,
     val essential: Boolean = false,
     val variant: String = "",
+    /** JSON object of word -> gloss, empty string when none. */
+    val wordMeanings: String = "",
 )
+
+private val wordMeaningsJson = Json { ignoreUnknownKeys = true }
+
+private fun decodeWordMeanings(raw: String): Map<String, String> {
+    if (raw.isBlank()) return emptyMap()
+    return runCatching { wordMeaningsJson.decodeFromString<Map<String, String>>(raw) }
+        .getOrDefault(emptyMap())
+}
+
+private fun encodeWordMeanings(map: Map<String, String>): String =
+    if (map.isEmpty()) "" else wordMeaningsJson.encodeToString(map)
 
 fun AdhkarEntryEntity.toDomain(): AdhkarEntry = AdhkarEntry(
     id = id,
@@ -40,6 +54,7 @@ fun AdhkarEntryEntity.toDomain(): AdhkarEntry = AdhkarEntry(
     sortOrder = sortOrder,
     essential = essential,
     variant = variant,
+    wordMeanings = decodeWordMeanings(wordMeanings),
 )
 
 fun AdhkarEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
@@ -58,4 +73,5 @@ fun AdhkarEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
     sortOrder = sortOrder,
     essential = essential,
     variant = variant,
+    wordMeanings = encodeWordMeanings(wordMeanings),
 )

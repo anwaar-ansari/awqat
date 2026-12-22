@@ -27,4 +27,10 @@ data class AdhkarEntry(
     val essential: Boolean = false,
     /** Variant label when an entry has several contextual variants (e.g. "when-forgotten"); empty for standard. */
     val variant: String = "",
+    /**
+     * Optional word-by-word glosses (Arabic word -> short meaning) from the
+     * approved seed. Empty until a word-meaning source is supplied; the app
+     * never authors these itself.
+     */
+    val wordMeanings: Map<String, String> = emptyMap(),
 )

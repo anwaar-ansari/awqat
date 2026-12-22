@@ -6,14 +6,23 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [AdhkarEntryEntity::class, SeedMetaEntity::class, FavoriteEntity::class],
-    version = 4,
+    entities = [
+        AdhkarEntryEntity::class,
+        SeedMetaEntity::class,
+        FavoriteEntity::class,
+        RoutineEntity::class,
+        RoutineItemEntity::class,
+        PathProgressEntity::class,
+    ],
+    version = 5,
     exportSchema = true,
 )
 abstract class AdhkarDatabase : RoomDatabase() {
     abstract fun adhkarDao(): AdhkarDao
     abstract fun seedMetaDao(): SeedMetaDao
     abstract fun favoriteDao(): FavoriteDao
+    abstract fun routineDao(): RoutineDao
+    abstract fun pathProgressDao(): PathProgressDao
 
     companion object {
         const val NAME = "adhkar.db"
@@ -42,6 +51,29 @@ abstract class AdhkarDatabase : RoomDatabase() {
                 db.execSQL(
                     "CREATE TABLE IF NOT EXISTS `favorites` (" +
                         "`entryId` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`entryId`))",
+                )
+            }
+        }
+
+        /** v5 adds word meanings, custom routines and 30-day path progress. */
+        val MIGRATION_4_5: Migration = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE adhkar_entries ADD COLUMN wordMeanings TEXT NOT NULL DEFAULT ''",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `routines` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `routine_items` (" +
+                        "`routineId` INTEGER NOT NULL, `entryId` TEXT NOT NULL, " +
+                        "`position` INTEGER NOT NULL, PRIMARY KEY(`routineId`, `entryId`))",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `path_progress` (" +
+                        "`day` INTEGER NOT NULL, `completedAt` INTEGER NOT NULL, PRIMARY KEY(`day`))",
                 )
             }
         }

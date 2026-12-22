@@ -11,6 +11,8 @@ import com.adhkar.app.core.reminders.ReminderScheduler
 import com.adhkar.app.core.settings.SettingsRepository
 import com.adhkar.app.core.timeline.WindowEngine
 import com.adhkar.app.data.AdhkarRepository
+import com.adhkar.app.data.PathProgressRepository
+import com.adhkar.app.data.RoutineRepository
 import com.adhkar.app.data.SourcesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +29,12 @@ class AppContainer(context: Context) {
 
     val database: AdhkarDatabase =
         Room.databaseBuilder(context, AdhkarDatabase::class.java, AdhkarDatabase.NAME)
-            .addMigrations(AdhkarDatabase.MIGRATION_1_2, AdhkarDatabase.MIGRATION_2_3)
+            .addMigrations(
+                AdhkarDatabase.MIGRATION_1_2,
+                AdhkarDatabase.MIGRATION_2_3,
+                AdhkarDatabase.MIGRATION_3_4,
+                AdhkarDatabase.MIGRATION_4_5,
+            )
             .build()
 
     val settingsRepository = SettingsRepository(context)
@@ -45,6 +52,8 @@ class AppContainer(context: Context) {
 
     val includeUnverified = BuildConfig.DEBUG
     val adhkarRepository = AdhkarRepository(database.adhkarDao(), database.favoriteDao(), includeUnverified)
+    val routineRepository = RoutineRepository(database.routineDao(), includeUnverified)
+    val pathProgressRepository = PathProgressRepository(database.pathProgressDao())
     val sourcesRepository = SourcesRepository(context)
     val audioController = AudioController(context.applicationContext)
 }
