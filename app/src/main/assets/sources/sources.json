@@ -1,0 +1,58 @@
+[
+  {
+    "id": "opendua",
+    "name": "OpenDua",
+    "url": "https://opendua.org",
+    "licence": "CC BY 4.0 (editorial text and dataset structure)",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "version": "dataset v0.0.5 (import pending approval)",
+    "attribution": "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.",
+    "audioCredit": "Recitation by Muhammad Jumah for OpenDua. (Audio bundling was approved on 2026-12-22 and ships from Phase 3; this credit will appear with it.)",
+    "changes": "Import pending approval; a dry-run report exists in docs/content-review. On import: entries are mapped to the app's timeline windows and situational categories; Arabic, transliteration and translation are unchanged.",
+    "status": "PENDING_IMPORT"
+  },
+  {
+    "id": "morning-evening-adhkar-db",
+    "name": "Morning and Evening Adhkar DB (Seen-Arabic)",
+    "url": "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB",
+    "licence": "MIT License",
+    "licenceUrl": "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB/blob/main/LICENSE",
+    "version": "latest main at cross-check time",
+    "attribution": "Cross-check reference for the morning and evening adhkar collections. Not bundled.",
+    "changes": null,
+    "status": "CROSS_CHECK_ONLY"
+  },
+  {
+    "id": "hadith-api",
+    "name": "hadith-api (fawazahmed0)",
+    "url": "https://github.com/fawazahmed0/hadith-api",
+    "licence": "Unlicense (public domain)",
+    "licenceUrl": "https://github.com/fawazahmed0/hadith-api/blob/main/UNLICENSE",
+    "version": "edition recorded at cross-check time",
+    "attribution": "Reference for checking hadith citations. Not bundled.",
+    "changes": null,
+    "status": "CROSS_CHECK_ONLY"
+  },
+  {
+    "id": "sunnahsource",
+    "name": "SunnahSource",
+    "url": "https://sunnahsource.org",
+    "licence": "Content reuse terms unconfirmed",
+    "licenceUrl": null,
+    "version": "n/a",
+    "attribution": "Comparison only. Not bundled, cached or shipped pending written permission.",
+    "changes": null,
+    "status": "COMPARISON_ONLY"
+  },
+  {
+    "id": "ummahapi",
+    "name": "UmmahAPI",
+    "url": "https://ummahapi.com",
+    "licence": "Content reuse terms unconfirmed",
+    "licenceUrl": null,
+    "version": "n/a",
+    "attribution": "Comparison only. Not bundled, cached or shipped pending written permission.",
+    "changes": null,
+    "status": "COMPARISON_ONLY"
+  }
+]

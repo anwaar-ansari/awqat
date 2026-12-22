@@ -1,0 +1,24 @@
+# Gradle / IDE
+.gradle/
+build/
+.idea/
+.kotlin/
+*.iml
+
+# Local configuration
+local.properties
+
+# Android
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Tooling caches and generated output (report copies for review live in docs/content-review)
+tools/cache/
+tools/output/
+
+# Signing
+*.keystore
+!debug.keystore

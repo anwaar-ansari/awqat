@@ -1,0 +1,38 @@
+package com.adhkar.app
+
+import android.content.Context
+import androidx.room.Room
+import com.adhkar.app.core.db.AdhkarDatabase
+import com.adhkar.app.core.db.seed.SeedLoader
+import com.adhkar.app.core.prayer.PrayerProviderFactory
+import com.adhkar.app.core.settings.SettingsRepository
+import com.adhkar.app.core.timeline.WindowEngine
+import com.adhkar.app.data.AdhkarRepository
+import com.adhkar.app.data.SourcesRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+
+/**
+ * Manual dependency container: no DI framework, everything explicit and
+ * cheap to trace. Debug builds pass includeUnverified = true so the seed
+ * pipeline is visible; release builds show only verified content.
+ */
+class AppContainer(context: Context) {
+
+    val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    val database: AdhkarDatabase =
+        Room.databaseBuilder(context, AdhkarDatabase::class.java, AdhkarDatabase.NAME)
+            .build()
+
+    val settingsRepository = SettingsRepository(context)
+    val seedLoader = SeedLoader(context, database)
+
+    val windowEngine = WindowEngine()
+    val prayerProviderFactory = PrayerProviderFactory()
+
+    val includeUnverified = BuildConfig.DEBUG
+    val adhkarRepository = AdhkarRepository(database.adhkarDao(), includeUnverified)
+    val sourcesRepository = SourcesRepository(context)
+}
