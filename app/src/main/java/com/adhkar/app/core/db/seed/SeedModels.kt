@@ -40,6 +40,7 @@ data class SeedEntry(
     val audioPath: String? = null,
     val verified: Boolean = false,
     val essential: Boolean = false,
+    val variant: String = "",
     val sortOrder: Int = 0,
 )
 
@@ -58,6 +59,7 @@ fun SeedEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
     verified = verified,
     sortOrder = sortOrder,
     essential = essential,
+    variant = variant,
 )
 
 object SeedParser {

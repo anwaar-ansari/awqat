@@ -37,6 +37,7 @@ data class SeedEntry(
     val audioPath: String? = null,
     val verified: Boolean = false,
     val essential: Boolean = false,
+    val variant: String = "",
     val sortOrder: Int = 0,
 )
 

@@ -51,7 +51,11 @@ import com.adhkar.app.core.settings.ReadingMode
 import java.time.Clock
 
 @Composable
-fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
+fun SettingsScreen(
+    container: AppContainer,
+    onOpenSources: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     val viewModel: SettingsViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
@@ -116,6 +120,17 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                HorizontalDivider()
+                DisplayToggleRow(
+                    label = "Show transliteration",
+                    checked = state.display.showTransliteration,
+                    onChange = viewModel::setShowTransliteration,
+                )
+                DisplayToggleRow(
+                    label = "Show translation",
+                    checked = state.display.showTranslation,
+                    onChange = viewModel::setShowTranslation,
                 )
             }
         }
@@ -263,6 +278,19 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
                 }
             }
         }
+
+        // ---- About & sources ----------------------------------------------------
+        Text("About", style = MaterialTheme.typography.titleMedium)
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpenSources),
+        ) {
+            ListItem(
+                headlineContent = { Text("Sources and licences") },
+                supportingContent = { Text("OpenDua attribution, licences and versions") },
+            )
+        }
     }
 
     if (showCityPicker) {
@@ -273,6 +301,17 @@ fun SettingsScreen(container: AppContainer, modifier: Modifier = Modifier) {
                 showCityPicker = false
             },
         )
+    }
+}
+
+@Composable
+private fun DisplayToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Switch(checked = checked, onCheckedChange = onChange)
     }
 }
 

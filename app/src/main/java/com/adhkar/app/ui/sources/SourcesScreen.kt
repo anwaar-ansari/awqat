@@ -10,7 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,7 +33,11 @@ import com.adhkar.app.core.model.SourceInfo
 import com.adhkar.app.core.model.SourceStatus
 
 @Composable
-fun SourcesScreen(container: AppContainer, modifier: Modifier = Modifier) {
+fun SourcesScreen(
+    container: AppContainer,
+    onBack: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+) {
     val viewModel: SourcesViewModel = viewModel(
         factory = viewModelFactory {
             initializer { SourcesViewModel(container.sourcesRepository) }
@@ -45,7 +53,14 @@ fun SourcesScreen(container: AppContainer, modifier: Modifier = Modifier) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Sources and licences", style = MaterialTheme.typography.titleLarge)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (onBack != null) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                }
+            }
+            Text("Sources and licences", style = MaterialTheme.typography.titleLarge)
+        }
         Text(
             "Every source this app bundles or checks, with its licence and version. " +
                 "Nothing ships without confirmed reuse terms and attribution.",

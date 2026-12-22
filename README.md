@@ -20,7 +20,10 @@ DataStore · Adhan Kotlin (on-device prayer times) · WorkManager/AlarmManager
 2. **Phase 2** — Now card (one dua at a time, swipe, tap counter, digital
    tasbih), Essential/Full reading modes, gentle per-window reminders.
    *(done)*
-3. Phase 3 — search, favourites, audio, settings, widgets.
+3. **Phase 3** — search (Arabic without diacritics, transliteration,
+   translation), favourites, bundled OpenDua recitation audio (1× / 0.75× /
+   0.5× speeds, repeat, plays from assets), display settings (hide
+   transliteration / translation), home + lock-screen widget. *(done)*
 4. Phase 4 — beginner features (30-day path, memorise mode, word meanings)
    and regular-reader features (custom routines, one-tap reading).
 5. Phase 5 — situational/seasonal sets, private duas, progress calendar,

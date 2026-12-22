@@ -2,6 +2,7 @@ package com.adhkar.app
 
 import android.content.Context
 import androidx.room.Room
+import com.adhkar.app.core.audio.AudioController
 import com.adhkar.app.core.db.AdhkarDatabase
 import com.adhkar.app.core.db.seed.SeedLoader
 import com.adhkar.app.core.prayer.PrayerProviderFactory
@@ -26,7 +27,7 @@ class AppContainer(context: Context) {
 
     val database: AdhkarDatabase =
         Room.databaseBuilder(context, AdhkarDatabase::class.java, AdhkarDatabase.NAME)
-            .addMigrations(AdhkarDatabase.MIGRATION_1_2)
+            .addMigrations(AdhkarDatabase.MIGRATION_1_2, AdhkarDatabase.MIGRATION_2_3)
             .build()
 
     val settingsRepository = SettingsRepository(context)
@@ -43,6 +44,7 @@ class AppContainer(context: Context) {
     )
 
     val includeUnverified = BuildConfig.DEBUG
-    val adhkarRepository = AdhkarRepository(database.adhkarDao(), includeUnverified)
+    val adhkarRepository = AdhkarRepository(database.adhkarDao(), database.favoriteDao(), includeUnverified)
     val sourcesRepository = SourcesRepository(context)
+    val audioController = AudioController(context.applicationContext)
 }

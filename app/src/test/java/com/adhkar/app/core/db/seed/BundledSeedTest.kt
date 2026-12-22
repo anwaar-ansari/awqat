@@ -62,4 +62,28 @@ class BundledSeedTest {
         val windows = seed.entries.filter { it.essential }.map { it.window }.toSet()
         assertTrue("expected essential picks in at least 5 timeline windows", windows.size >= 5)
     }
+
+    @Test
+    fun `every audio path points to a bundled asset file`() {
+        val withAudio = seed.entries.filter { it.audioPath != null }
+        assertTrue("expected the OpenDua recordings to be paired", withAudio.size >= 200)
+        withAudio.forEach { entry ->
+            val path = entry.audioPath!!
+            assertTrue("unexpected audio path ${entry.id}: $path", path.startsWith("audio/hisn/v0.0.3/") && path.endsWith(".mp3"))
+            val file = listOf(File("src/main/assets/$path"), File("app/src/main/assets/$path")).firstOrNull { it.isFile }
+            assertTrue("missing audio asset for ${entry.id}: $path", file != null)
+        }
+    }
+
+    @Test
+    fun `variants have explicit labels and ids`() {
+        val variants = seed.entries.filter { it.variant.isNotBlank() }
+        assertTrue("expected contextual variants in the seed", variants.isNotEmpty())
+        variants.forEach { entry ->
+            assertTrue(
+                "variant entry id ${entry.id} should carry its variant label",
+                entry.id.contains(entry.variant),
+            )
+        }
+    }
 }

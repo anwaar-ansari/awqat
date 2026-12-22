@@ -16,7 +16,7 @@ import java.time.Instant
 /**
  * OpenDua import tooling. Runs on the developer machine; never in the APK.
  *
- * Commands (run via `gradlew :tools-importer:run [--args="<command>"]`):
+ * Commands (run via `gradlew :tools-importer:run --args="<command>"`):
  *  - dry-run    download the pinned catalogue (cached), analyse the mapping
  *               and write a review report to docs/content-review/.
  *  - emit-seed  also write a full seed JSON to tools/output/ for approval.
@@ -27,6 +27,9 @@ import java.time.Instant
  */
 private const val DATASET_VERSION = "v0.0.5"
 private const val DATASET_URL = "https://opendua.org/$DATASET_VERSION/catalogue.json"
+private const val AUDIO_VERSION = "v0.0.3"
+private const val AUDIO_URL_PREFIX = "https://audio.opendua.org/hisn/$AUDIO_VERSION/"
+private const val AUDIO_ASSET_PREFIX = "audio/hisn/$AUDIO_VERSION"
 
 private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
@@ -38,8 +41,8 @@ fun main(args: Array<String>) {
         else -> {
             println(
                 """
-                OpenDua import tool (pinned dataset $DATASET_VERSION)
-                Usage: gradlew :tools-importer:run [--args="dry-run|emit-seed|crosscheck"]
+                OpenDua import tool (pinned dataset $DATASET_VERSION, audio $AUDIO_VERSION)
+                Usage: gradlew :tools-importer:run --args="dry-run|emit-seed|crosscheck"
                 """.trimIndent(),
             )
         }
@@ -65,7 +68,9 @@ private fun runImport(emitSeed: Boolean) {
         val seedFile = File(root, "tools/output/seed_from_opendua.json")
         seedFile.parentFile.mkdirs()
         seedFile.writeText(SeedJson.json.encodeToString(SeedFile.serializer(), seed))
+        val audioFiles = seed.entries.mapNotNull { it.audioPath }.toSet()
         println("Seed:   ${seedFile.path} (NOT bundled; copy into app assets after approval)")
+        println("Audio files referenced by seed: ${audioFiles.size} (from $AUDIO_URL_PREFIX)")
     }
 
     printSummary(decisions)
@@ -113,12 +118,17 @@ private fun parseCatalogue(text: String): List<Pair<OpenduaEntry, JsonObject>> {
 // ---------------------------------------------------------------- decisions
 
 private data class DuaSummary(
-    val id: String,
-    val hasArabic: Boolean,
-    val hasTransliteration: Boolean,
-    val hasTranslation: Boolean,
-    val referenceCount: Int,
-)
+    val dua: Dua,
+    val variant: String,
+    val audioFile: String?,
+    val audioNote: String?,
+) {
+    val id: String get() = dua.id
+    val hasArabic: Boolean get() = dua.arabic.isNotBlank()
+    val hasTransliteration: Boolean get() = dua.transliteration.isNotBlank()
+    val hasTranslation: Boolean get() = dua.translation.isNotBlank()
+    val referenceCount: Int get() = dua.references.size
+}
 
 private data class EntryDecision(
     val entry: OpenduaEntry,
@@ -126,38 +136,69 @@ private data class EntryDecision(
     val detection: String,
     val mapping: Mapping,
     val duas: List<DuaSummary>,
-    val recordingCount: Int,
     val isInvocation: Boolean,
-)
+) {
+    val mappedDuas: List<DuaSummary> get() = duas.filter { it.audioFile != null }
+}
 
 private fun buildDecisions(entries: List<Pair<OpenduaEntry, JsonObject>>): List<EntryDecision> {
     val knownSlugs = WindowMapping.mapping.keys.toList()
     return entries.map { (entry, raw) ->
         val slug = detectCollectionSlug(raw, entry.slug, knownSlugs)
-        val mapping = WindowMapping.decisionFor(slug)
-        val duas = extractDuas(entry).map { dua ->
-            DuaSummary(
-                id = dua.id,
-                hasArabic = dua.arabic.isNotBlank(),
-                hasTransliteration = dua.transliteration.isNotBlank(),
-                hasTranslation = dua.translation.isNotBlank(),
-                referenceCount = dua.references.size,
-            )
-        }
         EntryDecision(
             entry = entry,
             collectionSlug = slug,
             detection = slug?.let {
                 if (explicitSlugField(raw) != null) "explicit-field" else "slug-prefix"
             } ?: "none",
-            mapping = mapping,
-            duas = duas,
-            recordingCount = entry.variations.sumOf { v ->
-                v.steps.sumOf { it.recordings.size }
-            },
+            mapping = WindowMapping.decisionFor(slug),
+            duas = extractDuaSummaries(entry),
             isInvocation = entry.type == "invocation",
         )
     }
+}
+
+/**
+ * Collects every recitation dua across ALL variations of an entry, in
+ * catalogue order. A dua repeated across variations (same dua id) is kept
+ * once, under its first variation.
+ *
+ * Audio mapping rules (never guessed):
+ *  - step has as many recordings as duas -> pair by index;
+ *  - step has no recording                -> no audio;
+ *  - anything else (e.g. several duas, one recording) -> no audio, flagged.
+ */
+private fun extractDuaSummaries(entry: OpenduaEntry): List<DuaSummary> {
+    val result = mutableListOf<DuaSummary>()
+    val seenDuaIds = mutableSetOf<String>()
+    entry.variations.forEach { variation ->
+        variation.steps
+            .filter { it.type == "recitation" }
+            .forEach { step ->
+                val duas = step.items.mapNotNull { it.dua }
+                val files = step.recordings.mapNotNull { recording ->
+                    recording.url.takeIf { it.isNotBlank() }?.substringAfterLast('/')
+                }
+                val oneToOne = duas.isNotEmpty() && files.size == duas.size
+                val note = when {
+                    files.isEmpty() -> "no recording published"
+                    oneToOne -> null
+                    else -> "ambiguous: ${duas.size} duas / ${files.size} recordings in one step"
+                }
+                duas.forEachIndexed { index, dua ->
+                    if (!seenDuaIds.add(dua.id)) return@forEachIndexed
+                    result.add(
+                        DuaSummary(
+                            dua = dua,
+                            variant = variation.id,
+                            audioFile = if (oneToOne) files[index] else null,
+                            audioNote = note,
+                        ),
+                    )
+                }
+            }
+    }
+    return result
 }
 
 private fun explicitSlugField(raw: JsonObject): String? =
@@ -186,62 +227,126 @@ internal fun collectionSlugFor(entrySlug: String, known: List<String>): String? 
         .maxByOrNull { it.length }
 }
 
-private fun extractDuas(entry: OpenduaEntry): List<Dua> {
-    val variation = entry.variations.firstOrNull { it.id == "standard" }
-        ?: entry.variations.firstOrNull()
-        ?: return emptyList()
-    return variation.steps
-        .filter { it.type == "recitation" }
-        .flatMap { step -> step.items.mapNotNull { it.dua } }
+// ---------------------------------------------------------------- seed build
+
+/** Seed entry id + display variant for one dua item of an entry. */
+private data class IdPlan(val id: String, val variant: String)
+
+private fun planIds(entry: OpenduaEntry, items: List<DuaSummary>): List<IdPlan> {
+    val distinctVariants = items.map { it.variant }.distinct()
+    val multiVariant = distinctVariants.size > 1 || distinctVariants.singleOrNull() != "standard"
+    val counts = items.groupingBy { it.variant }.eachCount()
+    val seenInVariant = mutableMapOf<String, Int>()
+    return items.map { item ->
+        val indexInVariant = (seenInVariant[item.variant] ?: 0) + 1
+        seenInVariant[item.variant] = indexInVariant
+        val groupSize = counts.getValue(item.variant)
+        val plan = when {
+            !multiVariant ->
+                if (groupSize == 1) IdPlan(entry.id, "")
+                else IdPlan("${entry.id}-$indexInVariant", "")
+            else ->
+                if (groupSize == 1) IdPlan("${entry.id}-${item.variant}", item.variant)
+                else IdPlan("${entry.id}-${item.variant}-$indexInVariant", item.variant)
+        }
+        plan
+    }
+}
+
+private fun buildSeed(catalogue: Catalogue, decisions: List<EntryDecision>): SeedFile {
+    var sortOrder = 0
+    val entries = decisions.flatMap { decision ->
+        val mapping = decision.mapping
+        val (windowId, category) = when (mapping) {
+            is Mapping.ToWindow -> mapping.windowId to mapping.category
+            is Mapping.Situational -> "none" to mapping.category
+            is Mapping.Ambiguous -> "none" to "PENDING_REVIEW_SPLIT"
+            else -> return@flatMap emptyList()
+        }
+        val items = extractDuaSummaries(decision.entry)
+        if (items.isEmpty()) return@flatMap emptyList()
+        val plans = planIds(decision.entry, items)
+        items.mapIndexed { index, item ->
+            SeedEntry(
+                id = plans[index].id,
+                window = windowId,
+                category = category,
+                arabic = item.dua.arabic,
+                transliteration = item.dua.transliteration,
+                translation = item.dua.translation,
+                repeatCount = 1,
+                virtueNote = "",
+                source = buildString {
+                    append("Hisn al-Muslim ")
+                    append(decision.entry.sourceReference ?: "—")
+                    append(" · OpenDua ")
+                    append(decision.entry.id)
+                },
+                grading = "",
+                audioPath = item.audioFile?.let { "$AUDIO_ASSET_PREFIX/$it" },
+                verified = false,
+                essential = WindowMapping.isEssentialProposal(decision.entry.slug),
+                variant = plans[index].variant,
+                sortOrder = sortOrder++,
+            )
+        }
+    }
+
+    return SeedFile(
+        schemaVersion = 1,
+        source = SeedSource(
+            id = "opendua",
+            version = DATASET_VERSION,
+            contentHash = catalogue.sha256,
+        ),
+        entries = entries,
+    )
 }
 
 // ---------------------------------------------------------------- reporting
 
 private fun buildReport(catalogue: Catalogue, decisions: List<EntryDecision>): String {
-    val byWindow = decisions.filter { it.mapping is Mapping.ToWindow }
+    val seedable = decisions.filter {
+        it.mapping is Mapping.ToWindow || it.mapping is Mapping.Situational || it.mapping is Mapping.Ambiguous
+    }
+    val totalDuas = seedable.sumOf { it.duas.size }
+    val mappedAudio = seedable.sumOf { d -> d.duas.count { it.audioFile != null } }
+    val unmappedAudio = seedable.flatMap { d -> d.duas.filter { it.audioFile == null }.map { d to it } }
+
+    val byWindow = seedable.filter { it.mapping is Mapping.ToWindow }
         .groupBy { (it.mapping as Mapping.ToWindow).windowId }
-    val bySituational = decisions.filter { it.mapping is Mapping.Situational }
+    val bySituational = seedable.filter { it.mapping is Mapping.Situational }
         .groupBy { (it.mapping as Mapping.Situational).category }
     val ambiguous = decisions.filter { it.mapping is Mapping.Ambiguous }
     val held = decisions.filter { it.mapping is Mapping.Held }
     val unknown = decisions.filter { it.mapping is Mapping.Unknown }
-
-    val invocationDuas = decisions.filter { it.isInvocation }.sumOf { it.duas.size }
-    val withRecordings = decisions.count { it.recordingCount > 0 }
-    val missingArabic = decisions.count { d -> d.duas.isNotEmpty() && d.duas.any { !it.hasArabic } }
-
-    fun table(rows: List<String>): String =
-        if (rows.isEmpty()) "_none_\n" else "| Collection | Entries | Duas |\n|---|---:|---:|\n" +
-            rows.joinToString("\n") + "\n"
+    val multiVariant = seedable.filter { d -> d.duas.map { it.variant }.distinct().size > 1 }
 
     return buildString {
-        appendLine("# OpenDua import dry-run — dataset $DATASET_VERSION")
+        appendLine("# OpenDua import dry-run — dataset $DATASET_VERSION (audio $AUDIO_VERSION)")
         appendLine()
         appendLine("Generated: ${Instant.now()}")
         appendLine("Pinned URL: $DATASET_URL")
         appendLine("SHA-256: `${catalogue.sha256}` · ${catalogue.bytes} bytes (cached at `${catalogue.file.relativeTo(projectRoot()).path}`)")
         appendLine()
-        appendLine("**This is a proposal for review. Nothing has been bundled into the app.**")
+        appendLine("**This is a proposal for review. Nothing has been bundled into the app by this tool.**")
         appendLine("Arabic, transliteration and translation are copied unchanged from OpenDua (CC BY 4.0);")
-        appendLine("window/category assignment is the app's own mapping and is what needs sign-off.")
+        appendLine("window/category, essential flags and audio pairing are the app's own mapping and need sign-off.")
         appendLine()
         appendLine("## Totals")
         appendLine()
         appendLine("- entries in dataset: ${decisions.size}")
-        appendLine("- invocation entries with duas: ${decisions.count { it.isInvocation && it.duas.isNotEmpty() }} (dua items: $invocationDuas)")
-        appendLine("- entries with audio recordings: $withRecordings (NOT bundled in this phase; audio ships from Phase 3 under the OpenDua Audio Licence)")
-        appendLine("- entries with missing Arabic text: $missingArabic")
+        appendLine("- seed dua entries emitted (all variations): $totalDuas")
+        appendLine("- with a paired recording: $mappedAudio")
+        appendLine("- without a paired recording: ${unmappedAudio.size} (reasons below)")
+        appendLine("- entries with missing Arabic text: ${seedable.count { d -> d.duas.any { !it.hasArabic } }}")
         appendLine()
         appendLine("## Timeline window proposals")
         appendLine()
-        val windowRows = byWindow.entries.sortedBy { (window, _) ->
-            WindowMapping.timelineWindowIds.indexOf(window)
-        }.map { (window, list) ->
-            val collections = list.mapNotNull { it.collectionSlug }.distinct().size
-            "| $window | $collections | ${list.size} | ${list.sumOf { it.duas.size }} |"
-        }
         append("| Window | Collections | Entries | Duas |\n|---|---:|---:|---:|\n")
-        if (windowRows.isEmpty()) appendLine("| _none_ | | | |") else appendLine(windowRows.joinToString("\n"))
+        byWindow.entries.sortedBy { WindowMapping.timelineWindowIds.indexOf(it.key) }.forEach { (window, list) ->
+            appendLine("| $window | ${list.mapNotNull { it.collectionSlug }.distinct().size} | ${list.size} | ${list.sumOf { it.duas.size }} |")
+        }
         appendLine()
         appendLine("Note: `fajr_morning` and `asr_evening` have no dedicated collections; their entries")
         appendLine("come from the morning-and-evening chapter once its entry-level split is approved.")
@@ -249,10 +354,37 @@ private fun buildReport(catalogue: Catalogue, decisions: List<EntryDecision>): S
         appendLine("## Situational category proposals")
         appendLine()
         append("| Category | Collections | Entries | Duas |\n|---|---:|---:|---:|\n")
-        appendLine(bySituational.entries.sortedBy { it.key }.joinToString("\n") { (cat, list) ->
-            val collections = list.mapNotNull { it.collectionSlug }.distinct().size
-            "| $cat | $collections | ${list.size} | ${list.sumOf { it.duas.size }} |"
-        }.ifEmpty { "| _none_ | | | |" })
+        bySituational.entries.sortedBy { it.key }.forEach { (cat, list) ->
+            appendLine("| $cat | ${list.mapNotNull { it.collectionSlug }.distinct().size} | ${list.size} | ${list.sumOf { it.duas.size }} |")
+        }
+        appendLine()
+        appendLine("## Variants (an entry with several variations contributes one seed entry per variant)")
+        appendLine()
+        if (multiVariant.isEmpty()) {
+            appendLine("_none_")
+        } else {
+            appendLine("| Entry | Variants with duas |")
+            appendLine("|---|---|")
+            multiVariant.forEach { d ->
+                val variants = d.duas.groupBy { it.variant }.mapValues { it.value.size }
+                appendLine("| ${d.entry.id} `${d.entry.slug}` | ${variants.entries.joinToString { "${it.key} (${it.value})" }} |")
+            }
+        }
+        appendLine()
+        appendLine("## Audio pairing (OpenDua audio $AUDIO_VERSION)")
+        appendLine()
+        appendLine("Rule: paired by index only when a recitation step has as many recordings as duas;")
+        appendLine("otherwise no audio path is set (never guessed).")
+        appendLine()
+        if (unmappedAudio.isEmpty()) {
+            appendLine("_All seed dua entries have a paired recording._")
+        } else {
+            appendLine("| Entry | Dua | Variant | Reason |")
+            appendLine("|---|---|---|---|")
+            unmappedAudio.forEach { (d, dua) ->
+                appendLine("| ${d.entry.id} `${d.entry.slug}` | ${dua.id} | ${dua.variant} | ${dua.audioNote} |")
+            }
+        }
         appendLine()
         appendLine("## Ambiguous — needs an entry-level split before import")
         appendLine()
@@ -270,16 +402,13 @@ private fun buildReport(catalogue: Catalogue, decisions: List<EntryDecision>): S
         }
         appendLine("## Held — virtue context, not standalone duas")
         appendLine()
-        held.forEach { d ->
-            appendLine("- **${d.collectionSlug}** (${d.entry.id})")
-        }
+        held.forEach { d -> appendLine("- **${d.collectionSlug}** (${d.entry.id})") }
         appendLine()
         appendLine("## Unknown slugs (must be resolved before approval)")
         appendLine()
-        unknown.forEach { d ->
+        if (unknown.isEmpty()) appendLine("_none_") else unknown.forEach { d ->
             appendLine("- `${d.collectionSlug}` — ${d.entry.id} “${d.entry.title}”")
         }
-        if (unknown.isEmpty()) appendLine("_none_")
         appendLine()
         appendLine("## Essential-mode proposal (editorial picks, no text changed)")
         appendLine()
@@ -287,15 +416,14 @@ private fun buildReport(catalogue: Catalogue, decisions: List<EntryDecision>): S
         appendLine()
         WindowMapping.essentialSlugs.sorted().forEach { slug ->
             val hits = decisions.filter { it.entry.slug == slug }
-            appendLine("- `$slug` -> ${hits.joinToString { it.entry.id } }")
+            appendLine("- `$slug` -> ${hits.joinToString { it.entry.id }}")
         }
         appendLine()
         appendLine("## Field coverage gaps (resolve during scholar review)")
         appendLine()
-        appendLine("- **Grading:** OpenDua exposes structured references; this tool does NOT interpret")
-        appendLine("  them. Every emitted entry has `grading = \"\"` pending the cross-check against")
+        appendLine("- **Grading / virtueNote:** OpenDua exposes structured references, not gradings; this tool does NOT interpret")
+        appendLine("  them. Every emitted entry has `grading = \"\"` and `virtueNote = \"\"` pending the cross-check against")
         appendLine("  Morning-And-Evening-Adhkar-DB (MIT) and hadith-api (Unlicense) plus scholar review.")
-        appendLine("- **Virtue notes:** held narration/instruction entries are the raw material; extraction is manual.")
         appendLine("- **Repeat counts:** not carried in the parsed fields; default 1 pending review.")
         appendLine()
         appendLine("## Collection mapping detail")
@@ -316,68 +444,23 @@ private fun buildReport(catalogue: Catalogue, decisions: List<EntryDecision>): S
 }
 
 private fun printSummary(decisions: List<EntryDecision>) {
-    val byWindow = decisions.filter { it.mapping is Mapping.ToWindow }
+    val seedable = decisions.filter {
+        it.mapping is Mapping.ToWindow || it.mapping is Mapping.Situational || it.mapping is Mapping.Ambiguous
+    }
+    val byWindow = seedable.filter { it.mapping is Mapping.ToWindow }
         .groupBy { (it.mapping as Mapping.ToWindow).windowId }
     println()
-    println("Dry-run summary (dataset $DATASET_VERSION):")
-    println("  entries:            ${decisions.size}")
-    println("  -> timeline windows: ${byWindow.entries.sortedBy { WindowMapping.timelineWindowIds.indexOf(it.key) }.joinToString { "${it.key}=${it.value.size}" }}")
-    println("  -> situational:      ${decisions.count { it.mapping is Mapping.Situational }}")
-    println("  -> ambiguous:        ${decisions.count { it.mapping is Mapping.Ambiguous }} (morning/evening split pending)")
+    println("Import summary (dataset $DATASET_VERSION, audio $AUDIO_VERSION):")
+    println("  catalogue entries:   ${decisions.size}")
+    println("  seed dua entries:    ${seedable.sumOf { it.duas.size }} (all variations)")
+    println("  -> timeline windows: ${byWindow.entries.sortedBy { WindowMapping.timelineWindowIds.indexOf(it.key) }.joinToString { "${it.key}=${it.value.sumOf { d -> d.duas.size }}" }}")
+    println("  -> situational:      ${seedable.count { it.mapping is Mapping.Situational }} collections, ${seedable.filter { it.mapping is Mapping.Situational }.sumOf { it.duas.size }} duas")
+    println("  -> ambiguous:        ${decisions.count { it.mapping is Mapping.Ambiguous }} entries (morning/evening split pending)")
     println("  -> held (virtue):    ${decisions.count { it.mapping is Mapping.Held }}")
     println("  -> unknown slugs:    ${decisions.count { it.mapping is Mapping.Unknown }}")
-    println("  -> with recordings:  ${decisions.count { it.recordingCount > 0 }} (not bundled yet)")
+    println("  -> audio paired:     ${seedable.sumOf { d -> d.duas.count { it.audioFile != null } }} / ${seedable.sumOf { it.duas.size }} dua entries")
     println()
     println("Review docs/content-review/import-dryrun-$DATASET_VERSION.md before approving anything.")
-}
-
-// ---------------------------------------------------------------- seed build
-
-private fun buildSeed(catalogue: Catalogue, decisions: List<EntryDecision>): SeedFile {
-    val entries = decisions
-        .filter { it.mapping is Mapping.ToWindow || it.mapping is Mapping.Situational || it.mapping is Mapping.Ambiguous }
-        .flatMapIndexed { index, decision ->
-            val (windowId, category) = when (val m = decision.mapping) {
-                is Mapping.ToWindow -> m.windowId to m.category
-                is Mapping.Situational -> "none" to m.category
-                is Mapping.Ambiguous -> "none" to "PENDING_REVIEW_SPLIT"
-                else -> return@flatMapIndexed emptyList()
-            }
-            decision.duas.mapIndexed { duaIndex, _ ->
-                val dua = extractDuas(decision.entry)[duaIndex]
-                SeedEntry(
-                    id = if (decision.duas.size > 1) "${decision.entry.id}-${duaIndex + 1}" else decision.entry.id,
-                    window = windowId,
-                    category = category,
-                    arabic = dua.arabic,
-                    transliteration = dua.transliteration,
-                    translation = dua.translation,
-                    repeatCount = 1,
-                    virtueNote = "",
-                    source = buildString {
-                        append("Hisn al-Muslim ")
-                        append(decision.entry.sourceReference ?: "—")
-                        append(" · OpenDua ")
-                        append(decision.entry.id)
-                    },
-                    grading = "",
-                    audioPath = null,
-                    verified = false,
-                    essential = WindowMapping.isEssentialProposal(decision.entry.slug),
-                    sortOrder = index,
-                )
-            }
-        }
-
-    return SeedFile(
-        schemaVersion = 1,
-        source = SeedSource(
-            id = "opendua",
-            version = DATASET_VERSION,
-            contentHash = catalogue.sha256,
-        ),
-        entries = entries,
-    )
 }
 
 // ---------------------------------------------------------------- crosscheck

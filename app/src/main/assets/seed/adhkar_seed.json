@@ -17,9 +17,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 1 · OpenDua entry-000001",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-001.mp3",
       "verified": false,
       "essential": true,
+      "variant": "",
       "sortOrder": 0
     },
     {
@@ -33,9 +34,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 2 · OpenDua entry-000002",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-002.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 1
     },
     {
@@ -49,9 +51,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 3 · OpenDua entry-000003",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-003.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 2
     },
     {
@@ -65,9 +68,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 4 · OpenDua entry-000004",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-004.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 3
     },
     {
@@ -81,9 +85,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 5 · OpenDua entry-000005",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-005.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 4
     },
     {
@@ -97,9 +102,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 6 · OpenDua entry-000006",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-006.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 5
     },
     {
@@ -113,9 +119,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 7 · OpenDua entry-000007",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-007.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 6
     },
     {
@@ -129,9 +136,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 8 · OpenDua entry-000008",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-008.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 7
     },
     {
@@ -145,9 +153,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 9 · OpenDua entry-000009",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-009.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 8
     },
     {
@@ -161,9 +170,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 10 · OpenDua entry-000010",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-010.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 9
     },
     {
@@ -177,9 +187,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 11 · OpenDua entry-000011",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-011.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 10
     },
     {
@@ -193,9 +204,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 12 · OpenDua entry-000012",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-012.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 11
     },
     {
@@ -209,9 +221,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 13 · OpenDua entry-000013",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-013.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 12
     },
     {
@@ -225,9 +238,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 14 · OpenDua entry-000014",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-014.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 13
     },
     {
@@ -241,9 +255,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 15 · OpenDua entry-000015",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-015.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 14
     },
     {
@@ -257,9 +272,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 16 · OpenDua entry-000016",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-016.mp3",
       "verified": false,
       "essential": true,
+      "variant": "",
       "sortOrder": 15
     },
     {
@@ -273,9 +289,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 17 · OpenDua entry-000017",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-017.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 16
     },
     {
@@ -289,9 +306,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 18 · OpenDua entry-000018",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-018.mp3",
       "verified": false,
       "essential": true,
+      "variant": "",
       "sortOrder": 17
     },
     {
@@ -305,9 +323,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 19 · OpenDua entry-000019",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-019.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 18
     },
     {
@@ -321,9 +340,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 20 · OpenDua entry-000020",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-020.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 19
     },
     {
@@ -337,9 +357,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 21 · OpenDua entry-000021",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-021.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 20
     },
     {
@@ -353,9 +374,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 22 · OpenDua entry-000022",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-022.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 21
     },
     {
@@ -369,9 +391,10 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 23 · OpenDua entry-000023",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-023.mp3",
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 22
     },
     {
@@ -385,10 +408,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 25 · OpenDua entry-000025",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-025.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 24
+      "variant": "",
+      "sortOrder": 23
     },
     {
       "id": "entry-000027",
@@ -401,10 +425,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 27 · OpenDua entry-000027",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-027.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 26
+      "variant": "",
+      "sortOrder": 24
     },
     {
       "id": "entry-000028",
@@ -417,10 +442,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 28 · OpenDua entry-000028",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-028.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 27
+      "variant": "",
+      "sortOrder": 25
     },
     {
       "id": "entry-000029",
@@ -433,10 +459,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 29 · OpenDua entry-000029",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-029.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 28
+      "variant": "",
+      "sortOrder": 26
     },
     {
       "id": "entry-000030",
@@ -449,10 +476,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 30 · OpenDua entry-000030",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-030.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 29
+      "variant": "",
+      "sortOrder": 27
     },
     {
       "id": "entry-000031-1",
@@ -468,7 +496,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 30
+      "variant": "",
+      "sortOrder": 28
     },
     {
       "id": "entry-000031-2",
@@ -484,7 +513,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 30
+      "variant": "",
+      "sortOrder": 29
     },
     {
       "id": "entry-000031-3",
@@ -500,6 +530,7 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
+      "variant": "",
       "sortOrder": 30
     },
     {
@@ -516,7 +547,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 30
+      "variant": "",
+      "sortOrder": 31
     },
     {
       "id": "entry-000032",
@@ -529,10 +561,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 32 · OpenDua entry-000032",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-032.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 31
+      "variant": "",
+      "sortOrder": 32
     },
     {
       "id": "entry-000033",
@@ -545,10 +578,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 33 · OpenDua entry-000033",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-033.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 32
+      "variant": "",
+      "sortOrder": 33
     },
     {
       "id": "entry-000034",
@@ -561,10 +595,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 34 · OpenDua entry-000034",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-034.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 33
+      "variant": "",
+      "sortOrder": 34
     },
     {
       "id": "entry-000035",
@@ -577,10 +612,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 35 · OpenDua entry-000035",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-035.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 34
+      "variant": "",
+      "sortOrder": 35
     },
     {
       "id": "entry-000036",
@@ -593,10 +629,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 36 · OpenDua entry-000036",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-036.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 35
+      "variant": "",
+      "sortOrder": 36
     },
     {
       "id": "entry-000037",
@@ -609,10 +646,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 37 · OpenDua entry-000037",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-037.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 36
+      "variant": "",
+      "sortOrder": 37
     },
     {
       "id": "entry-000038",
@@ -625,10 +663,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 38 · OpenDua entry-000038",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-038.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 37
+      "variant": "",
+      "sortOrder": 38
     },
     {
       "id": "entry-000039",
@@ -641,10 +680,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 39 · OpenDua entry-000039",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-039.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 38
+      "variant": "",
+      "sortOrder": 39
     },
     {
       "id": "entry-000040",
@@ -657,10 +697,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 40 · OpenDua entry-000040",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-040.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 39
+      "variant": "",
+      "sortOrder": 40
     },
     {
       "id": "entry-000041",
@@ -673,10 +714,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 41 · OpenDua entry-000041",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-041.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 40
+      "variant": "",
+      "sortOrder": 41
     },
     {
       "id": "entry-000042",
@@ -689,10 +731,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 42 · OpenDua entry-000042",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-042.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 41
+      "variant": "",
+      "sortOrder": 42
     },
     {
       "id": "entry-000043",
@@ -705,10 +748,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 43 · OpenDua entry-000043",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-043.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 42
+      "variant": "",
+      "sortOrder": 43
     },
     {
       "id": "entry-000044",
@@ -721,10 +765,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 44 · OpenDua entry-000044",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-044.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 43
+      "variant": "",
+      "sortOrder": 44
     },
     {
       "id": "entry-000045",
@@ -737,10 +782,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 45 · OpenDua entry-000045",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-045.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 44
+      "variant": "",
+      "sortOrder": 45
     },
     {
       "id": "entry-000046",
@@ -753,10 +799,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 46 · OpenDua entry-000046",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-046.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 45
+      "variant": "",
+      "sortOrder": 46
     },
     {
       "id": "entry-000047",
@@ -769,10 +816,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 47 · OpenDua entry-000047",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-047.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 46
+      "variant": "",
+      "sortOrder": 47
     },
     {
       "id": "entry-000048",
@@ -785,10 +833,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 48 · OpenDua entry-000048",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-048.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 47
+      "variant": "",
+      "sortOrder": 48
     },
     {
       "id": "entry-000049",
@@ -801,10 +850,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 49 · OpenDua entry-000049",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-049.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 48
+      "variant": "",
+      "sortOrder": 49
     },
     {
       "id": "entry-000050",
@@ -817,10 +867,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 50 · OpenDua entry-000050",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-050.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 49
+      "variant": "",
+      "sortOrder": 50
     },
     {
       "id": "entry-000051",
@@ -833,10 +884,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 51 · OpenDua entry-000051",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-051.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 50
+      "variant": "",
+      "sortOrder": 51
     },
     {
       "id": "entry-000052",
@@ -849,10 +901,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 52 · OpenDua entry-000052",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-052.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 51
+      "variant": "",
+      "sortOrder": 52
     },
     {
       "id": "entry-000053",
@@ -865,10 +918,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 53 · OpenDua entry-000053",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-053.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 52
+      "variant": "",
+      "sortOrder": 53
     },
     {
       "id": "entry-000054",
@@ -881,10 +935,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 54 · OpenDua entry-000054",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-054.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 53
+      "variant": "",
+      "sortOrder": 54
     },
     {
       "id": "entry-000055",
@@ -897,10 +952,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 55 · OpenDua entry-000055",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-055.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 54
+      "variant": "",
+      "sortOrder": 55
     },
     {
       "id": "entry-000056",
@@ -913,10 +969,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 56 · OpenDua entry-000056",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-056.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 55
+      "variant": "",
+      "sortOrder": 56
     },
     {
       "id": "entry-000057",
@@ -929,10 +986,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 57 · OpenDua entry-000057",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-057.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 56
+      "variant": "",
+      "sortOrder": 57
     },
     {
       "id": "entry-000058",
@@ -945,10 +1003,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 58 · OpenDua entry-000058",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-058.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 57
+      "variant": "",
+      "sortOrder": 58
     },
     {
       "id": "entry-000059",
@@ -961,10 +1020,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 59 · OpenDua entry-000059",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-059.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 58
+      "variant": "",
+      "sortOrder": 59
     },
     {
       "id": "entry-000060",
@@ -977,10 +1037,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 60 · OpenDua entry-000060",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-060.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 59
+      "variant": "",
+      "sortOrder": 60
     },
     {
       "id": "entry-000061",
@@ -993,10 +1054,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 61 · OpenDua entry-000061",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-061.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 60
+      "variant": "",
+      "sortOrder": 61
     },
     {
       "id": "entry-000062",
@@ -1009,10 +1071,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 62 · OpenDua entry-000062",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-062.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 61
+      "variant": "",
+      "sortOrder": 62
     },
     {
       "id": "entry-000063",
@@ -1025,10 +1088,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 63 · OpenDua entry-000063",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-063.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 62
+      "variant": "",
+      "sortOrder": 63
     },
     {
       "id": "entry-000064",
@@ -1041,10 +1105,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 64 · OpenDua entry-000064",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-064.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 63
+      "variant": "",
+      "sortOrder": 64
     },
     {
       "id": "entry-000065",
@@ -1057,10 +1122,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 65 · OpenDua entry-000065",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-065.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 64
+      "variant": "",
+      "sortOrder": 65
     },
     {
       "id": "entry-000066-1",
@@ -1076,7 +1142,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 65
+      "variant": "",
+      "sortOrder": 66
     },
     {
       "id": "entry-000066-2",
@@ -1092,7 +1159,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 65
+      "variant": "",
+      "sortOrder": 67
     },
     {
       "id": "entry-000067-1",
@@ -1108,7 +1176,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 66
+      "variant": "",
+      "sortOrder": 68
     },
     {
       "id": "entry-000067-2",
@@ -1124,7 +1193,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 66
+      "variant": "",
+      "sortOrder": 69
     },
     {
       "id": "entry-000068",
@@ -1137,10 +1207,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 68 · OpenDua entry-000068",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-068.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 67
+      "variant": "",
+      "sortOrder": 70
     },
     {
       "id": "entry-000069-1",
@@ -1156,7 +1227,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 68
+      "variant": "",
+      "sortOrder": 71
     },
     {
       "id": "entry-000069-2",
@@ -1172,7 +1244,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 68
+      "variant": "",
+      "sortOrder": 72
     },
     {
       "id": "entry-000069-3",
@@ -1188,7 +1261,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 68
+      "variant": "",
+      "sortOrder": 73
     },
     {
       "id": "entry-000069-4",
@@ -1204,7 +1278,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 68
+      "variant": "",
+      "sortOrder": 74
     },
     {
       "id": "entry-000070",
@@ -1217,10 +1292,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 70 · OpenDua entry-000070",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-070.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 69
+      "variant": "",
+      "sortOrder": 75
     },
     {
       "id": "entry-000071",
@@ -1233,10 +1309,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 71 · OpenDua entry-000071",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-071.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 70
+      "variant": "",
+      "sortOrder": 76
     },
     {
       "id": "entry-000072",
@@ -1249,10 +1326,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 72 · OpenDua entry-000072",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-072.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 71
+      "variant": "",
+      "sortOrder": 77
     },
     {
       "id": "entry-000073",
@@ -1265,13 +1343,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 73 · OpenDua entry-000073",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-073.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 72
+      "variant": "",
+      "sortOrder": 78
     },
     {
-      "id": "entry-000074",
+      "id": "entry-000074-religion-life-outcome",
       "window": "none",
       "category": "DECISIONS",
       "arabic": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ {{need}} خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ",
@@ -1281,10 +1360,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 74 · OpenDua entry-000074",
       "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-074.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "religion-life-outcome",
+      "sortOrder": 79
+    },
+    {
+      "id": "entry-000074-immediate-and-later",
+      "window": "none",
+      "category": "DECISIONS",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ {{need}} خَيْرٌ لِي فِي عَاجِلِ أَمْرِي وَآجِلِهِ فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي عَاجِلِ أَمْرِي وَآجِلِهِ فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ",
+      "transliteration": "Allāhumma innī astakhīruka bi-ʿilmika, wa astaqdiruka bi-qudratika, wa asʾaluka min faḍlika l-ʿaẓīmi; fa innaka taqdiru walā aqdiru, wa taʿlamu walā aʿlamu, wa anta ʿallāmu l-ghuyūbi, allāhumma in kunta taʿlamu anna hādhā l-ʾmra {{need}} khayrun lī fī ʿājili amrī wa ājilihi fa iqdurhu lī wa yassirhu lī thmma bārik lī fīhi, waʾin kunta taʿlamu anna hādhā l-ʾamra sharrun lī fī ʿājili amrī wa ājilihi fa iṣrifhu ʿannī wa iṣrifnī ʿanhu wa iqdur liya l-khayra ḥaythu kāna, thumma arḍinī bih",
+      "translation": "‘O Allah, I seek Your counsel by Your knowledge and by Your power I seek strength and I ask You from Your immense favour, for verily You are able while I am not and verily You know while I do not and You are the Knower of the unseen. O Allah, if You know this affair {{need}} to be good for me in relation to the immediate and later consequences of my affair, then decree and facilitate it for me, and bless me with it, and if You know this affair to be ill for me in relation to the immediate and later consequences of my affair, then remove it from me and remove me from it, and decree for me what is good wherever it be and make me satisfied with such.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 74 · OpenDua entry-000074",
+      "grading": "",
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 73
+      "variant": "immediate-and-later",
+      "sortOrder": 80
     },
     {
       "id": "entry-000075",
@@ -1297,10 +1394,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 75 · OpenDua entry-000075",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-075.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 74
+      "variant": "",
+      "sortOrder": 81
     },
     {
       "id": "entry-000076",
@@ -1313,13 +1411,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 76 · OpenDua entry-000076",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-076.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 75
+      "variant": "",
+      "sortOrder": 82
     },
     {
-      "id": "entry-000077",
+      "id": "entry-000077-morning",
       "window": "none",
       "category": "PENDING_REVIEW_SPLIT",
       "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
@@ -1329,13 +1428,31 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 77 · OpenDua entry-000077",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-077-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 76
+      "variant": "morning",
+      "sortOrder": 83
     },
     {
-      "id": "entry-000078",
+      "id": "entry-000077-evening",
+      "window": "none",
+      "category": "PENDING_REVIEW_SPLIT",
+      "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+      "transliteration": "Amsaynā wa amsā l-mulku li-llāhi wa-l-ḥamdu li-llāhi, lā ilāha illā llāhu waḥdahu lā sharīka lahu, lahu l-mulku walahu l-ḥamdu wahuwa ʿalā kulli shayʾin qadīrun, rabbi asʾaluka khayra mā fī hādhihi l-laylati wa khayra mā baʿdahā, wa aʿūdhu bika min sharri mā fī hādhihi l-laylati washarri mā baʿdahā, rabbi aʿūdhu bika mina l-kasali wa sūʾi l-kibari, rabbi aʿūdhu bika min ʿadhābin fī an-nāri wa ʿadhābin fī l-qabr",
+      "translation": "We have entered the evening, and all sovereignty belongs to Allah. All praise is for Allah. None has the right to be worshipped except Allah alone, without partner. To Him belong all sovereignty and praise, and He has power over all things. My Lord, I ask You for the good of this night and what follows it. I seek refuge in You from the evil of this night and what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 77 · OpenDua entry-000077",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-077-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "evening",
+      "sortOrder": 84
+    },
+    {
+      "id": "entry-000078-morning",
       "window": "none",
       "category": "PENDING_REVIEW_SPLIT",
       "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
@@ -1345,10 +1462,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 78 · OpenDua entry-000078",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-078-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 77
+      "variant": "morning",
+      "sortOrder": 85
+    },
+    {
+      "id": "entry-000078-evening",
+      "window": "none",
+      "category": "PENDING_REVIEW_SPLIT",
+      "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+      "transliteration": "Allāhumma bika amsaynā, wabika aṣbaḥnā, wabika naḥyā, wabika namūtu, wa ilayka l-maṣīr",
+      "translation": "O Allah, by You we enter the evening, and by You we enter the morning. By You we live and by You we die, and to You is our return.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 78 · OpenDua entry-000078",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-078-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "evening",
+      "sortOrder": 86
     },
     {
       "id": "entry-000079",
@@ -1361,13 +1496,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 79 · OpenDua entry-000079",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-079.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 78
+      "variant": "",
+      "sortOrder": 87
     },
     {
-      "id": "entry-000080",
+      "id": "entry-000080-morning",
       "window": "none",
       "category": "PENDING_REVIEW_SPLIT",
       "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
@@ -1377,13 +1513,31 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 80 · OpenDua entry-000080",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-080-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 79
+      "variant": "morning",
+      "sortOrder": 88
     },
     {
-      "id": "entry-000081",
+      "id": "entry-000080-evening",
+      "window": "none",
+      "category": "PENDING_REVIEW_SPLIT",
+      "arabic": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+      "transliteration": "Allāhumma innī amsaytu ushhiduka, wa ushhidu ḥamalata ʿarshika, wa malāʾikatika, wa jamīʿa khalqika, annaka anta llāhu lā ilāha illā anta waḥdaka lā sharīka laka, waʾanna muḥammadan ʿabduka wa rasūluk",
+      "translation": "O Allah, I have entered the evening, and I call You, the bearers of Your Throne, Your angels, and all Your creation to witness that You are Allah. None has the right to be worshipped except You alone, without partner, and Muhammad is Your servant and messenger.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 80 · OpenDua entry-000080",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-080-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "evening",
+      "sortOrder": 89
+    },
+    {
+      "id": "entry-000081-morning",
       "window": "none",
       "category": "PENDING_REVIEW_SPLIT",
       "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
@@ -1393,10 +1547,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 81 · OpenDua entry-000081",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-081-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 80
+      "variant": "morning",
+      "sortOrder": 90
+    },
+    {
+      "id": "entry-000081-evening",
+      "window": "none",
+      "category": "PENDING_REVIEW_SPLIT",
+      "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+      "transliteration": "Allāhumma mā amsā bī min niʿmatin aw bi-aḥadin min khalqika fa minka waḥdaka lā sharīka laka, falaka l-ḥamdu walaka ash-shukr",
+      "translation": "O Allah, whatever blessing has come to me or to any of Your creation this evening is from You alone, without partner. To You belongs all praise, and to You belongs all thanks.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 81 · OpenDua entry-000081",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-081-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "evening",
+      "sortOrder": 91
     },
     {
       "id": "entry-000082",
@@ -1409,10 +1581,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 82 · OpenDua entry-000082",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-082.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 81
+      "variant": "",
+      "sortOrder": 92
     },
     {
       "id": "entry-000083",
@@ -1425,10 +1598,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 83 · OpenDua entry-000083",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-083.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 82
+      "variant": "",
+      "sortOrder": 93
     },
     {
       "id": "entry-000084",
@@ -1441,10 +1615,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 84 · OpenDua entry-000084",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-084.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 83
+      "variant": "",
+      "sortOrder": 94
     },
     {
       "id": "entry-000085",
@@ -1457,10 +1632,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 85 · OpenDua entry-000085",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-085.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 84
+      "variant": "",
+      "sortOrder": 95
     },
     {
       "id": "entry-000086",
@@ -1473,10 +1649,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 86 · OpenDua entry-000086",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-086.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 85
+      "variant": "",
+      "sortOrder": 96
     },
     {
       "id": "entry-000087",
@@ -1489,10 +1666,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 87 · OpenDua entry-000087",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-087.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 86
+      "variant": "",
+      "sortOrder": 97
     },
     {
       "id": "entry-000088",
@@ -1505,13 +1683,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 88 · OpenDua entry-000088",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-088.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 87
+      "variant": "",
+      "sortOrder": 98
     },
     {
-      "id": "entry-000089",
+      "id": "entry-000089-morning",
       "window": "none",
       "category": "PENDING_REVIEW_SPLIT",
       "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
@@ -1521,13 +1700,31 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 89 · OpenDua entry-000089",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-089-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 88
+      "variant": "morning",
+      "sortOrder": 99
     },
     {
-      "id": "entry-000090",
+      "id": "entry-000089-evening",
+      "window": "none",
+      "category": "PENDING_REVIEW_SPLIT",
+      "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",
+      "transliteration": "Amsaynā wa amsā l-mulku li-llāhi rabbi l-ʿālamīna, allāhumma innī asʾaluka khayra hādhihi l-laylati: fatḥahā, wa naṣrahā, wa nūrahā, wa barakatahā, wa hudāhā, wa aʿūdhu bika min sharri mā fīhā washarri mā baʿdahā",
+      "translation": "We have entered the evening, and all sovereignty belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this night: its success, victory, light, blessing, and guidance. I seek refuge in You from the evil within it and the evil that follows it.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 89 · OpenDua entry-000089",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-089-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "evening",
+      "sortOrder": 100
+    },
+    {
+      "id": "entry-000090-morning",
       "window": "none",
       "category": "PENDING_REVIEW_SPLIT",
       "arabic": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
@@ -1537,10 +1734,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 90 · OpenDua entry-000090",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-090-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 89
+      "variant": "morning",
+      "sortOrder": 101
+    },
+    {
+      "id": "entry-000090-evening",
+      "window": "none",
+      "category": "PENDING_REVIEW_SPLIT",
+      "arabic": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+      "transliteration": "Amsaynā ʿalā fiṭrati l-ʾislāmi, wa ʿalā ka-limati l-ʾikhlāṣi, wa ʿalā dīni nabiyyinā muḥammadin ṣallā llāh ʿalayhi wa sallam, wa ʿalā millati abīnā ibrāhīma, ḥanīfan musliman wamā kāna mina l-mushrikīn",
+      "translation": "We have entered the evening upon the natural way of Islam, the declaration of sincere faith, the religion of our Prophet Muhammad (may Allah’s peace and blessings be upon him), and the faith of our forefather Ibraheem, who was upright, a Muslim, and not among those who associate partners with Allah.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 90 · OpenDua entry-000090",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-090-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "evening",
+      "sortOrder": 102
     },
     {
       "id": "entry-000091",
@@ -1553,10 +1768,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 91 · OpenDua entry-000091",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-091.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 90
+      "variant": "",
+      "sortOrder": 103
     },
     {
       "id": "entry-000092",
@@ -1569,10 +1785,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 92 · OpenDua entry-000092",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-092.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 91
+      "variant": "",
+      "sortOrder": 104
     },
     {
       "id": "entry-000093",
@@ -1585,10 +1802,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 93 · OpenDua entry-000093",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-093.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 92
+      "variant": "",
+      "sortOrder": 105
     },
     {
       "id": "entry-000094",
@@ -1601,10 +1819,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 94 · OpenDua entry-000094",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-094.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 93
+      "variant": "",
+      "sortOrder": 106
     },
     {
       "id": "entry-000095",
@@ -1617,10 +1836,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 95 · OpenDua entry-000095",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-095.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 94
+      "variant": "",
+      "sortOrder": 107
     },
     {
       "id": "entry-000096",
@@ -1633,10 +1853,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 96 · OpenDua entry-000096",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-096.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 95
+      "variant": "",
+      "sortOrder": 108
     },
     {
       "id": "entry-000097",
@@ -1649,10 +1870,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 97 · OpenDua entry-000097",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-097.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 96
+      "variant": "",
+      "sortOrder": 109
     },
     {
       "id": "entry-000098",
@@ -1665,10 +1887,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 98 · OpenDua entry-000098",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-098.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 97
+      "variant": "",
+      "sortOrder": 110
     },
     {
       "id": "entry-000099",
@@ -1681,10 +1904,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 99 · OpenDua entry-000099",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-099.mp3",
       "verified": false,
       "essential": true,
-      "sortOrder": 98
+      "variant": "",
+      "sortOrder": 111
     },
     {
       "id": "entry-000100",
@@ -1697,10 +1921,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 100 · OpenDua entry-000100",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-100.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 99
+      "variant": "",
+      "sortOrder": 112
     },
     {
       "id": "entry-000101",
@@ -1713,10 +1938,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 101 · OpenDua entry-000101",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-101.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 100
+      "variant": "",
+      "sortOrder": 113
     },
     {
       "id": "entry-000102",
@@ -1729,10 +1955,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 102 · OpenDua entry-000102",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-102.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 101
+      "variant": "",
+      "sortOrder": 114
     },
     {
       "id": "entry-000103",
@@ -1745,10 +1972,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 103 · OpenDua entry-000103",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-103.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 102
+      "variant": "",
+      "sortOrder": 115
     },
     {
       "id": "entry-000104",
@@ -1761,10 +1989,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 104 · OpenDua entry-000104",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-104.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 103
+      "variant": "",
+      "sortOrder": 116
     },
     {
       "id": "entry-000105",
@@ -1777,10 +2006,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 105 · OpenDua entry-000105",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-105.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 104
+      "variant": "",
+      "sortOrder": 117
     },
     {
       "id": "entry-000106-1",
@@ -1796,7 +2026,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 105
+      "variant": "",
+      "sortOrder": 118
     },
     {
       "id": "entry-000106-2",
@@ -1812,7 +2043,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 105
+      "variant": "",
+      "sortOrder": 119
     },
     {
       "id": "entry-000106-3",
@@ -1828,7 +2060,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 105
+      "variant": "",
+      "sortOrder": 120
     },
     {
       "id": "entry-000107",
@@ -1841,10 +2074,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 107 · OpenDua entry-000107",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-107.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 106
+      "variant": "",
+      "sortOrder": 121
     },
     {
       "id": "entry-000108",
@@ -1857,10 +2091,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 108 · OpenDua entry-000108",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-108.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 107
+      "variant": "",
+      "sortOrder": 122
     },
     {
       "id": "entry-000109",
@@ -1873,10 +2108,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 109 · OpenDua entry-000109",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-109.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 108
+      "variant": "",
+      "sortOrder": 123
     },
     {
       "id": "entry-000111",
@@ -1889,10 +2125,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 111 · OpenDua entry-000111",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-111.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 110
+      "variant": "",
+      "sortOrder": 124
     },
     {
       "id": "entry-000112",
@@ -1905,10 +2142,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 112 · OpenDua entry-000112",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-112.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 111
+      "variant": "",
+      "sortOrder": 125
     },
     {
       "id": "entry-000113",
@@ -1921,10 +2159,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 113 · OpenDua entry-000113",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-113.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 112
+      "variant": "",
+      "sortOrder": 126
     },
     {
       "id": "entry-000116",
@@ -1937,10 +2176,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 116 · OpenDua entry-000116",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-116.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 115
+      "variant": "",
+      "sortOrder": 127
     },
     {
       "id": "entry-000117",
@@ -1953,10 +2193,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 117 · OpenDua entry-000117",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-117.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 116
+      "variant": "",
+      "sortOrder": 128
     },
     {
       "id": "entry-000118",
@@ -1969,10 +2210,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 118 · OpenDua entry-000118",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-118.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 117
+      "variant": "",
+      "sortOrder": 129
     },
     {
       "id": "entry-000119-1",
@@ -1988,7 +2230,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 118
+      "variant": "",
+      "sortOrder": 130
     },
     {
       "id": "entry-000119-2",
@@ -2004,7 +2247,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 118
+      "variant": "",
+      "sortOrder": 131
     },
     {
       "id": "entry-000120",
@@ -2017,10 +2261,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 120 · OpenDua entry-000120",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-120.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 119
+      "variant": "",
+      "sortOrder": 132
     },
     {
       "id": "entry-000121",
@@ -2033,10 +2278,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 121 · OpenDua entry-000121",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-121.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 120
+      "variant": "",
+      "sortOrder": 133
     },
     {
       "id": "entry-000122",
@@ -2049,10 +2295,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 122 · OpenDua entry-000122",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-122.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 121
+      "variant": "",
+      "sortOrder": 134
     },
     {
       "id": "entry-000123",
@@ -2065,10 +2312,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 123 · OpenDua entry-000123",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-123.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 122
+      "variant": "",
+      "sortOrder": 135
     },
     {
       "id": "entry-000124",
@@ -2081,10 +2329,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 124 · OpenDua entry-000124",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-124.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 123
+      "variant": "",
+      "sortOrder": 136
     },
     {
       "id": "entry-000125",
@@ -2097,10 +2346,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 125 · OpenDua entry-000125",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-125.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 124
+      "variant": "",
+      "sortOrder": 137
     },
     {
       "id": "entry-000126",
@@ -2113,10 +2363,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 126 · OpenDua entry-000126",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-126.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 125
+      "variant": "",
+      "sortOrder": 138
     },
     {
       "id": "entry-000127",
@@ -2129,10 +2380,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 127 · OpenDua entry-000127",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-127.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 126
+      "variant": "",
+      "sortOrder": 139
     },
     {
       "id": "entry-000128",
@@ -2145,10 +2397,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 128 · OpenDua entry-000128",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-128.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 127
+      "variant": "",
+      "sortOrder": 140
     },
     {
       "id": "entry-000129",
@@ -2161,10 +2414,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 129 · OpenDua entry-000129",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-129.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 128
+      "variant": "",
+      "sortOrder": 141
     },
     {
       "id": "entry-000130",
@@ -2177,10 +2431,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 130 · OpenDua entry-000130",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-130.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 129
+      "variant": "",
+      "sortOrder": 142
     },
     {
       "id": "entry-000131",
@@ -2193,10 +2448,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 131 · OpenDua entry-000131",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-131.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 130
+      "variant": "",
+      "sortOrder": 143
     },
     {
       "id": "entry-000132",
@@ -2209,10 +2465,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 132 · OpenDua entry-000132",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-132.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 131
+      "variant": "",
+      "sortOrder": 144
     },
     {
       "id": "entry-000134",
@@ -2225,10 +2482,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 134 · OpenDua entry-000134",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-134.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 133
+      "variant": "",
+      "sortOrder": 145
     },
     {
       "id": "entry-000135",
@@ -2241,10 +2499,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 135 · OpenDua entry-000135",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-135.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 134
+      "variant": "",
+      "sortOrder": 146
     },
     {
       "id": "entry-000136",
@@ -2257,10 +2516,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 136 · OpenDua entry-000136",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-136.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 135
+      "variant": "",
+      "sortOrder": 147
     },
     {
       "id": "entry-000137",
@@ -2273,10 +2533,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 137 · OpenDua entry-000137",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-137.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 136
+      "variant": "",
+      "sortOrder": 148
     },
     {
       "id": "entry-000138",
@@ -2289,10 +2550,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 138 · OpenDua entry-000138",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-138.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 137
+      "variant": "",
+      "sortOrder": 149
     },
     {
       "id": "entry-000139",
@@ -2305,10 +2567,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 139 · OpenDua entry-000139",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-139.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 138
+      "variant": "",
+      "sortOrder": 150
     },
     {
       "id": "entry-000144",
@@ -2321,10 +2584,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 144 · OpenDua entry-000144",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-144.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 143
+      "variant": "",
+      "sortOrder": 151
     },
     {
       "id": "entry-000145-1",
@@ -2337,10 +2601,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 145 · OpenDua entry-000145",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-145-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 144
+      "variant": "",
+      "sortOrder": 152
     },
     {
       "id": "entry-000145-2",
@@ -2353,10 +2618,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 145 · OpenDua entry-000145",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-145-2.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 144
+      "variant": "",
+      "sortOrder": 153
     },
     {
       "id": "entry-000146",
@@ -2369,10 +2635,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 146 · OpenDua entry-000146",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-146.mp3",
       "verified": false,
       "essential": true,
-      "sortOrder": 145
+      "variant": "",
+      "sortOrder": 154
     },
     {
       "id": "entry-000147",
@@ -2385,10 +2652,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 147 · OpenDua entry-000147",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-147.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 146
+      "variant": "",
+      "sortOrder": 155
     },
     {
       "id": "entry-000148",
@@ -2401,10 +2669,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 148 · OpenDua entry-000148",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-148.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 147
+      "variant": "",
+      "sortOrder": 156
     },
     {
       "id": "entry-000150",
@@ -2417,10 +2686,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 150 · OpenDua entry-000150",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-150.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 148
+      "variant": "",
+      "sortOrder": 157
     },
     {
       "id": "entry-000151",
@@ -2433,10 +2703,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 151 · OpenDua entry-000151",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-151.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 149
+      "variant": "",
+      "sortOrder": 158
     },
     {
       "id": "entry-000152",
@@ -2449,10 +2720,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 152 · OpenDua entry-000152",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-152.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 150
+      "variant": "",
+      "sortOrder": 159
     },
     {
       "id": "entry-000153",
@@ -2465,10 +2737,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 153 · OpenDua entry-000153",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-153.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 151
+      "variant": "",
+      "sortOrder": 160
     },
     {
       "id": "entry-000154",
@@ -2481,10 +2754,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 154 · OpenDua entry-000154",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-154.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 152
+      "variant": "",
+      "sortOrder": 161
     },
     {
       "id": "entry-000155",
@@ -2497,10 +2771,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 155 · OpenDua entry-000155",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-155.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 153
+      "variant": "",
+      "sortOrder": 162
     },
     {
       "id": "entry-000156",
@@ -2513,10 +2788,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 156 · OpenDua entry-000156",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-156.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 154
+      "variant": "",
+      "sortOrder": 163
     },
     {
       "id": "entry-000157",
@@ -2529,10 +2805,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 157 · OpenDua entry-000157",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-157.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 155
+      "variant": "",
+      "sortOrder": 164
     },
     {
       "id": "entry-000158",
@@ -2545,10 +2822,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 158 · OpenDua entry-000158",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-158.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 156
+      "variant": "",
+      "sortOrder": 165
     },
     {
       "id": "entry-000159",
@@ -2561,13 +2839,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 159 · OpenDua entry-000159",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-159.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 157
+      "variant": "",
+      "sortOrder": 166
     },
     {
-      "id": "entry-000160",
+      "id": "entry-000160-primary",
       "window": "none",
       "category": "DEATH_BEREAVEMENT",
       "arabic": "اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ",
@@ -2577,10 +2856,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 160 · OpenDua entry-000160",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-160-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 158
+      "variant": "primary",
+      "sortOrder": 167
+    },
+    {
+      "id": "entry-000160-alternative",
+      "window": "none",
+      "category": "DEATH_BEREAVEMENT",
+      "arabic": "اللَّهُمَّ اجْعَلْهُ فَرَطاً وَذُخْراً لِوَالِدَيْهِ، وَشَفِيعاً مُجَاباً، اللَّهُمَّ ثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَعْظِمْ بِهِ أُجورَهُمَا، وَأَلْحِقْهُ بِصَالِحِ الْمُؤْمِنِينَ، وَاجْعَلْهُ فِي كَفَالَةِ إِبْرَاهِيمَ، وَقِهِ بِرَحْمَتِكَ عَذَابَ الْجَحِيمِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، اللَّهُمَّ اغْفِرْ لِأَسْلاَفِنَا، وَأَفْرَاطِنَا، وَمَنْ سَبَقَنَا بِالْإِيمَانِ",
+      "transliteration": "Allāhumma ijʿalhu fa raṭan wa dhukhran li-wa ad-dayhi, wa shafīʿan mujāban, allāhumma thaqqil bihi mawāzīnahumā, wa aʿẓim bihi ujwrahumā, wa alḥiqhu bi-ṣāliḥi l-muʾminīna, wa ijʿalhu fī ka-fa-l-ti ibrāhīma, waqihi bi-raḥmatika ʿadhāba l-jaḥīmi, wa abdilhu dāran khayran min dārihi, wa ahlan khayran min ahlihi, allāhumma ighfir li-aslāfinā, wa afrāṭinā, waman sabaqanā bi-l-ʾīmān",
+      "translation": "O Allah, make him a forerunner and a treasure for his parents, and an intercessor whose intercession is accepted. O Allah, make their scales heavy through him and increase their rewards through him. Join him with the righteous believers, place him in the care of Ibrahim, and protect him by Your mercy from the punishment of Hell. Grant him a home better than his home and a family better than his family. O Allah, forgive our predecessors, our children who died before us, and those who preceded us in faith.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 160 · OpenDua entry-000160",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-160-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "alternative",
+      "sortOrder": 168
     },
     {
       "id": "entry-000161",
@@ -2593,13 +2890,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 161 · OpenDua entry-000161",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-161.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 159
+      "variant": "",
+      "sortOrder": 169
     },
     {
-      "id": "entry-000162",
+      "id": "entry-000162-primary",
       "window": "none",
       "category": "DEATH_BEREAVEMENT",
       "arabic": "إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ",
@@ -2609,10 +2907,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 162 · OpenDua entry-000162",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-162-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 160
+      "variant": "primary",
+      "sortOrder": 170
+    },
+    {
+      "id": "entry-000162-alternative",
+      "window": "none",
+      "category": "DEATH_BEREAVEMENT",
+      "arabic": "أَعْظَمَ اللَّهُ أَجْرَكَ، وَأَحْسَنَ عَزَاءَكَ، وَغَفَرَ لِمَيِّتِكَ",
+      "transliteration": "Aʿẓama llāhu ajraka, wa aḥsana ʿazāʾaka, wa ghafara li-mayyitik",
+      "translation": "May Allah increase your reward, comfort you in your bereavement, and forgive your deceased.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 162 · OpenDua entry-000162",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-162-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "alternative",
+      "sortOrder": 171
     },
     {
       "id": "entry-000163",
@@ -2625,10 +2941,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 163 · OpenDua entry-000163",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-163.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 161
+      "variant": "",
+      "sortOrder": 172
     },
     {
       "id": "entry-000164",
@@ -2641,10 +2958,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 164 · OpenDua entry-000164",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-164.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 162
+      "variant": "",
+      "sortOrder": 173
     },
     {
       "id": "entry-000165",
@@ -2657,10 +2975,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 165 · OpenDua entry-000165",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-165.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 163
+      "variant": "",
+      "sortOrder": 174
     },
     {
       "id": "entry-000166",
@@ -2673,10 +2992,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 166 · OpenDua entry-000166",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-166.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 164
+      "variant": "",
+      "sortOrder": 175
     },
     {
       "id": "entry-000167",
@@ -2689,10 +3009,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 167 · OpenDua entry-000167",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-167.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 165
+      "variant": "",
+      "sortOrder": 176
     },
     {
       "id": "entry-000168",
@@ -2705,10 +3026,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 168 · OpenDua entry-000168",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-168.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 166
+      "variant": "",
+      "sortOrder": 177
     },
     {
       "id": "entry-000169",
@@ -2721,10 +3043,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 169 · OpenDua entry-000169",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-169.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 167
+      "variant": "",
+      "sortOrder": 178
     },
     {
       "id": "entry-000170",
@@ -2737,10 +3060,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 170 · OpenDua entry-000170",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-170.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 168
+      "variant": "",
+      "sortOrder": 179
     },
     {
       "id": "entry-000171",
@@ -2753,10 +3077,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 171 · OpenDua entry-000171",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-171.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 169
+      "variant": "",
+      "sortOrder": 180
     },
     {
       "id": "entry-000172",
@@ -2769,10 +3094,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 172 · OpenDua entry-000172",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-172.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 170
+      "variant": "",
+      "sortOrder": 181
     },
     {
       "id": "entry-000173",
@@ -2785,10 +3111,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 173 · OpenDua entry-000173",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-173.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 171
+      "variant": "",
+      "sortOrder": 182
     },
     {
       "id": "entry-000174",
@@ -2801,10 +3128,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 174 · OpenDua entry-000174",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-174.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 172
+      "variant": "",
+      "sortOrder": 183
     },
     {
       "id": "entry-000175",
@@ -2817,10 +3145,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 175 · OpenDua entry-000175",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-175.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 173
+      "variant": "",
+      "sortOrder": 184
     },
     {
       "id": "entry-000176",
@@ -2833,10 +3162,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 176 · OpenDua entry-000176",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-176.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 174
+      "variant": "",
+      "sortOrder": 185
     },
     {
       "id": "entry-000177",
@@ -2849,13 +3179,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 177 · OpenDua entry-000177",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-177.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 175
+      "variant": "",
+      "sortOrder": 186
     },
     {
-      "id": "entry-000178",
+      "id": "entry-000178-before-eating",
       "window": "dhuhr_meals",
       "category": "MEALS",
       "arabic": "بِسْمِ اللَّهِ",
@@ -2865,13 +3196,31 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 178 · OpenDua entry-000178",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-178-1.mp3",
       "verified": false,
       "essential": true,
-      "sortOrder": 176
+      "variant": "before-eating",
+      "sortOrder": 187
     },
     {
-      "id": "entry-000179",
+      "id": "entry-000178-when-forgotten",
+      "window": "dhuhr_meals",
+      "category": "MEALS",
+      "arabic": "بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+      "transliteration": "Bismi llāhi fī awwalihi wa ākhirih",
+      "translation": "In the name of Allah at its beginning and its end.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 178 · OpenDua entry-000178",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-178-2.mp3",
+      "verified": false,
+      "essential": true,
+      "variant": "when-forgotten",
+      "sortOrder": 188
+    },
+    {
+      "id": "entry-000179-food",
       "window": "dhuhr_meals",
       "category": "MEALS",
       "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ",
@@ -2881,10 +3230,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 179 · OpenDua entry-000179",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-179-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 177
+      "variant": "food",
+      "sortOrder": 189
+    },
+    {
+      "id": "entry-000179-milk",
+      "window": "dhuhr_meals",
+      "category": "MEALS",
+      "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+      "transliteration": "Allāhumma bārik lanā fīhi wa zidnā minh",
+      "translation": "O Allah, bless it for us and give us more of it.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 179 · OpenDua entry-000179",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-179-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "milk",
+      "sortOrder": 190
     },
     {
       "id": "entry-000180",
@@ -2897,10 +3264,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 180 · OpenDua entry-000180",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-180.mp3",
       "verified": false,
       "essential": true,
-      "sortOrder": 178
+      "variant": "",
+      "sortOrder": 191
     },
     {
       "id": "entry-000181",
@@ -2913,10 +3281,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 181 · OpenDua entry-000181",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-181.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 179
+      "variant": "",
+      "sortOrder": 192
     },
     {
       "id": "entry-000182",
@@ -2929,10 +3298,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 182 · OpenDua entry-000182",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-182.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 180
+      "variant": "",
+      "sortOrder": 193
     },
     {
       "id": "entry-000183",
@@ -2945,10 +3315,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 183 · OpenDua entry-000183",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-183.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 181
+      "variant": "",
+      "sortOrder": 194
     },
     {
       "id": "entry-000184",
@@ -2961,10 +3332,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 184 · OpenDua entry-000184",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-184.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 182
+      "variant": "",
+      "sortOrder": 195
     },
     {
       "id": "entry-000186",
@@ -2977,10 +3349,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 186 · OpenDua entry-000186",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-186.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 184
+      "variant": "",
+      "sortOrder": 196
     },
     {
       "id": "entry-000187",
@@ -2993,10 +3366,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 187 · OpenDua entry-000187",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-187.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 185
+      "variant": "",
+      "sortOrder": 197
     },
     {
       "id": "entry-000188-1",
@@ -3009,10 +3383,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 188 · OpenDua entry-000188",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-188-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 186
+      "variant": "",
+      "sortOrder": 198
     },
     {
       "id": "entry-000188-2",
@@ -3025,10 +3400,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 188 · OpenDua entry-000188",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-188-2.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 186
+      "variant": "",
+      "sortOrder": 199
     },
     {
       "id": "entry-000188-3",
@@ -3041,10 +3417,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 188 · OpenDua entry-000188",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-188-3.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 186
+      "variant": "",
+      "sortOrder": 200
     },
     {
       "id": "entry-000189",
@@ -3057,10 +3434,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 189 · OpenDua entry-000189",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-189.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 187
+      "variant": "",
+      "sortOrder": 201
     },
     {
       "id": "entry-000190",
@@ -3073,10 +3451,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 190 · OpenDua entry-000190",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-190.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 188
+      "variant": "",
+      "sortOrder": 202
     },
     {
       "id": "entry-000191",
@@ -3089,10 +3468,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 191 · OpenDua entry-000191",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-191.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 189
+      "variant": "",
+      "sortOrder": 203
     },
     {
       "id": "entry-000192",
@@ -3105,10 +3485,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 192 · OpenDua entry-000192",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-192.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 190
+      "variant": "",
+      "sortOrder": 204
     },
     {
       "id": "entry-000193",
@@ -3121,10 +3502,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 193 · OpenDua entry-000193",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-193.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 191
+      "variant": "",
+      "sortOrder": 205
     },
     {
       "id": "entry-000194",
@@ -3137,10 +3519,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 194 · OpenDua entry-000194",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-194.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 192
+      "variant": "",
+      "sortOrder": 206
     },
     {
       "id": "entry-000195",
@@ -3153,10 +3536,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 195 · OpenDua entry-000195",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-195.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 193
+      "variant": "",
+      "sortOrder": 207
     },
     {
       "id": "entry-000196",
@@ -3169,10 +3553,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 196 · OpenDua entry-000196",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-196.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 194
+      "variant": "",
+      "sortOrder": 208
     },
     {
       "id": "entry-000197",
@@ -3185,10 +3570,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 197 · OpenDua entry-000197",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-197.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 195
+      "variant": "",
+      "sortOrder": 209
     },
     {
       "id": "entry-000198",
@@ -3201,10 +3587,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 198 · OpenDua entry-000198",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-198.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 196
+      "variant": "",
+      "sortOrder": 210
     },
     {
       "id": "entry-000200",
@@ -3217,10 +3604,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 200 · OpenDua entry-000200",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-200.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 198
+      "variant": "",
+      "sortOrder": 211
     },
     {
       "id": "entry-000201",
@@ -3233,10 +3621,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 201 · OpenDua entry-000201",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-201.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 199
+      "variant": "",
+      "sortOrder": 212
     },
     {
       "id": "entry-000202",
@@ -3249,10 +3638,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 202 · OpenDua entry-000202",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-202.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 200
+      "variant": "",
+      "sortOrder": 213
     },
     {
       "id": "entry-000203",
@@ -3265,10 +3655,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 203 · OpenDua entry-000203",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-203.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 201
+      "variant": "",
+      "sortOrder": 214
     },
     {
       "id": "entry-000204",
@@ -3281,10 +3672,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 204 · OpenDua entry-000204",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-204.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 202
+      "variant": "",
+      "sortOrder": 215
     },
     {
       "id": "entry-000205",
@@ -3297,10 +3689,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 205 · OpenDua entry-000205",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-205.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 203
+      "variant": "",
+      "sortOrder": 216
     },
     {
       "id": "entry-000206",
@@ -3313,13 +3706,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 206 · OpenDua entry-000206",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-206.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 204
+      "variant": "",
+      "sortOrder": 217
     },
     {
-      "id": "entry-000207",
+      "id": "entry-000207-outbound",
       "window": "none",
       "category": "TRAVEL",
       "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
@@ -3329,10 +3723,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 207 · OpenDua entry-000207",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-207-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 205
+      "variant": "outbound",
+      "sortOrder": 218
+    },
+    {
+      "id": "entry-000207-returning",
+      "window": "none",
+      "category": "TRAVEL",
+      "arabic": "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+      "transliteration": "Āyibūna, tāʾibūna, ʿābidūna, li-rabbinā ḥāmidūn",
+      "translation": "We return, repent, worship, and praise our Lord.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 207 · OpenDua entry-000207",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-207-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "returning",
+      "sortOrder": 219
     },
     {
       "id": "entry-000208",
@@ -3345,10 +3757,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 208 · OpenDua entry-000208",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-208.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 206
+      "variant": "",
+      "sortOrder": 220
     },
     {
       "id": "entry-000209",
@@ -3361,10 +3774,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 209 · OpenDua entry-000209",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-209.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 207
+      "variant": "",
+      "sortOrder": 221
     },
     {
       "id": "entry-000210",
@@ -3377,10 +3791,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 210 · OpenDua entry-000210",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-210.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 208
+      "variant": "",
+      "sortOrder": 222
     },
     {
       "id": "entry-000211",
@@ -3393,10 +3808,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 211 · OpenDua entry-000211",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-211.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 209
+      "variant": "",
+      "sortOrder": 223
     },
     {
       "id": "entry-000212",
@@ -3409,10 +3825,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 212 · OpenDua entry-000212",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-212.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 210
+      "variant": "",
+      "sortOrder": 224
     },
     {
       "id": "entry-000213",
@@ -3425,10 +3842,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 213 · OpenDua entry-000213",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-213.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 211
+      "variant": "",
+      "sortOrder": 225
     },
     {
       "id": "entry-000215",
@@ -3441,10 +3859,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 215 · OpenDua entry-000215",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-215.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 213
+      "variant": "",
+      "sortOrder": 226
     },
     {
       "id": "entry-000216",
@@ -3457,10 +3876,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 216 · OpenDua entry-000216",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-216.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 214
+      "variant": "",
+      "sortOrder": 227
     },
     {
       "id": "entry-000217",
@@ -3473,13 +3893,14 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 217 · OpenDua entry-000217",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-217.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 215
+      "variant": "",
+      "sortOrder": 228
     },
     {
-      "id": "entry-000218",
+      "id": "entry-000218-pleased",
       "window": "none",
       "category": "EVERYDAY",
       "arabic": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
@@ -3489,10 +3910,28 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 218 · OpenDua entry-000218",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-218-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 216
+      "variant": "pleased",
+      "sortOrder": 229
+    },
+    {
+      "id": "entry-000218-displeased",
+      "window": "none",
+      "category": "EVERYDAY",
+      "arabic": "الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ",
+      "transliteration": "Al-ḥamdu li-llāhi ʿalā kulli ḥāl",
+      "translation": "All praise is for Allah in every circumstance.",
+      "repeatCount": 1,
+      "virtueNote": "",
+      "source": "Hisn al-Muslim 218 · OpenDua entry-000218",
+      "grading": "",
+      "audioPath": "audio/hisn/v0.0.3/OD-218-2.mp3",
+      "verified": false,
+      "essential": false,
+      "variant": "displeased",
+      "sortOrder": 230
     },
     {
       "id": "entry-000227",
@@ -3505,10 +3944,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 227 · OpenDua entry-000227",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-227.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 217
+      "variant": "",
+      "sortOrder": 231
     },
     {
       "id": "entry-000230",
@@ -3521,10 +3961,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 230 · OpenDua entry-000230",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-230.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 220
+      "variant": "",
+      "sortOrder": 232
     },
     {
       "id": "entry-000231",
@@ -3537,10 +3978,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 231 · OpenDua entry-000231",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-231.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 221
+      "variant": "",
+      "sortOrder": 233
     },
     {
       "id": "entry-000232",
@@ -3553,10 +3995,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 232 · OpenDua entry-000232",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-232.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 222
+      "variant": "",
+      "sortOrder": 234
     },
     {
       "id": "entry-000233",
@@ -3569,10 +4012,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 233 · OpenDua entry-000233",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-233.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 223
+      "variant": "",
+      "sortOrder": 235
     },
     {
       "id": "entry-000235",
@@ -3585,10 +4029,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 235 · OpenDua entry-000235",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-235.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 225
+      "variant": "",
+      "sortOrder": 236
     },
     {
       "id": "entry-000236-1",
@@ -3601,10 +4046,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 236 · OpenDua entry-000236",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-236-1.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 226
+      "variant": "",
+      "sortOrder": 237
     },
     {
       "id": "entry-000236-2",
@@ -3617,10 +4063,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 236 · OpenDua entry-000236",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-236-2.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 226
+      "variant": "",
+      "sortOrder": 238
     },
     {
       "id": "entry-000237",
@@ -3633,10 +4080,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 237 · OpenDua entry-000237",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-237.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 227
+      "variant": "",
+      "sortOrder": 239
     },
     {
       "id": "entry-000240",
@@ -3649,10 +4097,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 240 · OpenDua entry-000240",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-240.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 230
+      "variant": "",
+      "sortOrder": 240
     },
     {
       "id": "entry-000241",
@@ -3665,10 +4114,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 241 · OpenDua entry-000241",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-241.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 231
+      "variant": "",
+      "sortOrder": 241
     },
     {
       "id": "entry-000243-1",
@@ -3684,7 +4134,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 233
+      "variant": "",
+      "sortOrder": 242
     },
     {
       "id": "entry-000243-2",
@@ -3700,7 +4151,8 @@
       "audioPath": null,
       "verified": false,
       "essential": false,
-      "sortOrder": 233
+      "variant": "",
+      "sortOrder": 243
     },
     {
       "id": "entry-000245",
@@ -3713,10 +4165,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 245 · OpenDua entry-000245",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-245.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 235
+      "variant": "",
+      "sortOrder": 244
     },
     {
       "id": "entry-000246",
@@ -3729,10 +4182,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 246 · OpenDua entry-000246",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-246.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 236
+      "variant": "",
+      "sortOrder": 245
     },
     {
       "id": "entry-000247",
@@ -3745,10 +4199,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 247 · OpenDua entry-000247",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-247.mp3",
       "verified": false,
       "essential": false,
-      "sortOrder": 237
+      "variant": "",
+      "sortOrder": 246
     },
     {
       "id": "entry-000250",
@@ -3761,10 +4216,11 @@
       "virtueNote": "",
       "source": "Hisn al-Muslim 250 · OpenDua entry-000250",
       "grading": "",
-      "audioPath": null,
+      "audioPath": "audio/hisn/v0.0.3/OD-250.mp3",
       "verified": false,
       "essential": true,
-      "sortOrder": 240
+      "variant": "",
+      "sortOrder": 247
     }
   ]
 }

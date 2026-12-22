@@ -38,6 +38,12 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // Recitation MP3s are read with AssetFileDescriptor by MediaPlayer, so
+    // they must stay uncompressed in the APK.
+    androidResources {
+        noCompress += "mp3"
+    }
 }
 
 kotlin {
@@ -91,6 +97,9 @@ dependencies {
 
     // Gentle reminders: periodic safety-net reschedule (alarms use AlarmManager).
     implementation(libs.androidx.work.runtime)
+
+    // Home/lock-screen widget.
+    implementation(libs.androidx.glance.appwidget)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

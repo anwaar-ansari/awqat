@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.adhkar.app.core.model.AdhkarEntry
 import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.prayer.PrayerProviderFactory
+import com.adhkar.app.core.settings.DisplayPrefs
 import com.adhkar.app.core.settings.LocationMode
 import com.adhkar.app.core.settings.LocationPref
 import com.adhkar.app.core.settings.ReadingMode
@@ -40,6 +41,8 @@ data class TimelineUiState(
     val selectedWindowLabel: String = "",
     val isViewingNow: Boolean = true,
     val readingMode: ReadingMode = ReadingMode.ESSENTIAL,
+    val showTransliteration: Boolean = true,
+    val showTranslation: Boolean = true,
     /** Entries visible for the selected window in the active reading mode. */
     val entries: List<AdhkarEntry> = emptyList(),
     /** How many entries the selected window has when nothing is filtered. */
@@ -47,6 +50,7 @@ data class TimelineUiState(
     val chips: List<WindowChip> = emptyList(),
     /** Tap counter progress per entry id (0..repeatCount). */
     val counts: Map<String, Int> = emptyMap(),
+    val favouriteIds: Set<String> = emptySet(),
     val estimated: Boolean = false,
     val showUnverifiedBanner: Boolean = false,
 )
@@ -63,6 +67,7 @@ class TimelineViewModel(
     private data class Input(
         val location: LocationPref,
         val mode: ReadingMode,
+        val display: DisplayPrefs,
         val entries: List<AdhkarEntry>,
     )
 
@@ -79,17 +84,23 @@ class TimelineViewModel(
             combine(
                 settingsRepository.locationFlow,
                 settingsRepository.readingModeFlow,
+                settingsRepository.displayPrefsFlow,
                 adhkarRepository.observeAll(),
                 pinnedWindowId,
-            ) { location, mode, entries, pinned ->
-                Triple(Input(location, mode, entries), pinned, Unit)
-            }.collect { (input, _) ->
+            ) { location, mode, display, entries, _ ->
+                Input(location, mode, display, entries)
+            }.collect { input ->
                 lastInput = input
                 rebuild(input)
             }
         }
         viewModelScope.launch {
             counts.collect { map -> _uiState.update { it.copy(counts = map) } }
+        }
+        viewModelScope.launch {
+            adhkarRepository.observeFavoriteIds().collect { ids ->
+                _uiState.update { it.copy(favouriteIds = ids) }
+            }
         }
         // Keep "now" fresh while the screen is open.
         viewModelScope.launch {
@@ -118,6 +129,16 @@ class TimelineViewModel(
         viewModelScope.launch { settingsRepository.setReadingMode(mode) }
     }
 
+    fun toggleFavorite(entryId: String) {
+        viewModelScope.launch {
+            if (entryId in _uiState.value.favouriteIds) {
+                adhkarRepository.removeFavorite(entryId)
+            } else {
+                adhkarRepository.addFavorite(entryId)
+            }
+        }
+    }
+
     fun onTapEntry(entry: AdhkarEntry) {
         val target = entry.repeatCount.coerceAtLeast(1)
         counts.update { map ->
@@ -133,6 +154,7 @@ class TimelineViewModel(
     private fun rebuild(input: Input) {
         val location = input.location
         val mode = input.mode
+        val display = input.display
         val all = input.entries
         val banner = includeUnverified && all.any { !it.verified }
 
@@ -154,6 +176,8 @@ class TimelineViewModel(
                     selectedWindowLabel = "",
                     isViewingNow = true,
                     readingMode = mode,
+                    showTransliteration = display.showTransliteration,
+                    showTranslation = display.showTranslation,
                     entries = emptyList(),
                     fullCountForSelected = 0,
                     chips = AdhkarWindow.timelineOrder.map { w ->
@@ -201,6 +225,8 @@ class TimelineViewModel(
                 selectedWindowLabel = selected.label,
                 isViewingNow = selected == current,
                 readingMode = mode,
+                showTransliteration = display.showTransliteration,
+                showTranslation = display.showTranslation,
                 entries = selectedVisible,
                 fullCountForSelected = selectedAll.size,
                 chips = AdhkarWindow.timelineOrder.map { w ->

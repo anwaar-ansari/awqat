@@ -25,4 +25,6 @@ data class AdhkarEntry(
     val sortOrder: Int,
     /** Beginner-friendly short set (Essential reading mode); editorial, data-driven. */
     val essential: Boolean = false,
+    /** Variant label when an entry has several contextual variants (e.g. "when-forgotten"); empty for standard. */
+    val variant: String = "",
 )

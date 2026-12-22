@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -51,8 +50,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adhkar.app.AppContainer
+import com.adhkar.app.core.audio.AudioController
+import com.adhkar.app.core.audio.AudioState
 import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.settings.ReadingMode
+import com.adhkar.app.ui.audio.audioStateFor
+import com.adhkar.app.ui.shortWindowLabel
 import com.adhkar.app.ui.theme.skyGradientFor
 import kotlinx.coroutines.launch
 import java.time.Clock
@@ -79,6 +82,7 @@ fun TimelineScreen(
         },
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val audioState by container.audioController.state.collectAsStateWithLifecycle()
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
@@ -97,7 +101,7 @@ fun TimelineScreen(
             ModeRow(state, onMode = viewModel::setReadingMode, onBackToNow = viewModel::followNow)
             WindowChipsRow(state, onSelect = viewModel::selectWindow)
             if (state.showUnverifiedBanner) UnverifiedBanner()
-            NowPager(state, viewModel, Modifier.weight(1f))
+            NowPager(state, viewModel, audioState, container.audioController, Modifier.weight(1f))
         }
     }
 }
@@ -112,7 +116,6 @@ private fun TimelineHeader(state: TimelineUiState, onOpenTasbih: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(gradient)
-            .statusBarsPadding()
             .height(180.dp),
     ) {
         Column(
@@ -244,6 +247,8 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AdhkarWindow) -> U
 private fun NowPager(
     state: TimelineUiState,
     viewModel: TimelineViewModel,
+    audioState: AudioState,
+    audioController: AudioController,
     modifier: Modifier = Modifier,
 ) {
     val entries = state.entries
@@ -276,6 +281,14 @@ private fun NowPager(
                 entry = entry,
                 count = state.counts[entry.id] ?: 0,
                 hasNext = page < entries.lastIndex,
+                showTransliteration = state.showTransliteration,
+                showTranslation = state.showTranslation,
+                isFavorite = entry.id in state.favouriteIds,
+                onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
+                audioState = audioStateFor(entry, audioState),
+                onAudioToggle = { entry.audioPath?.let { audioController.toggle(entry.id, it) } },
+                onAudioCycleSpeed = { audioController.cycleSpeed() },
+                onAudioToggleLoop = { audioController.toggleLoop() },
                 onTap = { viewModel.onTapEntry(entry) },
                 onReset = { viewModel.onResetEntry(entry) },
                 onNext = { scope.launch { pagerState.animateScrollToPage(page + 1) } },
@@ -420,16 +433,4 @@ private fun UnverifiedBanner() {
             }
         }
     }
-}
-
-private fun shortWindowLabel(window: AdhkarWindow): String = when (window) {
-    AdhkarWindow.WAKING -> "Waking"
-    AdhkarWindow.NIGHT_LAST_THIRD -> "Last third"
-    AdhkarWindow.FAJR_MORNING -> "Fajr & morning"
-    AdhkarWindow.DUHA_DAYWORK -> "Duha & day"
-    AdhkarWindow.DHUHR_MEALS -> "Dhuhr & meals"
-    AdhkarWindow.ASR_EVENING -> "Asr & evening"
-    AdhkarWindow.MAGHRIB_HOME -> "Maghrib & home"
-    AdhkarWindow.ISHA_SLEEP -> "Isha & sleep"
-    AdhkarWindow.NONE -> "Other"
 }

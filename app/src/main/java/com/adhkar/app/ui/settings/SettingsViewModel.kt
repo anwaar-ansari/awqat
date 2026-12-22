@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.prayer.PrayerProviderFactory
 import com.adhkar.app.core.reminders.ReminderScheduler
+import com.adhkar.app.core.settings.DisplayPrefs
 import com.adhkar.app.core.settings.LocationMode
 import com.adhkar.app.core.settings.LocationPref
 import com.adhkar.app.core.settings.ReadingMode
@@ -29,6 +30,7 @@ data class SettingsUiState(
     val methodLabel: String = "Muslim World League · Shafi Asr",
     val readingMode: ReadingMode = ReadingMode.ESSENTIAL,
     val reminders: RemindersPref = RemindersPref(),
+    val display: DisplayPrefs = DisplayPrefs(),
 )
 
 class SettingsViewModel(
@@ -47,12 +49,28 @@ class SettingsViewModel(
                 settingsRepository.locationFlow,
                 settingsRepository.readingModeFlow,
                 settingsRepository.remindersFlow,
-            ) { location, mode, reminders ->
-                Triple(location, mode, reminders)
-            }.collect { (location, mode, reminders) ->
-                rebuild(location, mode, reminders)
+                settingsRepository.displayPrefsFlow,
+            ) { location, mode, reminders, display ->
+                SettingsBundle(location, mode, reminders, display)
+            }.collect { bundle ->
+                rebuild(bundle.location, bundle.mode, bundle.reminders, bundle.display)
             }
         }
+    }
+
+    private data class SettingsBundle(
+        val location: LocationPref,
+        val mode: ReadingMode,
+        val reminders: RemindersPref,
+        val display: DisplayPrefs,
+    )
+
+    fun setShowTransliteration(show: Boolean) {
+        viewModelScope.launch { settingsRepository.setShowTransliteration(show) }
+    }
+
+    fun setShowTranslation(show: Boolean) {
+        viewModelScope.launch { settingsRepository.setShowTranslation(show) }
     }
 
     fun setCity(city: com.adhkar.app.core.prayer.City) {
@@ -102,7 +120,12 @@ class SettingsViewModel(
         }
     }
 
-    private fun rebuild(location: LocationPref, mode: ReadingMode, reminders: RemindersPref) {
+    private fun rebuild(
+        location: LocationPref,
+        mode: ReadingMode,
+        reminders: RemindersPref,
+        display: DisplayPrefs,
+    ) {
         if (!location.isUsable || location.latitude == null || location.longitude == null) {
             _state.update {
                 it.copy(
@@ -111,6 +134,7 @@ class SettingsViewModel(
                     times = emptyList(),
                     readingMode = mode,
                     reminders = reminders,
+                    display = display,
                 )
             }
             return
@@ -132,6 +156,7 @@ class SettingsViewModel(
                 isDeviceMode = location.mode == LocationMode.DEVICE,
                 readingMode = mode,
                 reminders = reminders,
+                display = display,
                 times = listOf(
                     "Fajr" to formatter.format(times.fajr),
                     "Sunrise" to formatter.format(times.sunrise),

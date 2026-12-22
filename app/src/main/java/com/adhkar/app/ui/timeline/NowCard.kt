@@ -8,14 +8,24 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,6 +43,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -40,11 +52,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.adhkar.app.core.model.AdhkarEntry
+import com.adhkar.app.ui.audio.CardAudioState
+import com.adhkar.app.ui.formatSpeed
+import com.adhkar.app.ui.humanizeLabel
 
 /**
  * The "Now" card: one dua at a time. Swipe (the surrounding pager) to move
- * to the next entry; tap anywhere on the card to count repetitions; reset
- * or continue when complete. Arabic is laid out right-to-left.
+ * to the next entry; tap anywhere on the card to count repetitions.
+ * Arabic is laid out right-to-left.
  */
 @Composable
 fun NowCard(
@@ -55,6 +70,14 @@ fun NowCard(
     onReset: () -> Unit,
     onNext: () -> Unit,
     modifier: Modifier = Modifier,
+    showTransliteration: Boolean = true,
+    showTranslation: Boolean = true,
+    isFavorite: Boolean = false,
+    onToggleFavorite: (() -> Unit)? = null,
+    audioState: CardAudioState = CardAudioState(),
+    onAudioToggle: () -> Unit = {},
+    onAudioCycleSpeed: () -> Unit = {},
+    onAudioToggleLoop: () -> Unit = {},
 ) {
     val target = entry.repeatCount.coerceAtLeast(1)
     val done = count >= target
@@ -81,7 +104,7 @@ fun NowCard(
                     )
                 }
                 .verticalScroll(rememberScrollState())
-                .padding(20.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -90,11 +113,25 @@ fun NowCard(
                     color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                 ) {
                     Text(
-                        formatCategory(entry.category),
+                        humanizeLabel(entry.category),
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )
+                }
+                if (entry.variant.isNotBlank()) {
+                    Spacer(Modifier.width(8.dp))
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.16f),
+                    ) {
+                        Text(
+                            humanizeLabel(entry.variant),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
                 Spacer(Modifier.weight(1f))
                 if (target > 1) {
@@ -104,13 +141,28 @@ fun NowCard(
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
+                if (onToggleFavorite != null) {
+                    IconButton(onClick = onToggleFavorite) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            contentDescription = if (isFavorite) "Remove from favourites" else "Add to favourites",
+                            tint = if (isFavorite) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
+                    }
+                }
             }
 
             // Arabic: large, right-aligned, RTL layout regardless of app locale.
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Text(
                     text = entry.arabic,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
                     style = TextStyle(
                         fontSize = 30.sp,
                         lineHeight = 54.sp,
@@ -120,7 +172,7 @@ fun NowCard(
                 )
             }
 
-            if (entry.transliteration.isNotBlank()) {
+            if (showTransliteration && entry.transliteration.isNotBlank()) {
                 Text(
                     text = entry.transliteration,
                     style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
@@ -128,12 +180,22 @@ fun NowCard(
                 )
             }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+            if (showTranslation) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                Text(
+                    text = entry.translation,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp),
+                )
+            }
 
-            Text(
-                text = entry.translation,
-                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp),
-            )
+            if (audioState.available || audioState.error != null) {
+                AudioRow(
+                    audioState = audioState,
+                    onToggle = onAudioToggle,
+                    onCycleSpeed = onAudioCycleSpeed,
+                    onToggleLoop = onAudioToggleLoop,
+                )
+            }
 
             if (entry.virtueNote.isNotBlank()) {
                 TextButton(
@@ -211,8 +273,73 @@ fun NowCard(
     }
 }
 
-/** "LEAVING_HOME" -> "Leaving home". */
-internal fun formatCategory(category: String): String =
-    category.split('_')
-        .filter { it.isNotBlank() }
-        .joinToString(" ") { part -> part.lowercase().replaceFirstChar { it.uppercase() } }
+@Composable
+private fun AudioRow(
+    audioState: CardAudioState,
+    onToggle: () -> Unit,
+    onCycleSpeed: () -> Unit,
+    onToggleLoop: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column {
+            Row(
+                modifier = Modifier.padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(onClick = onToggle, enabled = audioState.available && !audioState.isPreparing) {
+                    Icon(
+                        imageVector = if (audioState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        contentDescription = when {
+                            audioState.isPlaying -> "Pause recitation"
+                            audioState.isPreparing -> "Loading recitation"
+                            else -> "Play recitation"
+                        },
+                    )
+                }
+                Text(
+                    text = when {
+                        audioState.error != null -> audioState.error
+                        audioState.isPreparing -> "Loading…"
+                        audioState.isPlaying -> "Playing"
+                        audioState.isActive -> "Paused"
+                        else -> "Listen"
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(
+                    onClick = onCycleSpeed,
+                    modifier = Modifier.semantics { contentDescription = "Playback speed ${formatSpeed(audioState.speed)}" },
+                ) {
+                    Text(formatSpeed(audioState.speed))
+                }
+                IconButton(onClick = onToggleLoop) {
+                    Icon(
+                        imageVector = Icons.Filled.Repeat,
+                        contentDescription = if (audioState.loop) "Repeat on" else "Repeat off",
+                        tint = if (audioState.loop) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                }
+            }
+            if (audioState.isActive && audioState.durationMs > 0) {
+                val fraction = (audioState.positionMs.toFloat() / audioState.durationMs.toFloat())
+                    .coerceIn(0f, 1f)
+                LinearProgressIndicator(
+                    progress = { fraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 4.dp)
+                        .height(3.dp),
+                )
+            }
+        }
+    }
+}

@@ -7,8 +7,20 @@
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
     "version": "dataset v0.0.5 (content hash 3178b3d0…3c3d15f8)",
     "attribution": "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.",
-    "audioCredit": "Recitation by Muhammad Jumah for OpenDua. (Recitation audio was approved for bundling on 2026-12-22 and ships from Phase 3; this credit will appear with it.)",
-    "changes": "Entries are mapped to the app's timeline windows and situational categories, and 8 entries are flagged for Essential mode; Arabic, transliteration and translation are unchanged from the dataset. Gradings and virtue notes are empty pending scholar review; all imported entries are unverified in debug builds only and are hidden in release builds until verified.",
+    "audioCredit": "Recitation by Muhammad Jumah for OpenDua.",
+    "changes": "Entries are mapped to the app's timeline windows and situational categories, and 9 entries are flagged for Essential mode; Arabic, transliteration and translation are unchanged from the dataset. Recordings are paired by index only where a recitation step has as many recordings as duas, and are played from bundled local files. Gradings and virtue notes are empty pending scholar review; all imported entries are unverified and shown in debug builds only, hidden in release builds until verified.",
+    "status": "BUNDLED"
+  },
+  {
+    "id": "opendua-audio",
+    "name": "OpenDua recitation audio",
+    "url": "https://opendua.org/licence/audio",
+    "licence": "CC BY 4.0 (OpenDua Audio Licence)",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "version": "audio release v0.0.3 (2026-11-21) · 228 MP3 recordings bundled",
+    "attribution": "Recitation by Muhammad Jumah for OpenDua.",
+    "audioCredit": "Offline bundle: 228 of the 249 recordings in audio release v0.0.3, as referenced by the bundled dataset v0.0.5 entries. The release README is included in assets/audio/hisn/v0.0.3/.",
+    "changes": "Only recordings referenced by bundled entries are included; files are unmodified.",
     "status": "BUNDLED"
   },
   {

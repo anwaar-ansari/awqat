@@ -1,18 +1,19 @@
-# OpenDua import dry-run — dataset v0.0.5
+# OpenDua import dry-run — dataset v0.0.5 (audio v0.0.3)
 
-Generated: 2026-12-22T12:04:52.253194200Z
+Generated: 2026-12-22T12:59:25.822453700Z
 Pinned URL: https://opendua.org/v0.0.5/catalogue.json
 SHA-256: `3178b3d06c4248e25454f762b36814480c40c34a76558542e756eeab3c3d15f8` · 746193 bytes (cached at `tools\cache\catalogue-v0.0.5.json`)
 
-**This is a proposal for review. Nothing has been bundled into the app.**
+**This is a proposal for review. Nothing has been bundled into the app by this tool.**
 Arabic, transliteration and translation are copied unchanged from OpenDua (CC BY 4.0);
-window/category assignment is the app's own mapping and is what needs sign-off.
+window/category, essential flags and audio pairing are the app's own mapping and need sign-off.
 
 ## Totals
 
 - entries in dataset: 267
-- invocation entries with duas: 230 (dua items: 248)
-- entries with audio recordings: 230 (NOT bundled in this phase; audio ships from Phase 3 under the OpenDua Audio Licence)
+- seed dua entries emitted (all variations): 248
+- with a paired recording: 228
+- without a paired recording: 20 (reasons below)
 - entries with missing Arabic text: 0
 
 ## Timeline window proposals
@@ -22,7 +23,7 @@ window/category assignment is the app's own mapping and is what needs sign-off.
 | waking | 1 | 4 | 4 |
 | night_last_third | 1 | 6 | 1 |
 | duha_daywork | 1 | 2 | 2 |
-| dhuhr_meals | 2 | 4 | 4 |
+| dhuhr_meals | 2 | 4 | 6 |
 | maghrib_home | 2 | 2 | 2 |
 | isha_sleep | 6 | 21 | 21 |
 
@@ -34,9 +35,9 @@ come from the morning-and-evening chapter once its entry-level split is approved
 | Category | Collections | Entries | Duas |
 |---|---:|---:|---:|
 | ANXIETY_HARDSHIP | 18 | 30 | 24 |
-| DEATH_BEREAVEMENT | 8 | 12 | 12 |
-| DECISIONS | 1 | 1 | 1 |
-| EVERYDAY | 8 | 9 | 8 |
+| DEATH_BEREAVEMENT | 8 | 12 | 14 |
+| DECISIONS | 1 | 1 | 2 |
+| EVERYDAY | 8 | 9 | 9 |
 | FAMILY_LIFE | 4 | 4 | 5 |
 | HAJJ_UMRAH | 8 | 8 | 6 |
 | HOSPITALITY | 2 | 2 | 2 |
@@ -45,8 +46,54 @@ come from the morning-and-evening chapter once its entry-level split is approved
 | RAMADAN_FASTING | 4 | 5 | 4 |
 | SALAH_FLOW | 15 | 56 | 62 |
 | SOCIAL | 15 | 16 | 15 |
-| TRAVEL | 11 | 12 | 11 |
+| TRAVEL | 11 | 12 | 12 |
 | WEATHER_NATURE | 7 | 10 | 10 |
+
+## Variants (an entry with several variations contributes one seed entry per variant)
+
+| Entry | Variants with duas |
+|---|---|
+| entry-000074 `istikharah-seeking-allahs-counsel` | religion-life-outcome (1), immediate-and-later (1) |
+| entry-000077 `morning-and-evening-3` | morning (1), evening (1) |
+| entry-000078 `morning-and-evening-4` | morning (1), evening (1) |
+| entry-000080 `morning-and-evening-6` | morning (1), evening (1) |
+| entry-000081 `morning-and-evening-7` | morning (1), evening (1) |
+| entry-000089 `morning-and-evening-15` | morning (1), evening (1) |
+| entry-000090 `morning-and-evening-16` | morning (1), evening (1) |
+| entry-000160 `a-child-in-the-funeral-prayer-1` | primary (1), alternative (1) |
+| entry-000162 `bereaved` | primary (1), alternative (1) |
+| entry-000178 `before-eating-1` | before-eating (1), when-forgotten (1) |
+| entry-000179 `before-eating-2` | food (1), milk (1) |
+| entry-000207 `traveling` | outbound (1), returning (1) |
+| entry-000218 `if-something-happens-to-please-you-or-to-displease-you` | pleased (1), displeased (1) |
+
+## Audio pairing (OpenDua audio v0.0.3)
+
+Rule: paired by index only when a recitation step has as many recordings as duas;
+otherwise no audio path is set (never guessed).
+
+| Entry | Dua | Variant | Reason |
+|---|---|---|---|
+| entry-000031 `beginning-of-the-prayer-5` | dua-000029 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000031 `beginning-of-the-prayer-5` | dua-000030 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000031 `beginning-of-the-prayer-5` | dua-000031 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000031 `beginning-of-the-prayer-5` | dua-000032 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000066 `after-completing-the-prayer-1` | dua-000067 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000066 `after-completing-the-prayer-1` | dua-000068 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000067 `after-completing-the-prayer-2` | dua-000069 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000067 `after-completing-the-prayer-2` | dua-000070 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000069 `after-completing-the-prayer-4` | dua-000072 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000069 `after-completing-the-prayer-4` | dua-000073 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000069 `after-completing-the-prayer-4` | dua-000074 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000069 `after-completing-the-prayer-4` | dua-000075 | standard | ambiguous: 4 duas / 1 recordings in one step |
+| entry-000074 `istikharah-seeking-allahs-counsel` | dua-000262 | immediate-and-later | no recording published |
+| entry-000106 `before-sleeping-8` | dua-000118 | standard | ambiguous: 3 duas / 1 recordings in one step |
+| entry-000106 `before-sleeping-8` | dua-000119 | standard | ambiguous: 3 duas / 1 recordings in one step |
+| entry-000106 `before-sleeping-8` | dua-000120 | standard | ambiguous: 3 duas / 1 recordings in one step |
+| entry-000119 `immediately-following-the-witr-prayer` | dua-000130 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000119 `immediately-following-the-witr-prayer` | dua-000131 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000243 `when-you-feel-a-pain-in-your-body` | dua-000243 | standard | ambiguous: 2 duas / 1 recordings in one step |
+| entry-000243 `when-you-feel-a-pain-in-your-body` | dua-000244 | standard | ambiguous: 2 duas / 1 recordings in one step |
 
 ## Ambiguous — needs an entry-level split before import
 
@@ -126,10 +173,9 @@ Rule: first invocation of each timeline collection plus the single repentance du
 
 ## Field coverage gaps (resolve during scholar review)
 
-- **Grading:** OpenDua exposes structured references; this tool does NOT interpret
-  them. Every emitted entry has `grading = ""` pending the cross-check against
+- **Grading / virtueNote:** OpenDua exposes structured references, not gradings; this tool does NOT interpret
+  them. Every emitted entry has `grading = ""` and `virtueNote = ""` pending the cross-check against
   Morning-And-Evening-Adhkar-DB (MIT) and hadith-api (Unlicense) plus scholar review.
-- **Virtue notes:** held narration/instruction entries are the raw material; extraction is manual.
 - **Repeat counts:** not carried in the parsed fields; default 1 pending review.
 
 ## Collection mapping detail

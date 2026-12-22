@@ -27,6 +27,9 @@ interface AdhkarDao {
     )
     fun observeWindow(window: String, includeUnverified: Boolean): Flow<List<AdhkarEntryEntity>>
 
+    @Query("SELECT * FROM adhkar_entries WHERE id = :id LIMIT 1")
+    fun observeEntry(id: String): Flow<AdhkarEntryEntity?>
+
     @Query("SELECT COUNT(*) FROM adhkar_entries")
     suspend fun countEntries(): Int
 

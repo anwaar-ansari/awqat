@@ -32,6 +32,12 @@ data class RemindersPref(
     fun isOn(window: AdhkarWindow): Boolean = enabled && window in windows
 }
 
+/** What the reader shows alongside the Arabic. */
+data class DisplayPrefs(
+    val showTransliteration: Boolean = true,
+    val showTranslation: Boolean = true,
+)
+
 /**
  * Resolved location preference. [isUsable] means prayer times can be
  * computed; the UI shows a "choose a city" state until then.
@@ -67,6 +73,8 @@ class SettingsRepository(private val context: Context) {
         val READING_MODE = stringPreferencesKey("reading_mode")
         val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")
         val REMINDERS_WINDOWS = stringPreferencesKey("reminders_windows")
+        val SHOW_TRANSLITERATION = booleanPreferencesKey("show_transliteration")
+        val SHOW_TRANSLATION = booleanPreferencesKey("show_translation")
     }
 
     private val prefsFlow: Flow<androidx.datastore.preferences.core.Preferences> =
@@ -88,6 +96,13 @@ class SettingsRepository(private val context: Context) {
 
     val readingModeFlow: Flow<ReadingMode> = prefsFlow.map { prefs ->
         if (prefs[Keys.READING_MODE] == ReadingMode.FULL.name) ReadingMode.FULL else ReadingMode.ESSENTIAL
+    }
+
+    val displayPrefsFlow: Flow<DisplayPrefs> = prefsFlow.map { prefs ->
+        DisplayPrefs(
+            showTransliteration = prefs[Keys.SHOW_TRANSLITERATION] ?: true,
+            showTranslation = prefs[Keys.SHOW_TRANSLATION] ?: true,
+        )
     }
 
     val remindersFlow: Flow<RemindersPref> = prefsFlow.map { prefs ->
@@ -138,6 +153,18 @@ class SettingsRepository(private val context: Context) {
     suspend fun setReadingMode(mode: ReadingMode) {
         context.settingsDataStore.edit { prefs ->
             prefs[Keys.READING_MODE] = mode.name
+        }
+    }
+
+    suspend fun setShowTransliteration(show: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.SHOW_TRANSLITERATION] = show
+        }
+    }
+
+    suspend fun setShowTranslation(show: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.SHOW_TRANSLATION] = show
         }
     }
 

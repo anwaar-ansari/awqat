@@ -21,6 +21,7 @@ data class AdhkarEntryEntity(
     val verified: Boolean,
     val sortOrder: Int,
     val essential: Boolean = false,
+    val variant: String = "",
 )
 
 fun AdhkarEntryEntity.toDomain(): AdhkarEntry = AdhkarEntry(
@@ -38,6 +39,7 @@ fun AdhkarEntryEntity.toDomain(): AdhkarEntry = AdhkarEntry(
     verified = verified,
     sortOrder = sortOrder,
     essential = essential,
+    variant = variant,
 )
 
 fun AdhkarEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
@@ -55,4 +57,5 @@ fun AdhkarEntry.toEntity(): AdhkarEntryEntity = AdhkarEntryEntity(
     verified = verified,
     sortOrder = sortOrder,
     essential = essential,
+    variant = variant,
 )
