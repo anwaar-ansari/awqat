@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.awqat.app.core.model.AwqatWindow
 import com.awqat.app.ui.components.Kicker
+import com.awqat.app.ui.components.Sparkles
 import com.awqat.app.ui.theme.DisplaySerif
 import com.awqat.app.ui.theme.HeroCream
 import com.awqat.app.ui.theme.SkyBackdrop
@@ -87,6 +88,14 @@ fun TasbihScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         dark = isSystemInDarkTheme(),
         modifier = modifier.fillMaxSize(),
     ) {
+        Sparkles(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 78.dp, end = 22.dp)
+                .size(118.dp),
+            color = TasbihGold.copy(alpha = 0.55f),
+            secondary = HeroCream.copy(alpha = 0.28f),
+        )
         Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
             Row(
                 modifier = Modifier.padding(top = 12.dp),

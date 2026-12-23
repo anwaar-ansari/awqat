@@ -9,7 +9,7 @@ sleep, as a timeline of adhkar and duas anchored to prayer times. Offline
 first, no account, no tracking — the app requests no INTERNET permission.
 
 **Download:** [Releases](https://github.com/anwaar-ansari/awqat/releases) —
-`Awqat-android-0.2.0-debug.apk` (debug-signed, Android 8.0+; SHA-256 in the
+`Awqat-android-0.3.0-debug.apk` (debug-signed, Android 8.0+; SHA-256 in the
 release notes).
 
 **Status:** all five build phases are complete. The bundled content is
@@ -26,7 +26,7 @@ from this repository.
 There is no store listing. Pick one of:
 
 1. **Download the APK from Releases:** grab
-   `Awqat-android-0.2.0-debug.apk` from the
+   `Awqat-android-0.3.0-debug.apk` from the
    [latest release](https://github.com/anwaar-ansari/awqat/releases/latest)
    and open it on an Android 8.0+ phone (allow "install unknown apps" for
    your browser/file manager). Debug builds are signed with the standard

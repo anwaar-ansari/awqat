@@ -69,11 +69,20 @@ fun PathScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp)) {
+        Row(
+            modifier = Modifier.padding(start = 20.dp, end = 12.dp, top = 10.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             com.awqat.app.ui.components.ScreenHeading(
                 kicker = "30-day path",
                 title = "A little every day",
                 subtitle = "One new dua a day, at your own pace. No streaks — come back whenever.",
+                modifier = Modifier.weight(1f),
+            )
+            com.awqat.app.ui.components.Sparkles(
+                modifier = Modifier.size(62.dp),
+                color = MaterialTheme.colorScheme.primary,
+                secondary = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.65f),
             )
         }
 

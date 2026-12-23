@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.sp
 import com.awqat.app.core.model.AwqatEntry
 import com.awqat.app.core.search.SearchText
 import com.awqat.app.ui.audio.CardAudioState
+import com.awqat.app.ui.components.ArrowLink
 import com.awqat.app.ui.components.EyebrowPill
 import com.awqat.app.ui.components.OrnamentDivider
 import com.awqat.app.ui.formatSpeed
@@ -310,12 +311,10 @@ fun NowCard(
             }
 
             if (entry.virtueNote.isNotBlank()) {
-                TextButton(
+                ArrowLink(
+                    text = if (whyExpanded) "Hide why" else "Why say this?",
                     onClick = { whyExpanded = !whyExpanded },
-                    contentPadding = PaddingValues(0.dp),
-                ) {
-                    Text(if (whyExpanded) "Hide “Why say this?”" else "Why say this?")
-                }
+                )
                 if (whyExpanded) {
                     Text(
                         entry.virtueNote,

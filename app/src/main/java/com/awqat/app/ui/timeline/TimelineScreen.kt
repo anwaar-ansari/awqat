@@ -91,7 +91,9 @@ import com.awqat.app.core.settings.ReadingMode
 import com.awqat.app.core.share.DuaCardSharer
 import com.awqat.app.core.situational.SituationalSet
 import com.awqat.app.ui.audio.audioStateFor
+import com.awqat.app.ui.components.ArrowLink
 import com.awqat.app.ui.components.Kicker
+import com.awqat.app.ui.components.Sparkles
 import com.awqat.app.ui.shortWindowLabel
 import com.awqat.app.ui.theme.SkyBackdrop
 import com.awqat.app.ui.theme.skySpecFor
@@ -334,12 +336,12 @@ private fun TimelineHeader(
         dark = dark,
         modifier = Modifier
             .fillMaxWidth()
-            .height(252.dp),
+            .height(290.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 22.dp, end = 18.dp, top = 12.dp, bottom = 18.dp),
+                .padding(start = 22.dp, end = 18.dp, top = 12.dp, bottom = 20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -383,10 +385,14 @@ private fun TimelineHeader(
             Text(
                 state.currentWindowLabel,
                 color = text,
-                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 34.sp, lineHeight = 38.sp),
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontSize = 47.sp,
+                    lineHeight = 49.sp,
+                    letterSpacing = (-0.4).sp,
+                ),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth(0.82f),
+                modifier = Modifier.fillMaxWidth(0.90f),
             )
             if (state.estimated) {
                 Text(
@@ -439,7 +445,7 @@ private fun ModeRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(horizontal = 18.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SingleChoiceSegmentedButtonRow {
@@ -472,7 +478,7 @@ private fun ModeRow(
         }
         Spacer(Modifier.weight(1f))
         if (!state.isViewingNow) {
-            TextButton(onClick = onBackToNow) { Text("Back to now") }
+            ArrowLink(text = "Back to now", onClick = onBackToNow)
         }
     }
 }
@@ -492,7 +498,7 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AwqatWindow) -> Un
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.padding(vertical = 4.dp),
+        modifier = Modifier.padding(vertical = 8.dp),
     ) {
         items(state.chips, key = { it.window.id }) { chip ->
             val selected = chip.window == state.selectedWindow
@@ -559,7 +565,7 @@ private fun PrivateDuasCard(count: Int, preview: String?, onClick: () -> Unit) {
                     )
                 }
             }
-            Text("Open", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text("Open ?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -584,7 +590,7 @@ private fun RecapCard(count: Int, onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f),
             )
-            Text("Calendar", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text("Calendar ?", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -725,7 +731,14 @@ private fun EmptyWindowState(
                 Modifier.padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Kicker("This window")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Kicker("This window", modifier = Modifier.weight(1f))
+                    Sparkles(
+                        modifier = Modifier.size(58.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        secondary = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.65f),
+                    )
+                }
                 Text("Nothing here yet", style = MaterialTheme.typography.headlineSmall)
                 Text(
                     message,

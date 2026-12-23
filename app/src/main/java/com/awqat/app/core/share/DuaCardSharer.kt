@@ -21,6 +21,7 @@ import androidx.core.content.FileProvider
 import androidx.core.content.res.ResourcesCompat
 import com.awqat.app.R
 import com.awqat.app.core.model.AwqatEntry
+import com.awqat.app.ui.components.drawAndroidSparkle
 import java.io.File
 import java.io.FileOutputStream
 
@@ -122,7 +123,13 @@ object DuaCardSharer {
             canvas.drawCircle(x, y, 3.2f, star)
         }
 
-        // Wordmark.
+        // Wordmark + sparkle constellation.
+        val sparkleGold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = gold }
+        val sparkleCream = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(170, 0xF6, 0xF1, 0xE7) }
+        drawAndroidSparkle(canvas, WIDTH - PAD - 44f, PAD + 36f, 48f, 8.2f, 8, sparkleGold)
+        drawAndroidSparkle(canvas, WIDTH - PAD - 120f, PAD + 78f, 21f, 3.6f, 4, sparkleCream)
+        drawAndroidSparkle(canvas, WIDTH - PAD - 186f, PAD + 22f, 14f, 2.4f, 4, Paint(sparkleGold).apply { alpha = 200 })
+
         val wordmark = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = gold
             textSize = 40f
@@ -202,6 +209,8 @@ object DuaCardSharer {
             PAD + 40f, footerY,
             Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(210, 0xF6, 0xF1, 0xE7); textSize = 33f; typeface = serifItalic },
         )
+        drawAndroidSparkle(canvas, WIDTH - PAD - 40f, footerY - 12f, 20f, 3.4f, 4, Paint(sparkleGold).apply { alpha = 150 })
+        drawAndroidSparkle(canvas, WIDTH - PAD - 88f, footerY - 34f, 9f, 1.5f, 4, Paint(sparkleCream).apply { alpha = 120 })
 
         return bitmap
     }

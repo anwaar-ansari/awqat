@@ -39,31 +39,31 @@ val ArabicSerif: FontFamily = FontFamily(
 val AwqatTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 60.sp, lineHeight = 62.sp, letterSpacing = (-0.5).sp,
+        fontSize = 66.sp, lineHeight = 68.sp, letterSpacing = (-0.5).sp,
     ),
     displayMedium = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 48.sp, lineHeight = 52.sp, letterSpacing = (-0.3).sp,
+        fontSize = 54.sp, lineHeight = 58.sp, letterSpacing = (-0.4).sp,
     ),
     displaySmall = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 40.sp, lineHeight = 44.sp, letterSpacing = (-0.2).sp,
+        fontSize = 44.sp, lineHeight = 48.sp, letterSpacing = (-0.3).sp,
     ),
     headlineLarge = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 36.sp, lineHeight = 40.sp, letterSpacing = (-0.2).sp,
+        fontSize = 40.sp, lineHeight = 44.sp, letterSpacing = (-0.2).sp,
     ),
     headlineMedium = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 32.sp, lineHeight = 36.sp, letterSpacing = (-0.1).sp,
+        fontSize = 36.sp, lineHeight = 40.sp, letterSpacing = (-0.2).sp,
     ),
     headlineSmall = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 28.sp, lineHeight = 32.sp,
+        fontSize = 30.sp, lineHeight = 34.sp,
     ),
     titleLarge = TextStyle(
         fontFamily = DisplaySerif, fontWeight = FontWeight.Normal,
-        fontSize = 25.sp, lineHeight = 30.sp,
+        fontSize = 26.sp, lineHeight = 31.sp,
     ),
     titleMedium = TextStyle(
         fontFamily = UiSans, fontWeight = FontWeight.SemiBold,
