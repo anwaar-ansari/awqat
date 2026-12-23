@@ -1,5 +1,6 @@
 package com.awqat.app.ui.common
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,8 +35,9 @@ import com.awqat.app.core.model.AwqatEntry
 import com.awqat.app.core.model.AwqatWindow
 import com.awqat.app.ui.humanizeLabel
 import com.awqat.app.ui.shortWindowLabel
+import com.awqat.app.ui.theme.ArabicSerif
 
-/** Compact card used in search results and the favourites list. */
+/** Editorial list row used in search results, favourites and situational sets. */
 @Composable
 fun EntryRow(
     entry: AwqatEntry,
@@ -44,31 +46,40 @@ fun EntryRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = MaterialTheme.colorScheme
     Card(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = colors.surface),
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.8f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
-            modifier = Modifier.padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(start = 18.dp, top = 14.dp, bottom = 16.dp, end = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         buildString {
-                            append(humanizeLabel(entry.category))
-                            if (entry.variant.isNotBlank()) append(" · ${humanizeLabel(entry.variant)}")
+                            append(humanizeLabel(entry.category).uppercase())
+                            if (entry.variant.isNotBlank()) append("  ·  ${humanizeLabel(entry.variant).uppercase()}")
                         },
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            letterSpacing = 1.3.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                        color = colors.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     if (entry.window != AwqatWindow.NONE) {
                         Text(
                             shortWindowLabel(entry.window),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -76,7 +87,7 @@ fun EntryRow(
                     Icon(
                         Icons.Filled.VolumeUp,
                         contentDescription = "Has audio",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = colors.tertiary,
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(Modifier.width(4.dp))
@@ -85,11 +96,8 @@ fun EntryRow(
                     Icon(
                         imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         contentDescription = if (isFavorite) "Remove from favourites" else "Add to favourites",
-                        tint = if (isFavorite) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
+                        tint = if (isFavorite) colors.primary else colors.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp),
                     )
                 }
             }
@@ -97,12 +105,13 @@ fun EntryRow(
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Text(
                     text = entry.arabic,
-                    modifier = Modifier.padding(end = 10.dp),
+                    modifier = Modifier.padding(end = 12.dp),
                     style = TextStyle(
-                        fontSize = 21.sp,
-                        lineHeight = 36.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = ArabicSerif,
+                        fontSize = 24.sp,
+                        lineHeight = 44.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = colors.onSurface,
                     ),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -110,9 +119,9 @@ fun EntryRow(
             }
             Text(
                 text = entry.translation,
-                modifier = Modifier.padding(end = 10.dp),
+                modifier = Modifier.padding(end = 12.dp),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = colors.onSurfaceVariant,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

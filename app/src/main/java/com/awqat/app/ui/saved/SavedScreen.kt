@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.awqat.app.AppContainer
 import com.awqat.app.ui.calendar.CalendarContent
+import com.awqat.app.ui.components.ScreenHeading
 import com.awqat.app.ui.favourites.FavouritesContent
 import com.awqat.app.ui.private_duas.PrivateDuasContent
 
@@ -39,13 +40,14 @@ fun SavedScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        Text(
-            "Saved",
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
+        ScreenHeading(
+            kicker = "Library",
+            title = "Saved",
+            subtitle = "Favourites, private duas and your quiet progress calendar.",
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp),
         )
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FilterChip(

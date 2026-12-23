@@ -76,6 +76,20 @@ the dataset and remain empty.
   (https://ummahapi.com) — comparison only; reuse terms unconfirmed. No
   data from them is bundled or cached.
 
+## Fonts (SIL Open Font License 1.1)
+
+Bundled in `app/src/main/res/font/`; licence texts are in `licenses/`.
+
+- **Instrument Serif** (regular, italic) ? Rodrigo Fuenzalida & Jordan Egstad
+  (The Instrument Serif Project Authors). Display headings and big numbers.
+- **Inter** 4.1 (regular, medium, semibold) ? Rasmus Andersson / The Inter
+  Project Authors. Interface and body text.
+- **Amiri** (regular, bold) ? Khaled Hosny / The Amiri Project Authors.
+  Arabic duas and word-by-word text.
+
+All three are licensed under the SIL Open Font License, Version 1.1 ?
+https://openfontlicense.org/open-font-license-official-text/
+
 ## App code
 
 The application source code in this repository is licensed under the MIT

@@ -1,7 +1,9 @@
 package com.awqat.app.ui.timeline
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,22 +12,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -42,6 +48,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -62,18 +70,21 @@ import androidx.compose.ui.unit.sp
 import com.awqat.app.core.model.AwqatEntry
 import com.awqat.app.core.search.SearchText
 import com.awqat.app.ui.audio.CardAudioState
+import com.awqat.app.ui.components.EyebrowPill
+import com.awqat.app.ui.components.OrnamentDivider
 import com.awqat.app.ui.formatSpeed
 import com.awqat.app.ui.humanizeLabel
+import com.awqat.app.ui.theme.ArabicSerif
+import com.awqat.app.ui.theme.DisplaySerifItalic
 
-private const val WORD_TAG = "adhkar_word"
+private const val WORD_TAG = "awqat_word"
 private const val MAX_MEMORISE_LEVEL = 4
 
 /**
- * The "Now" card: one dua at a time. Swipe (the surrounding pager) to move
- * to the next entry; tap anywhere on the card to count repetitions.
- * Arabic is laid out right-to-left, word by word:
- *  - tapping a word shows its meaning (from seed wordMeanings, when supplied);
- *  - Memorise mode hides words gradually; tapping a hidden word peeks at it.
+ * The "Now" card — an editorial page for one dua: Amiri Arabic with tappable
+ * words (tap a word for its meaning, memorise mode hides words gradually),
+ * Instrument Serif transliteration, a star ornament, the meaning, audio pill
+ * and a circular count ring. Tap anywhere on the card to count.
  */
 @Composable
 fun NowCard(
@@ -101,6 +112,7 @@ fun NowCard(
     val done = count >= target
     val haptics = LocalHapticFeedback.current
     var whyExpanded by rememberSaveable(entry.id) { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
 
     // Word-by-word / memorise state.
     val words = remember(entry.arabic) {
@@ -111,17 +123,18 @@ fun NowCard(
     var selectedWord by remember(entry.id) { mutableStateOf<String?>(null) }
     val hiddenIndices = remember(memoriseLevel, words) { hiddenWordIndices(memoriseLevel, words.size) }
     val stillHidden = hiddenIndices.count { it !in revealed }
-    val maskColor = MaterialTheme.colorScheme.primary
-    val maskBackground = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+    val maskColor = colors.primary
+    val maskBackground = colors.primary.copy(alpha = 0.12f)
     val annotatedArabic = remember(words, hiddenIndices, revealed, maskColor, maskBackground) {
         buildArabicWordText(words, hiddenIndices, revealed, maskColor, maskBackground)
     }
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = colors.surface),
+        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.8f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier = Modifier
@@ -137,46 +150,36 @@ fun NowCard(
                     )
                 }
                 .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
+                .padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // ── Eyebrow row: category, variant, repeat badge, share, heart ──
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                ) {
-                    Text(
-                        humanizeLabel(entry.category),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
+                EyebrowPill(humanizeLabel(entry.category))
                 if (entry.variant.isNotBlank()) {
                     Spacer(Modifier.width(8.dp))
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.16f),
-                    ) {
-                        Text(
-                            humanizeLabel(entry.variant),
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    EyebrowPill(
+                        humanizeLabel(entry.variant),
+                        background = colors.secondaryContainer,
+                        contentColor = colors.onSecondaryContainer,
+                    )
                 }
                 Spacer(Modifier.weight(1f))
                 if (target > 1) {
                     Text(
                         "×$target",
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = colors.tertiary,
                     )
                 }
                 if (onShare != null) {
                     IconButton(onClick = onShare) {
-                        Icon(Icons.Filled.Share, contentDescription = "Share dua card")
+                        Icon(
+                            Icons.Filled.Share,
+                            contentDescription = "Share dua card",
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(21.dp),
+                        )
                     }
                 }
                 if (onToggleFavorite != null) {
@@ -184,24 +187,21 @@ fun NowCard(
                         Icon(
                             imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                             contentDescription = if (isFavorite) "Remove from favourites" else "Add to favourites",
-                            tint = if (isFavorite) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
+                            tint = if (isFavorite) colors.primary else colors.onSurfaceVariant,
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                 }
             }
 
-            // Arabic: large, right-to-left, tappable words, optional memorise masking.
+            // ── Arabic in Amiri, right-to-left, tappable words ──
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
                 Text(
                     text = annotatedArabic,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp)
+                        .padding(top = 2.dp)
                         .pointerInput(annotatedArabic) {
                             detectTapGestures { position ->
                                 val layout = layoutResult ?: return@detectTapGestures
@@ -221,54 +221,82 @@ fun NowCard(
                             }
                         },
                     style = TextStyle(
-                        fontSize = if (largeText) 40.sp else 30.sp,
-                        lineHeight = if (largeText) 72.sp else 54.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = ArabicSerif,
+                        fontSize = if (largeText) 44.sp else 36.sp,
+                        lineHeight = if (largeText) 84.sp else 68.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = colors.onSurface,
                     ),
                     onTextLayout = { layoutResult = it },
                 )
             }
 
+            // ── Memorise control ──
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(
+                Surface(
                     onClick = {
                         memoriseLevel = (memoriseLevel + 1) % (MAX_MEMORISE_LEVEL + 1)
                         revealed = emptySet()
                     },
-                    contentPadding = PaddingValues(horizontal = 8.dp),
+                    shape = RoundedCornerShape(50),
+                    color = colors.surfaceVariant.copy(alpha = 0.7f),
                 ) {
-                    Text(memoriseLabel(memoriseLevel))
+                    Row(
+                        modifier = Modifier.padding(start = 12.dp, end = 14.dp, top = 7.dp, bottom = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.Filled.VisibilityOff,
+                            contentDescription = null,
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(15.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            memoriseLabel(memoriseLevel),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.onSurface,
+                        )
+                    }
                 }
                 if (memoriseLevel > 0 && words.isNotEmpty()) {
+                    Spacer(Modifier.width(10.dp))
                     Text(
                         if (stillHidden > 0) {
-                            "$stillHidden of ${words.size} hidden · tap a word to peek"
+                            "$stillHidden of ${words.size} hidden"
                         } else {
-                            "All words shown · tap again to change"
+                            "All words shown"
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = colors.onSurfaceVariant,
                     )
                 }
             }
 
+            // ── Transliteration in Instrument Serif Italic ──
             if (showTransliteration && entry.transliteration.isNotBlank()) {
                 Text(
                     text = entry.transliteration,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = TextStyle(
+                        fontFamily = DisplaySerifItalic,
+                        fontStyle = FontStyle.Italic,
+                        fontSize = if (largeText) 22.sp else 19.sp,
+                        lineHeight = if (largeText) 32.sp else 28.sp,
+                        color = colors.onSurfaceVariant,
+                    ),
                 )
             }
 
+            // ── Meaning, below the star ornament ──
             if (showTranslation) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                OrnamentDivider()
                 Text(
                     text = entry.translation,
                     style = MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = if (largeText) 20.sp else 17.sp,
-                        lineHeight = if (largeText) 32.sp else 26.sp,
+                        fontSize = if (largeText) 21.sp else 17.sp,
+                        lineHeight = if (largeText) 34.sp else 28.sp,
                     ),
+                    color = colors.onSurface.copy(alpha = 0.92f),
                 )
             }
 
@@ -292,68 +320,35 @@ fun NowCard(
                     Text(
                         entry.virtueNote,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = colors.onSurfaceVariant,
                     )
                 }
             }
 
             if (showCounter) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = if (done) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceVariant
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = when {
-                                    done -> "Complete ✓"
-                                    count > 0 -> "Counted $count of $target"
-                                    target > 1 -> "Tap the card to count · $target needed"
-                                    else -> "Tap the card to count"
-                                },
-                                style = MaterialTheme.typography.titleSmall,
-                                modifier = Modifier.weight(1f),
-                            )
-                            if (count > 0) {
-                                TextButton(onClick = onReset) { Text("Reset") }
-                            }
-                        }
-                        if (target > 1) {
-                            LinearProgressIndicator(
-                                progress = { count.coerceAtMost(target).toFloat() / target.toFloat() },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                        if (done && hasNext) {
-                            Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) {
-                                Text("Next dua")
-                            }
-                        }
-                    }
-                }
+                CounterPanel(
+                    count = count,
+                    target = target,
+                    done = done,
+                    hasNext = hasNext,
+                    onReset = onReset,
+                    onNext = onNext,
+                )
             }
 
             if (!hideMeta) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (entry.source.isNotBlank()) {
                         Text(
-                            "Source: ${entry.source}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            entry.source,
+                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp),
+                            color = colors.onSurfaceVariant,
                         )
                     }
                     Text(
                         if (entry.grading.isNotBlank()) "Grading: ${entry.grading}" else "Grading: not supplied by the bundled source",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.2.sp),
+                        color = colors.onSurfaceVariant,
                     )
                 }
             }
@@ -365,18 +360,127 @@ fun NowCard(
         val gloss = findWordMeaning(entry.wordMeanings, meaningWord)
         AlertDialog(
             onDismissRequest = { selectedWord = null },
+            shape = MaterialTheme.shapes.extraLarge,
+            containerColor = colors.surface,
             confirmButton = {
                 TextButton(onClick = { selectedWord = null }) { Text("Close") }
             },
-            title = { Text(meaningWord, style = MaterialTheme.typography.headlineSmall) },
+            title = {
+                Text(
+                    meaningWord,
+                    style = TextStyle(
+                        fontFamily = ArabicSerif,
+                        fontSize = 30.sp,
+                        lineHeight = 48.sp,
+                        color = colors.onSurface,
+                    ),
+                )
+            },
             text = {
                 Text(
                     gloss ?: "No word-by-word meaning has been supplied for this word yet. " +
                         "Meanings appear once an approved source is added to the seed.",
                     style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
                 )
             },
         )
+    }
+}
+
+@Composable
+private fun CounterPanel(
+    count: Int,
+    target: Int,
+    done: Boolean,
+    hasNext: Boolean,
+    onReset: () -> Unit,
+    onNext: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val fraction = count.coerceAtMost(target).toFloat() / target.toFloat()
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = colors.surfaceVariant.copy(alpha = 0.62f),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.size(58.dp)) {
+                    CircularProgressIndicator(
+                        progress = { if (done) 1f else fraction },
+                        modifier = Modifier.size(58.dp),
+                        strokeWidth = 4.dp,
+                        color = if (done) colors.tertiary else colors.primary,
+                        trackColor = colors.outlineVariant.copy(alpha = 0.7f),
+                        strokeCap = StrokeCap.Round,
+                    )
+                    if (done) {
+                        Icon(
+                            Icons.Filled.Check,
+                            contentDescription = "Complete",
+                            tint = colors.tertiary,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    } else {
+                        Text(
+                            count.toString(),
+                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                            color = colors.onSurface,
+                        )
+                    }
+                }
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .padding(start = 16.dp),
+                ) {
+                    Text(
+                        text = when {
+                            done -> "Complete"
+                            count > 0 -> "Counted $count of $target"
+                            else -> "Tap the card to count"
+                        },
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.onSurface,
+                    )
+                    Text(
+                        text = when {
+                            done -> "Move on whenever you're ready."
+                            target > 1 -> "$count of $target repetitions"
+                            else -> "Tap once when you've recited it."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+                if (count > 0) {
+                    TextButton(onClick = onReset) {
+                        Text("Reset", color = colors.onSurfaceVariant)
+                    }
+                }
+            }
+            if (done && hasNext) {
+                Button(
+                    onClick = onNext,
+                    shape = RoundedCornerShape(50),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                ) {
+                    Text("Next dua")
+                    Spacer(Modifier.width(8.dp))
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -406,8 +510,8 @@ internal fun buildArabicWordText(
     words: List<String>,
     hidden: Set<Int>,
     revealed: Set<Int>,
-    maskColor: androidx.compose.ui.graphics.Color,
-    maskBackground: androidx.compose.ui.graphics.Color,
+    maskColor: Color,
+    maskBackground: Color,
 ): AnnotatedString = buildAnnotatedString {
     words.forEachIndexed { index, word ->
         val masked = index in hidden && index !in revealed
@@ -439,17 +543,18 @@ private fun AudioRow(
     onCycleSpeed: () -> Unit,
     onToggleLoop: () -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = MaterialTheme.shapes.large,
+        color = colors.surfaceVariant.copy(alpha = 0.55f),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column {
-            Row(
-                modifier = Modifier.padding(horizontal = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconButton(onClick = onToggle, enabled = audioState.available && !audioState.isPreparing) {
+        Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = onToggle,
+                    enabled = audioState.available && !audioState.isPreparing,
+                ) {
                     Icon(
                         imageVector = if (audioState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                         contentDescription = when {
@@ -457,34 +562,47 @@ private fun AudioRow(
                             audioState.isPreparing -> "Loading recitation"
                             else -> "Play recitation"
                         },
+                        tint = colors.primary,
                     )
                 }
-                Text(
-                    text = when {
-                        audioState.error != null -> audioState.error
-                        audioState.isPreparing -> "Loading…"
-                        audioState.isPlaying -> "Playing"
-                        audioState.isActive -> "Paused"
-                        else -> "Listen"
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = when {
+                            audioState.error != null -> audioState.error
+                            audioState.isPreparing -> "Loading…"
+                            audioState.isPlaying -> "Playing"
+                            audioState.isActive -> "Paused"
+                            else -> "Listen"
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                        color = colors.onSurface,
+                    )
+                    Text(
+                        "Recitation",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+                Surface(
                     onClick = onCycleSpeed,
-                    modifier = Modifier.semantics { contentDescription = "Playback speed ${formatSpeed(audioState.speed)}" },
+                    shape = RoundedCornerShape(50),
+                    color = colors.surface,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Playback speed ${formatSpeed(audioState.speed)}"
+                    },
                 ) {
-                    Text(formatSpeed(audioState.speed))
+                    Text(
+                        formatSpeed(audioState.speed),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onSurface,
+                    )
                 }
                 IconButton(onClick = onToggleLoop) {
                     Icon(
                         imageVector = Icons.Filled.Repeat,
                         contentDescription = if (audioState.loop) "Repeat on" else "Repeat off",
-                        tint = if (audioState.loop) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
+                        tint = if (audioState.loop) colors.tertiary else colors.onSurfaceVariant,
                     )
                 }
             }
@@ -495,8 +613,11 @@ private fun AudioRow(
                     progress = { fraction },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 4.dp)
+                        .padding(horizontal = 14.dp, vertical = 4.dp)
                         .height(3.dp),
+                    color = colors.primary,
+                    trackColor = colors.outlineVariant.copy(alpha = 0.6f),
+                    strokeCap = StrokeCap.Round,
                 )
             }
         }

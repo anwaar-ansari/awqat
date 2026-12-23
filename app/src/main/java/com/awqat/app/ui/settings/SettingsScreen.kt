@@ -51,6 +51,8 @@ import com.awqat.app.core.prayer.City
 import com.awqat.app.core.prayer.CityCatalog
 import com.awqat.app.core.prayer.PrayerCalculation
 import com.awqat.app.core.settings.ReadingMode
+import com.awqat.app.ui.components.Kicker
+import com.awqat.app.ui.components.ScreenHeading
 import java.time.Clock
 
 @Composable
@@ -95,8 +97,14 @@ fun SettingsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        ScreenHeading(
+            kicker = "Settings",
+            title = "Make it yours",
+            subtitle = "Reading, prayer times, reminders and family mode.",
+        )
+
         // ---- Reading mode -----------------------------------------------------
-        Text("Reading mode", style = MaterialTheme.typography.titleMedium)
+        Kicker("Reading mode")
         Card {
             Column(
                 Modifier.padding(16.dp),
@@ -146,7 +154,7 @@ fun SettingsScreen(
         }
 
         // ---- Location -----------------------------------------------------------
-        Text("Location", style = MaterialTheme.typography.titleMedium)
+        Kicker("Location")
         Card {
             Column(
                 Modifier.padding(16.dp),
@@ -191,7 +199,7 @@ fun SettingsScreen(
         }
 
         // ---- Prayer times -------------------------------------------------------
-        Text("Prayer times today", style = MaterialTheme.typography.titleMedium)
+        Kicker("Prayer times today")
         Card {
             Column(Modifier.padding(16.dp)) {
                 if (state.times.isEmpty()) {
@@ -264,7 +272,7 @@ fun SettingsScreen(
         )
 
         // ---- Gentle reminders ---------------------------------------------------
-        Text("Gentle reminders", style = MaterialTheme.typography.titleMedium)
+        Kicker("Gentle reminders")
         Card {
             Column(
                 Modifier.padding(16.dp),
@@ -333,7 +341,7 @@ fun SettingsScreen(
         }
 
         // ---- About & sources ----------------------------------------------------
-        Text("About", style = MaterialTheme.typography.titleMedium)
+        Kicker("About")
         Card(
             modifier = Modifier
                 .fillMaxWidth()

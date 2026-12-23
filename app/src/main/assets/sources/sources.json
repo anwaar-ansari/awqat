@@ -68,5 +68,16 @@
     "attribution": "Comparison only. Not bundled, cached or shipped pending written permission.",
     "changes": null,
     "status": "COMPARISON_ONLY"
+  },
+  {
+    "id": "fonts",
+    "name": "Instrument Serif ? Inter ? Amiri (Google Fonts, SIL OFL 1.1)",
+    "url": "https://fonts.google.com",
+    "licence": "SIL Open Font License 1.1",
+    "licenceUrl": "https://openfontlicense.org/open-font-license-official-text/",
+    "version": "Instrument Serif (regular, italic) ? Inter 4.1 (regular, medium, semibold) ? Amiri (regular, bold)",
+    "attribution": "Instrument Serif by Rodrigo Fuenzalida & Jordan Egstad; Inter by Rasmus Andersson; Amiri by Khaled Hosny. Used for the app's display, UI and Arabic typography. Licence texts are bundled in licenses/ in the source repository.",
+    "changes": null,
+    "status": "BUNDLED"
   }
 ]

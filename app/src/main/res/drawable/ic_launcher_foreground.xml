@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder crescent mark; final branding lands with the Phase 2 UI pass. -->
+<!-- Awqat mark: a gold crescent and a small star on a night-ink tile. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#F2E8D5"
+        android:fillColor="#F1D18A"
         android:fillType="evenOdd"
-        android:pathData="M54,54 m-25,0 a25,25 0 1,0 50,0 a25,25 0 1,0 -50,0 M64,50 m-20,0 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0" />
+        android:pathData="M52,28 A26,26 0 1,0 52,80 A26,26 0 1,0 52,28 Z M64,27 A21,21 0 1,0 64,69 A21,21 0 1,0 64,27 Z" />
+    <path
+        android:fillColor="#F6F1E7"
+        android:pathData="M78,27 L80.4,33.6 L87,36 L80.4,38.4 L78,45 L75.6,38.4 L69,36 L75.6,33.6 Z" />
+    <path
+        android:fillColor="#E9A97A"
+        android:pathData="M41,24 L42.4,27.6 L46,29 L42.4,30.4 L41,34 L39.6,30.4 L36,29 L39.6,27.6 Z" />
 </vector>

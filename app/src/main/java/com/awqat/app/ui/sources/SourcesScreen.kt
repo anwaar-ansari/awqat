@@ -54,13 +54,15 @@ fun SourcesScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (onBack != null) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                }
-            }
-            Text("Sources and licences", style = MaterialTheme.typography.titleLarge)
+        if (onBack != null) {
+            com.awqat.app.ui.components.BackHeader(
+                title = "Sources & licences",
+                kicker = "Credits",
+                onBack = onBack,
+                modifier = Modifier.padding(start = 0.dp),
+            )
+        } else {
+            com.awqat.app.ui.components.ScreenHeading(kicker = "Credits", title = "Sources & licences")
         }
         Text(
             "Every source this app bundles or checks, with its licence and version. " +

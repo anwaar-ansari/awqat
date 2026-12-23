@@ -1,6 +1,7 @@
 package com.awqat.app.ui.timeline
 
 import android.content.Context
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -25,15 +26,28 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.FlightTakeoff
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Healing
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.VolumeOff
+import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -50,6 +64,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,9 +72,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -73,8 +91,11 @@ import com.awqat.app.core.settings.ReadingMode
 import com.awqat.app.core.share.DuaCardSharer
 import com.awqat.app.core.situational.SituationalSet
 import com.awqat.app.ui.audio.audioStateFor
+import com.awqat.app.ui.components.Kicker
 import com.awqat.app.ui.shortWindowLabel
-import com.awqat.app.ui.theme.skyGradientFor
+import com.awqat.app.ui.theme.SkyBackdrop
+import com.awqat.app.ui.theme.skySpecFor
+import com.awqat.app.ui.theme.textColor
 import kotlinx.coroutines.launch
 import java.time.Clock
 
@@ -157,13 +178,18 @@ fun TimelineScreen(
             }
         }
 
-        FloatingActionButton(
+        ExtendedFloatingActionButton(
             onClick = { showSituations = true },
+            shape = RoundedCornerShape(50),
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(16.dp),
+                .padding(end = 16.dp, bottom = 14.dp),
         ) {
-            Icon(Icons.Filled.Explore, contentDescription = "Situational duas, seasons and modes")
+            Icon(Icons.Filled.Explore, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("Situations", style = MaterialTheme.typography.labelLarge)
         }
     }
 
@@ -172,6 +198,8 @@ fun TimelineScreen(
         ModalBottomSheet(
             onDismissRequest = { showSituations = false },
             sheetState = sheetState,
+            containerColor = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp),
         ) {
             SituationsSheet(
                 onDismiss = { showSituations = false },
@@ -197,55 +225,59 @@ private fun SituationsSheet(
         contentPadding = PaddingValues(bottom = 28.dp),
     ) {
         item {
-            Text(
-                "Situations & seasons",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
-            )
+            Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 2.dp, bottom = 10.dp)) {
+                Kicker("Explore")
+                Text("Where are you right now?", style = MaterialTheme.typography.titleLarge)
+            }
         }
         items(SituationalSet.entries, key = { it.id }) { set ->
-            ListItem(
-                headlineContent = { Text(set.title) },
-                supportingContent = { Text(set.subtitle) },
-                modifier = Modifier.clickable {
+            SheetRow(
+                icon = iconFor(set),
+                title = set.title,
+                subtitle = set.subtitle,
+                onClick = {
                     onDismiss()
                     onOpenSituation(set)
                 },
             )
         }
         item {
-            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            HorizontalDivider(Modifier.padding(horizontal = 22.dp, vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
             Text(
-                "Modes",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
+                "MODES",
+                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.8.sp),
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 22.dp, top = 4.dp, bottom = 4.dp),
             )
         }
         item {
-            ListItem(
-                headlineContent = { Text("Commute mode") },
-                supportingContent = { Text("Large text; recitation plays and moves on by itself") },
-                modifier = Modifier.clickable {
+            SheetRow(
+                icon = Icons.Filled.DirectionsCar,
+                title = "Commute mode",
+                subtitle = "Large text; recitation plays and moves on by itself",
+                onClick = {
                     onDismiss()
                     onOpenCommute()
                 },
             )
         }
         item {
-            ListItem(
-                headlineContent = { Text("Hands-free listening") },
-                supportingContent = { Text("An auto-advancing queue of the recorded duas for this window") },
-                modifier = Modifier.clickable {
+            SheetRow(
+                icon = Icons.Filled.Headphones,
+                title = "Hands-free listening",
+                subtitle = "An auto-advancing queue of the recorded duas for this window",
+                onClick = {
                     onDismiss()
                     onOpenHandsFree()
                 },
             )
         }
         item {
-            ListItem(
-                headlineContent = { Text("Masjid mode") },
-                supportingContent = { Text("Silence audio and pause reminders while you are in the masjid") },
-                modifier = Modifier.clickable {
+            SheetRow(
+                icon = Icons.Filled.VolumeOff,
+                title = "Masjid mode",
+                subtitle = "Silence audio and pause reminders while you are in the masjid",
+                onClick = {
                     onDismiss()
                     onOpenMasjid()
                 },
@@ -255,79 +287,114 @@ private fun SituationsSheet(
 }
 
 @Composable
+private fun SheetRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
+    ListItem(
+        leadingContent = {
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.size(40.dp)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                }
+            }
+        },
+        headlineContent = { Text(title, style = MaterialTheme.typography.titleMedium) },
+        supportingContent = { Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+        modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .clickable(onClick = onClick),
+    )
+}
+
+private fun iconFor(set: SituationalSet): ImageVector = when (set) {
+    SituationalSet.TRAVEL -> Icons.Filled.FlightTakeoff
+    SituationalSet.RAIN -> Icons.Filled.WaterDrop
+    SituationalSet.ILLNESS -> Icons.Filled.Healing
+    SituationalSet.ANXIETY -> Icons.Filled.Spa
+    SituationalSet.EXAMS -> Icons.Filled.School
+    SituationalSet.TWO_MINUTES -> Icons.Filled.Timer
+    SituationalSet.RAMADAN -> Icons.Filled.NightsStay
+    SituationalSet.FRIDAY -> Icons.Filled.Star
+    SituationalSet.DHUL_HIJJAH -> Icons.Filled.WbSunny
+    SituationalSet.HAJJ_UMRAH -> Icons.Filled.Public
+    SituationalSet.NO_SALAH -> Icons.Filled.Replay
+}
+
+@Composable
 private fun TimelineHeader(
     state: TimelineUiState,
     onOpenTasbih: () -> Unit,
     onOpenRoutines: () -> Unit,
 ) {
     val dark = isSystemInDarkTheme()
-    val gradient = skyGradientFor(state.currentWindow ?: AwqatWindow.ISHA_SLEEP, dark)
-    val textColor = if (dark) Color(0xFFF2F5FA) else Color(0xFF17263B)
+    val window = state.currentWindow ?: AwqatWindow.ISHA_SLEEP
+    val spec = remember(window, dark) { skySpecFor(window, dark) }
+    val text = spec.textColor()
 
-    Box(
+    SkyBackdrop(
+        window = window,
+        dark = dark,
         modifier = Modifier
             .fillMaxWidth()
-            .background(gradient)
-            .height(180.dp),
+            .height(252.dp),
     ) {
         Column(
             modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 24.dp, end = 24.dp, bottom = 18.dp),
+                .fillMaxSize()
+                .padding(start = 22.dp, end = 18.dp, top = 12.dp, bottom = 18.dp),
         ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("✦", color = if (spec.lightText) Color(0xFFF3D48A) else MaterialTheme.colorScheme.tertiary, style = MaterialTheme.typography.labelMedium)
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        "Awqat",
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, fontWeight = FontWeight.Medium),
+                        color = text,
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                HeaderPill(label = "Tasbih", icon = Icons.Filled.TouchApp, textColor = text, onClick = onOpenTasbih)
+                Spacer(Modifier.width(8.dp))
+                HeaderPill(label = "Routines", icon = Icons.AutoMirrored.Filled.List, textColor = text, onClick = onOpenRoutines)
+            }
+
+            Spacer(Modifier.weight(1f))
+
             state.locationLabel?.let {
                 Text(
                     it,
-                    color = textColor.copy(alpha = 0.8f),
-                    style = MaterialTheme.typography.labelMedium,
+                    color = text.copy(alpha = 0.78f),
+                    style = MaterialTheme.typography.labelSmall,
                 )
             }
-            Text(
-                "NOW",
-                color = textColor.copy(alpha = 0.7f),
-                style = MaterialTheme.typography.labelLarge,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                Text(
+                    "NOW",
+                    color = text.copy(alpha = 0.85f),
+                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.6.sp, fontWeight = FontWeight.SemiBold),
+                )
+                if (state.currentWindowTimeLabel.isNotEmpty()) {
+                    Text(
+                        "   ${state.currentWindowTimeLabel}",
+                        color = text.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.4.sp),
+                    )
+                }
+            }
             Text(
                 state.currentWindowLabel,
-                color = textColor,
-                style = MaterialTheme.typography.headlineMedium,
-                maxLines = 1,
+                color = text,
+                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 34.sp, lineHeight = 38.sp),
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth(0.82f),
             )
-            if (state.currentWindowTimeLabel.isNotEmpty()) {
-                Text(
-                    state.currentWindowTimeLabel,
-                    color = textColor.copy(alpha = 0.85f),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
             if (state.estimated) {
                 Text(
                     "Estimated times — calculation fell back for this location",
-                    color = textColor.copy(alpha = 0.85f),
+                    color = text.copy(alpha = 0.85f),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-        }
-
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            HeaderPill(
-                label = "Tasbih",
-                icon = Icons.Filled.TouchApp,
-                textColor = textColor,
-                onClick = onOpenTasbih,
-            )
-            HeaderPill(
-                label = "Routines",
-                icon = Icons.AutoMirrored.Filled.List,
-                textColor = textColor,
-                onClick = onOpenRoutines,
-            )
         }
     }
 }
@@ -335,7 +402,7 @@ private fun TimelineHeader(
 @Composable
 private fun HeaderPill(
     label: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     textColor: Color,
     onClick: () -> Unit,
 ) {
@@ -343,6 +410,7 @@ private fun HeaderPill(
         onClick = onClick,
         shape = RoundedCornerShape(50),
         color = textColor.copy(alpha = 0.14f),
+        border = BorderStroke(1.dp, textColor.copy(alpha = 0.18f)),
         modifier = Modifier.height(48.dp),
     ) {
         Row(
@@ -353,7 +421,7 @@ private fun HeaderPill(
                 icon,
                 contentDescription = null,
                 tint = textColor,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(17.dp),
             )
             Spacer(Modifier.width(6.dp))
             Text(label, color = textColor, style = MaterialTheme.typography.labelLarge)
@@ -367,10 +435,11 @@ private fun ModeRow(
     onMode: (ReadingMode) -> Unit,
     onBackToNow: () -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SingleChoiceSegmentedButtonRow {
@@ -378,12 +447,26 @@ private fun ModeRow(
                 selected = state.readingMode == ReadingMode.ESSENTIAL,
                 onClick = { onMode(ReadingMode.ESSENTIAL) },
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = colors.primary,
+                    activeContentColor = colors.onPrimary,
+                    inactiveContainerColor = colors.surface,
+                    inactiveContentColor = colors.onSurfaceVariant,
+                    inactiveBorderColor = colors.outlineVariant,
+                ),
                 label = { Text("Essential") },
             )
             SegmentedButton(
                 selected = state.readingMode == ReadingMode.FULL,
                 onClick = { onMode(ReadingMode.FULL) },
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = colors.primary,
+                    activeContentColor = colors.onPrimary,
+                    inactiveContainerColor = colors.surface,
+                    inactiveContentColor = colors.onSurfaceVariant,
+                    inactiveBorderColor = colors.outlineVariant,
+                ),
                 label = { Text("Full") },
             )
         }
@@ -397,10 +480,10 @@ private fun ModeRow(
 @Composable
 private fun FamilyModeNote() {
     Text(
-        "Family mode: Essential duas with larger text. Change it in Settings.",
+        "Family mode · Essential duas, larger text · change it in Settings",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
     )
 }
 
@@ -409,25 +492,39 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AwqatWindow) -> Un
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(vertical = 4.dp),
     ) {
         items(state.chips, key = { it.window.id }) { chip ->
-            FilterChip(
-                selected = chip.window == state.selectedWindow,
+            val selected = chip.window == state.selectedWindow
+            Surface(
                 onClick = { onSelect(chip.window) },
-                label = { Text("${shortWindowLabel(chip.window)} · ${chip.count}") },
-                leadingIcon = if (chip.isCurrent) {
-                    {
+                shape = RoundedCornerShape(50),
+                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (chip.isCurrent && !selected) {
                         Box(
                             Modifier
-                                .size(8.dp)
+                                .size(6.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary),
+                                .background(MaterialTheme.colorScheme.tertiary),
                         )
+                        Spacer(Modifier.width(6.dp))
                     }
-                } else {
-                    null
-                },
-            )
+                    Text(shortWindowLabel(chip.window), style = MaterialTheme.typography.labelLarge)
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        chip.count.toString(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = (if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = 0.8f),
+                    )
+                }
+            }
         }
     }
 }
@@ -436,14 +533,15 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AwqatWindow) -> Un
 private fun PrivateDuasCard(count: Int, preview: String?, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.75f),
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
@@ -455,7 +553,7 @@ private fun PrivateDuasCard(count: Int, preview: String?, onClick: () -> Unit) {
                     Text(
                         preview,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.75f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -470,14 +568,15 @@ private fun PrivateDuasCard(count: Int, preview: String?, onClick: () -> Unit) {
 private fun RecapCard(count: Int, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f),
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -515,7 +614,11 @@ private fun NowPager(
         pagerState.scrollToPage(0)
     }
 
-    Column(modifier.fillMaxWidth()) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .padding(bottom = 62.dp),
+    ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier
@@ -545,14 +648,14 @@ private fun NowPager(
                 onNext = { scope.launch { pagerState.animateScrollToPage(page + 1) } },
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = 6.dp),
             )
         }
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
@@ -561,13 +664,13 @@ private fun NowPager(
                     repeat(entries.size) { index ->
                         Box(
                             Modifier
-                                .size(6.dp)
+                                .size(if (index == pagerState.currentPage) 7.dp else 5.dp)
                                 .clip(CircleShape)
                                 .background(
                                     if (index == pagerState.currentPage) {
                                         MaterialTheme.colorScheme.primary
                                     } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
+                                        MaterialTheme.colorScheme.outlineVariant
                                     },
                                 ),
                         )
@@ -610,21 +713,27 @@ private fun EmptyWindowState(
     Column(
         modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(start = 16.dp, end = 16.dp, bottom = 70.dp),
     ) {
-        Card(Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
             Column(
-                Modifier.padding(20.dp),
+                Modifier.padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Nothing here yet", style = MaterialTheme.typography.titleMedium)
+                Kicker("This window")
+                Text("Nothing here yet", style = MaterialTheme.typography.headlineSmall)
                 Text(
                     message,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (essentialEmptyButFullHasEntries) {
-                    Button(onClick = onSwitchToFull) { Text("Switch to Full") }
+                    Button(onClick = onSwitchToFull, shape = RoundedCornerShape(50)) { Text("Switch to Full") }
                 }
             }
         }
@@ -636,20 +745,21 @@ private fun ChooseCityCard(onOpenSettings: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f),
-        ),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Anchor your day to prayer times", style = MaterialTheme.typography.titleSmall)
+        Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Kicker("Welcome")
+            Text("Anchor your day to prayer times", style = MaterialTheme.typography.headlineSmall)
             Text(
                 "Choose your city (or use device location) in Settings and the timeline follows " +
                     "Fajr, Dhuhr, Asr, Maghrib and Isha where you are.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(onClick = onOpenSettings) { Text("Open Settings") }
+            Button(onClick = onOpenSettings, shape = RoundedCornerShape(50)) { Text("Open Settings") }
         }
     }
 }
@@ -660,12 +770,11 @@ private fun UnverifiedBanner() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Row(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -676,8 +785,7 @@ private fun UnverifiedBanner() {
             Column(Modifier.padding(start = 10.dp)) {
                 Text("Unreviewed import (debug only)", style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "Entries imported from OpenDua are unverified pending scholar review of sources, " +
-                        "gradings and virtue notes. Release builds show only verified entries.",
+                    "Some entries are unverified. Release builds show only verified entries.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

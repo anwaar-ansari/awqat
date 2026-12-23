@@ -1,5 +1,6 @@
 package com.awqat.app.ui.path
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,19 +13,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -65,12 +69,11 @@ fun PathScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
-            Text("30-day path", style = MaterialTheme.typography.headlineSmall)
-            Text(
-                "One new dua a day, at your own pace. No streaks — come back whenever.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp)) {
+            com.awqat.app.ui.components.ScreenHeading(
+                kicker = "30-day path",
+                title = "A little every day",
+                subtitle = "One new dua a day, at your own pace. No streaks — come back whenever.",
             )
         }
 
@@ -82,22 +85,37 @@ fun PathScreen(
             ) {
                 items(state.days, key = { it.day }) { dayUi ->
                     val done = dayUi.day in state.completedDays
-                    FilterChip(
-                        selected = dayUi.day == state.selectedDay,
+                    val selected = dayUi.day == state.selectedDay
+                    Surface(
                         onClick = { viewModel.selectDay(dayUi.day) },
-                        label = { Text("Day ${dayUi.day}") },
-                        leadingIcon = if (done) {
-                            {
+                        shape = CircleShape,
+                        color = when {
+                            selected -> MaterialTheme.colorScheme.primary
+                            done -> MaterialTheme.colorScheme.secondaryContainer
+                            else -> MaterialTheme.colorScheme.surface
+                        },
+                        contentColor = when {
+                            selected -> MaterialTheme.colorScheme.onPrimary
+                            done -> MaterialTheme.colorScheme.onSecondaryContainer
+                            else -> MaterialTheme.colorScheme.onSurface
+                        },
+                        border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.semantics {
+                            contentDescription = "Day ${dayUi.day}" + if (done) ", learned" else ""
+                        },
+                    ) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(46.dp)) {
+                            if (done) {
                                 Icon(
                                     Icons.Filled.Check,
-                                    contentDescription = "Learned",
-                                    modifier = Modifier.size(16.dp),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
                                 )
+                            } else {
+                                Text("${dayUi.day}", style = MaterialTheme.typography.labelLarge)
                             }
-                        } else {
-                            null
-                        },
-                    )
+                        }
+                    }
                 }
             }
         }
