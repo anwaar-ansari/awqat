@@ -78,9 +78,9 @@ the dataset and remain empty.
 
 ## App code
 
-The application source code in this repository is provided by its author;
-see the repository for licence terms (if none is present, all rights are
-reserved by the author).
+The application source code in this repository is licensed under the MIT
+License — see [`LICENSE`](LICENSE). Third-party content, audio and
+cross-check references remain under their own licences as listed above.
 
 ## Review reports
 

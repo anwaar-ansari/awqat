@@ -1,8 +1,16 @@
 # Adhkar — daily adhkar timeline (Android)
 
+[![Android build](https://github.com/anwaar-ansari/adhkar/actions/workflows/android.yml/badge.svg)](https://github.com/anwaar-ansari/adhkar/actions/workflows/android.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-5b8cff.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/anwaar-ansari/adhkar?color=5b8cff)](https://github.com/anwaar-ansari/adhkar/releases)
+
 A native Android app that guides a Muslim through the day, from waking to
 sleep, as a timeline of adhkar and duas anchored to prayer times. Offline
 first, no account, no tracking — the app requests no INTERNET permission.
+
+**Download:** [Releases](https://github.com/anwaar-ansari/adhkar/releases) —
+`Adhkar-android-0.1.0-debug.apk` (debug-signed, Android 8.0+; SHA-256 in the
+release notes).
 
 **Status:** all five build phases are complete. The bundled content is
 imported from **OpenDua dataset v0.0.5** (248 Hisn al-Muslim duas, becoming
@@ -17,13 +25,16 @@ from this repository.
 
 There is no store listing. Pick one of:
 
-1. **Download the debug APK from GitHub Actions:** open the latest
-   *Android build* workflow run (Actions tab → main → latest run) and
-   download the `adhkar-debug-apk` artifact, then sideload it on an
-   Android 8.0+ phone (allow "install unknown apps" for your browser/file
-   manager). Debug builds are signed with the standard debug key and are
-   fine for personal use.
-2. **Build from source** (requires JDK 17 and the Android SDK with
+1. **Download the APK from Releases:** grab
+   `Adhkar-android-0.1.0-debug.apk` from the
+   [latest release](https://github.com/anwaar-ansari/adhkar/releases/latest)
+   and open it on an Android 8.0+ phone (allow "install unknown apps" for
+   your browser/file manager). Debug builds are signed with the standard
+   debug key and are fine for personal use.
+2. **Download the CI artifact:** open the latest *Android build* workflow
+   run (Actions tab → main → latest run) and download the
+   `adhkar-debug-apk` artifact.
+3. **Build from source** (requires JDK 17 and the Android SDK with
    platform 36):
    ```
    ./gradlew :app:assembleDebug        # Windows: .\gradlew.bat :app:assembleDebug
