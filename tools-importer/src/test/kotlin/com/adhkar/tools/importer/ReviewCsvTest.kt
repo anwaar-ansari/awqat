@@ -1,12 +1,18 @@
 package com.adhkar.tools.importer
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReviewCsvTest {
 
-    private fun entry(id: String, window: String = "waking", category: String = "WAKING") = SeedEntry(
+    private fun entry(
+        id: String,
+        window: String = "waking",
+        category: String = "WAKING",
+        variant: String = "",
+    ) = SeedEntry(
         id = id,
         window = window,
         category = category,
@@ -15,7 +21,19 @@ class ReviewCsvTest {
         translation = "translation, with \"quotes\"\nand a newline",
         repeatCount = 1,
         source = "Hisn al-Muslim 1 · OpenDua $id",
+        variant = variant,
     )
+
+    private fun sheetRows(seed: SeedFile): MutableList<MutableList<String>> =
+        ReviewCsv.parse(ReviewCsv.sheet(seed)).map { it.toMutableList() }.toMutableList()
+
+    private fun render(rows: List<List<String>>): String =
+        rows.joinToString("\n") { r -> r.joinToString(",") { ReviewCsv.escape(it) } }
+
+    private fun MutableList<MutableList<String>>.edit(id: String, vararg values: Pair<String, String>) {
+        val row = first { it[0] == id }
+        values.forEach { (column, value) -> row[ReviewCsv.HEADER.indexOf(column)] = value }
+    }
 
     @Test
     fun `csv escaping and parsing round-trip commas, quotes and newlines`() {
@@ -37,23 +55,34 @@ class ReviewCsvTest {
         assertTrue(result.problems.isEmpty())
         assertEquals(0, result.verifiedCount)
         assertEquals(0, result.repeatCountChanges)
+        assertEquals(0, result.duplicatesCreated)
     }
 
     @Test
     fun `apply sets review columns and leaves text untouched`() {
-        val seed = SeedFile(1, SeedSource("test", "v1"), listOf(entry("e1"), entry("e2", window = "none", category = "PENDING_REVIEW_SPLIT")))
-        val csv = ReviewCsv.sheet(seed)
-            .replace("e1,waking,WAKING,,Hisn al-Muslim 1 · OpenDua e1,1,false,,,,",
-                "e1,waking,WAKING,,Hisn al-Muslim 1 · OpenDua e1,3,true, \"Sahih (agreed upon)\",\"Why: virtue note\",,")
-            .replace("e2,none,PENDING_REVIEW_SPLIT,,Hisn al-Muslim 1 · OpenDua e2,1,false,,,,",
-                "e2,none,PENDING_REVIEW_SPLIT,,Hisn al-Muslim 1 · OpenDua e2,1,true,,,fajr_morning,MORNING")
+        val seed = SeedFile(
+            1,
+            SeedSource("test", "v1"),
+            listOf(entry("e1"), entry("e2", window = "none", category = "PENDING_REVIEW_SPLIT")),
+        )
+        val rows = sheetRows(seed)
+        rows.edit(
+            "e1",
+            "repeat_count" to "3",
+            "verified" to "true",
+            "essential" to "true",
+            "grading" to "Sahih (agreed upon)",
+            "virtue_note" to "Why: virtue note",
+        )
+        rows.edit("e2", "verified" to "true", "window_override" to "fajr_morning", "category_override" to "MORNING")
 
-        val result = ReviewCsv.apply(seed, csv)
+        val result = ReviewCsv.apply(seed, render(rows))
         assertTrue(result.problems.toString(), result.problems.isEmpty())
 
         val e1 = result.seed.entries.first { it.id == "e1" }
         assertEquals(3, e1.repeatCount)
         assertTrue(e1.verified)
+        assertTrue(e1.essential)
         assertEquals("Sahih (agreed upon)", e1.grading)
         assertEquals("Why: virtue note", e1.virtueNote)
         assertEquals("arabic-e1", e1.arabic)
@@ -68,24 +97,61 @@ class ReviewCsvTest {
         assertEquals(2, result.verifiedCount)
         assertEquals(1, result.repeatCountChanges)
         assertEquals(1, result.windowMoves)
-        assertEquals(1, result.categoryMoves)
+        assertEquals(1, result.categoryMoves) // only e2 changed category
+        assertEquals(0, result.duplicatesCreated)
+    }
+
+    @Test
+    fun `multi-window override duplicates the entry into both prayer windows`() {
+        val seed = SeedFile(1, SeedSource("test", "v1"), listOf(entry("m1", window = "none", category = "PENDING_REVIEW_SPLIT")))
+        val rows = sheetRows(seed)
+        rows.edit(
+            "m1",
+            "verified" to "true",
+            "essential" to "true",
+            "window_override" to "fajr_morning|asr_evening",
+            "category_override" to "MORNING|EVENING",
+        )
+        val result = ReviewCsv.apply(seed, render(rows))
+        assertTrue(result.problems.toString(), result.problems.isEmpty())
+        assertEquals(1, result.duplicatesCreated)
+        assertEquals(2, result.seed.entries.size)
+
+        val morning = result.seed.entries.first { it.id == "m1" }
+        val evening = result.seed.entries.first { it.id == "m1-asr_evening" }
+        assertEquals("fajr_morning", morning.window)
+        assertEquals("MORNING", morning.category)
+        assertEquals("asr_evening", evening.window)
+        assertEquals("EVENING", evening.category)
+        assertTrue(morning.verified && evening.verified)
+        assertTrue(morning.essential && evening.essential)
+        assertEquals(morning.arabic, evening.arabic)
+        assertEquals(morning.audioPath, evening.audioPath)
+        assertEquals(morning.sortOrder, evening.sortOrder)
     }
 
     @Test
     fun `invalid values are reported and do not corrupt the seed`() {
         val seed = SeedFile(1, SeedSource("test", "v1"), listOf(entry("e1")))
-        val csv = ReviewCsv.sheet(seed).replace(
-            "e1,waking,WAKING,,Hisn al-Muslim 1 · OpenDua e1,1,false,,,,",
-            "e1,waking,WAKING,,Hisn al-Muslim 1 · OpenDua e1,zero,maybe,,,not_a_window,bad category!",
-        ) + "\nmissing-id,waking,WAKING,,x,1,false,,,,\n"
+        val rows = sheetRows(seed)
+        rows.edit(
+            "e1",
+            "repeat_count" to "zero",
+            "verified" to "maybe",
+            "essential" to "sometimes",
+            "window_override" to "not_a_window",
+            "category_override" to "bad category!",
+        )
+        val csv = render(rows) + "\nmissing-id,waking,WAKING,,x,1,false,false,,,,,\n"
         val result = ReviewCsv.apply(seed, csv)
-        // Four bad values on e1 plus one unknown id row.
-        assertEquals(5, result.problems.size)
+        assertEquals(6, result.problems.size)
         assertEquals(seed.entries, result.seed.entries)
         assertTrue(result.problems.any { it.contains("repeat_count") })
         assertTrue(result.problems.any { it.contains("verified") })
+        assertTrue(result.problems.any { it.contains("essential") })
         assertTrue(result.problems.any { it.contains("window_override") })
         assertTrue(result.problems.any { it.contains("category_override") })
         assertTrue(result.problems.any { it.contains("unknown id") })
+        assertFalse(result.problems.any { it.contains("NullPointer") })
     }
 }

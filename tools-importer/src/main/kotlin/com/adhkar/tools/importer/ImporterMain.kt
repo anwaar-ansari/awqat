@@ -40,6 +40,7 @@ fun main(args: Array<String>) {
         "crosscheck" -> runCrossCheck()
         "review-sheet" -> runReviewSheet()
         "apply-review" -> runApplyReview(args.drop(1).firstOrNull() ?: "tools/output/review-sheet.csv")
+        "prefill-review" -> runPrefillReview()
         else -> {
             println(
                 """
@@ -49,11 +50,19 @@ fun main(args: Array<String>) {
                   emit-seed               also write tools/output/seed_from_opendua.json
                   crosscheck              cross-check morning/evening (MIT DB) + hadith refs report
                   review-sheet            write tools/output/review-sheet.csv for human review
+                  prefill-review          write review-sheet-prefilled.csv (sourced values + owner sign-off)
                   apply-review <csv>      apply reviewed columns -> tools/output/seed_reviewed.json
                 """.trimIndent(),
             )
         }
     }
+}
+
+/** Builds the seed straight from the pinned catalogue (no review applied). */
+internal fun buildSeedFromCatalogue(root: File): SeedFile {
+    val catalogue = fetchCatalogue(root)
+    val decisions = buildDecisions(parseCatalogue(catalogue.text))
+    return buildSeed(catalogue, decisions)
 }
 
 private fun runReviewSheet() {
@@ -83,7 +92,8 @@ private fun runApplyReview(pathArg: String) {
     println("Reviewed seed written: ${out.path} (NOT bundled; copy into app assets after approval)")
     println("  verified: ${result.verifiedCount} / ${result.seed.entries.size}")
     println("  with grading: ${result.gradingCount} · with virtue note: ${result.noteCount}")
-    println("  repeat count changes: ${result.repeatCountChanges} · window moves: ${result.windowMoves} · category moves: ${result.categoryMoves}")
+    println("  repeat count changes: ${result.repeatCountChanges} · window moves: ${result.windowMoves} · category moves: ${result.categoryMoves} · duplicates created: ${result.duplicatesCreated}")
+    println("  entries after apply: ${result.seed.entries.size}")
     if (result.problems.isNotEmpty()) {
         println("  problems (${result.problems.size}):")
         result.problems.forEach { println("    - $it") }
@@ -506,7 +516,7 @@ private fun printSummary(decisions: List<EntryDecision>) {
 
 // ---------------------------------------------------------------- helpers
 
-private fun projectRoot(): File {
+internal fun projectRoot(): File {
     var dir: File? = File(System.getProperty("user.dir")).absoluteFile
     while (dir != null && !File(dir, "settings.gradle.kts").isFile) {
         dir = dir.parentFile

@@ -1,0 +1,39 @@
+# Morning & evening — MIT reference notes (not applied)
+
+Generated: 2026-12-23T11:37:56.634461400Z
+Source: [Seen-Arabic/Morning-And-Evening-Adhkar-DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB) @ `39d422f (2026-11-19)` (MIT License, Copyright (c) 2024 Seen Arabic).
+
+These are the MIT database's **own** `fadl` (virtue) and `source` (takhrij/grading statements) columns, in English, for the items matched to OpenDua morning/evening duas. They are reproduced here as a reading aid for the owner or a scholar — they are **not** copied into the app seed and are **not** gradings endorsed by the app.
+
+| OpenDua entry | Variant | Match | MIT # | MIT count | MIT fadl (virtue) | MIT source (takhrij) |
+|---|---|---|---:|---:|---|---|
+| entry-000075 | standard | identical | 2 | 1 | (Ayat al-Kursi; Al-Qur'an 2:255) Whoever says this when he rises in the morning will be protected from jinns until he retires in the evening, and whoever says… | It was reported by Al-Hakim 1 / 562, Al-Albani graded it as authentic in Sahihut-Targhib wat-Tarhib 1/273, and traces it to An-Nasa'i and At-Tabarani. He says… |
+| entry-000076 | standard | near | 5 | 3 | Al-Ikhlas 112:1-4, Al-Falaq 113:1-5, An-Nas 114:1-6. Whoever recites these three times in the morning and in the evening, they will suffice him (as a protectio… | The Hadith was reported by Abu Dawud 4/322, and At-Tirmidhi 5/567. See Al-Albani's Sahih At-Tirmidhi 3/182. |
+| entry-000077 | morning | identical | 7 | 1 |  | Muslim, 4/2088, No. 2723. |
+| entry-000077 | evening | identical | 8 | 1 |  | Muslim, 4/2088, No. 2723. |
+| entry-000078 | morning | identical | 9 | 1 |  | Al-Tirmidhi, 5/466, No. 3391, and see: Sahih Al-Tirmidhi 3/142. |
+| entry-000078 | evening | identical | 10 | 1 |  | Al-Tirmidhi, 5/466, No. 3391, and see: Sahih Al-Tirmidhi 3/142. |
+| entry-000079 | standard | identical | 11 | 1 | Whoever recites this with conviction in the evening and dies during that night shall enter Paradise, and whoever recites it with conviction in the morning and… | Narrated by Al-Bukhari, 7/150, No. 6306. |
+| entry-000080 | morning | identical | 12 | 4 | Allah will spare whoever says this four times in the morning or evening from the fire of Hell. | It was narrated by Abu Dawood, 4/317, No. 5069, and by Al-Bukhari in Al-Adab Al-Mufrad, No. 1201, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 9, and by I… |
+| entry-000080 | evening | identical | 13 | 4 | Allah will spare whoever says this four times in the morning or evening from the fire of Hell. | It was narrated by Abu Dawood, 4/317, No. 5069, and by Al-Bukhari in Al-Adab Al-Mufrad, No. 1201, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 9, and by I… |
+| entry-000081 | morning | identical | 14 | 1 | Whoever recites this in the morning, has completed his obligation to thank Allah for that day; and whoever says it in the evening, has completed his obligation… | It was narrated by Abu Dawood, 4/318, No. 5073, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 7, and by Ibn Al-Sunni, No. 41, and by Ibn Hibban in Mawarid,… |
+| entry-000081 | evening | identical | 15 | 1 | Whoever recites this in the morning, has completed his obligation to thank Allah for that day; and whoever says it in the evening, has completed his obligation… | It was narrated by Abu Dawood, 4/318, No. 5073, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 7, and by Ibn Al-Sunni, No. 41, and by Ibn Hibban in Mawarid,… |
+| entry-000082 | standard | identical | 16 | 3 |  | Abu Dawud 4/324, Ahmad 5/42, An-Nasa'i, 'Amalul-Yawm wal-Laylah (No. 22), Ibn As-Sunni (No. 69), Al-Bukhari Al-'Adab Al-Mufrad. Its chain of transmission is go… |
+| entry-000083 | standard | identical | 17 | 7 | Allah will grant whoever recites this seven times in the morning or evening whatever he desires from this world or the next | It was narrated by Ibn As-Sunni, No. 71, attributed directly to the Prophet (Marfu'), and by Abu Dawud as a statement of a Companion (Mawquf), 4/321, No. 5081.… |
+| entry-000084 | standard | identical | 18 | 1 |  | Abu Dawood, No. 5074, and Ibn Majah, No. 3871. See: Sahih Ibn Majah, 2/332. |
+| entry-000085 | standard | identical | 19 | 1 |  | Al-Tirmidhi, No. 3392, and Abu Dawood, No. 5067. See: Sahih Al-Tirmidhi, 3/142. |
+| entry-000086 | standard | identical | 20 | 3 | Whoever recites it three times in the morning will not be afflicted by any calamity before evening, and whoever recites it three times in the evening will not… | It was narrated by Abu Dawood, 4/323, No. 5088, Al-Tirmidhi, 5/465, No. 3388, Ibn Majah, No. 3869, and Ahmad, No. 446. See: Sahih Ibn Majah, 2/332. Sheikh Ibn… |
+| entry-000087 | standard | near | 21 | 3 | Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection. | Ahmad, 4/337, No. 18967, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 4, Ibn Al-Sunni, No. 68, Abu Dawood, 4/318, No. 1531, and Al-Tirmidhi, 5/465, No. 3389. She… |
+| entry-000088 | standard | identical | 22 | 1 |  | Its chain of transmission is sound (Sahih), Al-Hakim 1/545, see Albani, Sahihut-Targhib wat-Tarhib, 1/273. |
+| entry-000089 | morning | identical | 23 | 1 |  | Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul- Ma'ad 2/273. |
+| entry-000089 | evening | identical | 24 | 1 |  | Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul- Ma'ad 2/273. |
+| entry-000090 | morning | near | 25 | 1 |  | Ahmad, 3/406 and 407, nos. 15360 and 15563, and Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 34. See: Sahih Al-Jami', 4/209. |
+| entry-000090 | evening | near | 26 | 1 |  | Ahmad, 3/406 and 407, nos. 15360 and 15563, and Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 34. See: Sahih Al-Jami', 4/209. |
+| entry-000091 | standard | identical | 34 | 100 | Whoever recites this one hundred times in the morning and in the evening will not be surpassed on the Day of Resurrection by anyone having done better than thi… | Muslim 2692. |
+| entry-000092 | standard | identical | 28 | 10 | Ten times or once when feeling lazy, and whoever says it ten times, it is as if he has freed four souls from the descendants of Isma'il. | Sahih Al-Bukhari: 6404, Sahih Muslim: 2693, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, Tuhfat Al-Akhyar by Ibn Baz… |
+| entry-000093 | standard | identical | 28 | 10 | Ten times or once when feeling lazy, and whoever says it ten times, it is as if he has freed four souls from the descendants of Isma'il. | Sahih Al-Bukhari: 6404, Sahih Muslim: 2693, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, Tuhfat Al-Akhyar by Ibn Baz… |
+| entry-000094 | standard | identical | 31 | 3 |  | Muslim 4/2090, No. 2726. |
+| entry-000095 | standard | identical | 27 | 1 |  | It was narrated by Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 54, and by Ibn Majah, No. 925. The chain of transmission was classified as hasan by 'Abd al-Qa… |
+| entry-000096 | standard | identical | 33 | 100 |  | Al-Bukhari with Al-Fath, 11/101 [No. 6307], and Muslim, 4/2075 [No. 2702]. |
+| entry-000097 | standard | identical | 30 | 3 | Whoever recites this three times in the evening will be protected from insect stings | Ahmad 2/ 290, An-Nasa'i, 'Amalul-Yawm wal-Laylah No. 590, At-Tirmidhi 3/187, Ibn As-Sunni No. 68. According to Al-Albani, Ibn Majah's (2/266) chain of transmis… |
+| entry-000098 | standard | identical | 29 | 10 | The Prophet (ﷺ) said: "Who recites blessings upon me ten times in the morning and ten times in the evening will obtain my intercession on the Day of Resurrecti… | It was narrated by Al-Tabarani with two isnads, one of which is good. See: Majma' Al-Zawa'id, 10/120, and Sahih Al-Targhib wal-Tarhib, 1/273 [No. 656], and Da'… |

@@ -1,11 +1,11 @@
 # Cross-check: morning & evening adhkar
 
-Generated: 2026-12-23T11:24:28.400392100Z
+Generated: 2026-12-23T11:37:56.569727200Z
 
 - **A. Primary dataset:** OpenDua catalogue v0.0.5 (CC BY 4.0 editorial text & structure), cached at `tools/cache/catalogue-v0.0.5.json`
 - **B. Cross-check reference:** [Seen-Arabic/Morning-And-Evening-Adhkar-DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB) @ `39d422f (2026-11-19)`, MIT License (Copyright (c) 2024 Seen Arabic), cached at `tools/cache/morning-evening/`
 
-**Advisor status: for scholar review only. Nothing in this report was merged, edited or applied automatically.**
+**Advisory status: for scholar review only. Nothing in this report is merged, edited or applied by this tool.**
 
 ## Method
 
@@ -18,7 +18,7 @@ Generated: 2026-12-23T11:24:28.400392100Z
 - OpenDua morning/evening duas checked: 30 (chapter `morning-and-evening`, all variants)
 - identical: 26 · near: 4 · unmatched: 0
 - MIT DB entries: 34 · matched by at least one OpenDua dua: 29 · not matched: 5
-- Entries where the MIT DB `count` differs from the bundled seed's `repeatCount` (all currently 1): 14
+- Entries where the MIT DB `count` differs from the default seed `repeatCount` (1): 14
 
 ## Near matches (wording differs; scholar review)
 
@@ -29,27 +29,27 @@ Generated: 2026-12-23T11:24:28.400392100Z
 | entry-000090 | morning | 25 | 1.00 | 0.83 | We rise upon the fitrah of Islam, and the word of pure faith, and upo… |
 | entry-000090 | evening | 26 | 1.00 | 0.83 | We have entered the evening upon the fitrah of Islam, and the word of… |
 
-## Count differences for review (NOT applied)
+## Count differences for review (NOT applied by crosscheck)
 
-The MIT DB carries a `count` per item; the bundled seed currently has `repeatCount = 1` everywhere (pending review).
-Set `repeat_count` in the review sheet after checking the source; scripts never change it automatically.
+The MIT DB carries a `count` per item. Counts are only proposed in the prefilled review sheet for **identical** matches;
+near matches with a different count are left for manual review. Scripts never change counts without a review-sheet row.
 
-| OpenDua entry | Variant | MIT # | MIT count | Seed repeatCount | MIT translation preview |
-|---|---|---:|---:|---:|---|
-| entry-000076 | standard | 5 | 3 | 1 | (1) Say, I seek refuge in the Lord of daybreak (2) From the evil of t… |
-| entry-000080 | morning | 12 | 4 | 1 | O Allah, verily I have reached the morning and call on You, the beare… |
-| entry-000080 | evening | 13 | 4 | 1 | O Allah, verily I have reached the evening and call on You, the beare… |
-| entry-000082 | standard | 16 | 3 | 1 | (O Allah, grant my body health, O Allah, grant my hearing health, O A… |
-| entry-000083 | standard | 17 | 7 | 1 | Allah is Sufficient for me, none has the right to be worshipped excep… |
-| entry-000086 | standard | 20 | 3 | 1 | In the name of Allah with whose name nothing is harmed on earth nor i… |
-| entry-000087 | standard | 21 | 3 | 1 | I am pleased with Allah as a Lord, and Islam as a religion and Muhamm… |
-| entry-000091 | standard | 34 | 100 | 1 | How perfect Allah is and I praise Him. |
-| entry-000092 | standard | 28 | 10 | 1 | None has the right to be worshipped except Allah, alone, without part… |
-| entry-000093 | standard | 28 | 10 | 1 | None has the right to be worshipped except Allah, alone, without part… |
-| entry-000094 | standard | 31 | 3 | 1 | How perfect Allah is and I praise Him by the number of His creation a… |
-| entry-000096 | standard | 33 | 100 | 1 | I seek Allaah’s forgiveness and I turn to Him in repentance. |
-| entry-000097 | standard | 30 | 3 | 1 | I take refuge in Allah’s perfect words from the evil He has created. |
-| entry-000098 | standard | 29 | 10 | 1 | O Allaah, send prayers and peace upon our Prophet Muhammad. |
+| OpenDua entry | Variant | MIT # | MIT count | Default seed repeatCount | Match | MIT translation preview |
+|---|---|---:|---:|---:|---|---|
+| entry-000076 | standard | 5 | 3 | 1 | near | (1) Say, I seek refuge in the Lord of daybreak (2) From the evil of t… |
+| entry-000080 | morning | 12 | 4 | 1 | identical | O Allah, verily I have reached the morning and call on You, the beare… |
+| entry-000080 | evening | 13 | 4 | 1 | identical | O Allah, verily I have reached the evening and call on You, the beare… |
+| entry-000082 | standard | 16 | 3 | 1 | identical | (O Allah, grant my body health, O Allah, grant my hearing health, O A… |
+| entry-000083 | standard | 17 | 7 | 1 | identical | Allah is Sufficient for me, none has the right to be worshipped excep… |
+| entry-000086 | standard | 20 | 3 | 1 | identical | In the name of Allah with whose name nothing is harmed on earth nor i… |
+| entry-000087 | standard | 21 | 3 | 1 | near | I am pleased with Allah as a Lord, and Islam as a religion and Muhamm… |
+| entry-000091 | standard | 34 | 100 | 1 | identical | How perfect Allah is and I praise Him. |
+| entry-000092 | standard | 28 | 10 | 1 | identical | None has the right to be worshipped except Allah, alone, without part… |
+| entry-000093 | standard | 28 | 10 | 1 | identical | None has the right to be worshipped except Allah, alone, without part… |
+| entry-000094 | standard | 31 | 3 | 1 | identical | How perfect Allah is and I praise Him by the number of His creation a… |
+| entry-000096 | standard | 33 | 100 | 1 | identical | I seek Allaah’s forgiveness and I turn to Him in repentance. |
+| entry-000097 | standard | 30 | 3 | 1 | identical | I take refuge in Allah’s perfect words from the evil He has created. |
+| entry-000098 | standard | 29 | 10 | 1 | identical | O Allaah, send prayers and peace upon our Prophet Muhammad. |
 
 ## All matches
 
@@ -108,3 +108,5 @@ When a later dataset ships structured references, re-run `gradlew :tools-importe
 ## Optional comparison sources (not contacted)
 
 SunnahSource and UmmahAPI remain comparison-only: their content reuse terms are unconfirmed. No requests are made by this tool; any API key would belong in a local environment variable, never in git, the app or the APK.
+
+See also `morning-evening-mit-reference.md` in this folder for the MIT DB's own virtue (fadl) and source (takhrij) columns on the matched items — reference only, not applied.

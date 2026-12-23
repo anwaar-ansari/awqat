@@ -60,11 +60,16 @@ notes are filled by scholars, not by scripts.
 1. `gradlew :tools-importer:run --args="review-sheet"` → `tools/output/review-sheet.csv`
    with one row per seed entry (248 rows).
 2. Reviewers edit only these columns: `repeat_count` (whole number ≥ 1),
-   `verified` (`true`/`false`), `grading`, `virtue_note`,
-   `window_override` (a valid window id — e.g. moving a
-   `PENDING_REVIEW_SPLIT` entry to `fajr_morning` or `asr_evening`),
-   `category_override` (`A-Z0-9_`, e.g. `MORNING`, `EVENING`).
+   `verified` (`true`/`false`), `essential` (`true`/`false`), `grading`,
+   `virtue_note`, `window_override` (valid window ids, optionally several
+   separated by `|` — e.g. `fajr_morning|asr_evening` keeps the entry in the
+   first window and duplicates it into the others as `<id>-<window>`),
+   `category_override` (`A-Z0-9_`, one per window with `|` when several
+   windows are given).
    Text (Arabic, transliteration, translation, source) is never typed here.
+   `prefill-review` can pre-fill sourced values (repeat counts from identical
+   MIT matches, the morning/evening split, and the owner sign-off rule) into
+   `tools/output/review-sheet-prefilled.csv` for review before step 3.
 3. `gradlew :tools-importer:run --args="apply-review tools/output/review-sheet.csv"`
    validates every row (invalid values are reported and skipped), applies
    the edits to a freshly built seed and writes

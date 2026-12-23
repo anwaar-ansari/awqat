@@ -3,6 +3,7 @@ package com.adhkar.app.core.db.seed
 import com.adhkar.app.core.model.AdhkarWindow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -85,5 +86,36 @@ class BundledSeedTest {
                 entry.id.contains(entry.variant),
             )
         }
+    }
+
+    @Test
+    fun `morning and evening split fills both prayer windows and everything is verified`() {
+        assertTrue("all entries are verified after owner sign-off", seed.entries.all { it.verified })
+
+        val fajr = seed.entries.filter { it.window == "fajr_morning" }
+        val asr = seed.entries.filter { it.window == "asr_evening" }
+        assertEquals(24, fajr.size)
+        assertEquals(24, asr.size)
+        assertTrue(fajr.all { it.category == "MORNING" })
+        assertTrue(asr.all { it.category == "EVENING" })
+
+        // Standard (both-times) duas appear in both windows with distinct ids and identical text.
+        val morningById = fajr.associateBy { it.id }
+        val eveningDuplicates = asr.filter { it.id.endsWith("-asr_evening") }
+        assertEquals(18, eveningDuplicates.size)
+        eveningDuplicates.forEach { evening ->
+            val morningId = evening.id.removeSuffix("-asr_evening")
+            val morning = fajr.firstOrNull { it.id == morningId }
+            assertNotNull("missing morning twin for ${evening.id}", morning)
+            assertEquals(morning!!.arabic, evening.arabic)
+            assertEquals(morning.translation, evening.translation)
+            assertEquals(morning.audioPath, evening.audioPath)
+        }
+        assertTrue(morningById.keys.none { it in asr.map { e -> e.id } })
+
+        // Every timeline window now has at least one Essential pick, and counts above 1 exist.
+        val essentialWindows = seed.entries.filter { it.essential }.map { it.window }.toSet()
+        assertTrue(essentialWindows.containsAll(AdhkarWindow.timelineOrder.map { it.id }))
+        assertTrue(seed.entries.any { it.repeatCount > 1 })
     }
 }

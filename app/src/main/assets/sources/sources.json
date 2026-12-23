@@ -8,7 +8,7 @@
     "version": "dataset v0.0.5 (content hash 3178b3d0…3c3d15f8)",
     "attribution": "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.",
     "audioCredit": "Recitation by Muhammad Jumah for OpenDua.",
-    "changes": "Entries are mapped to the app's timeline windows and situational categories, and 9 entries are flagged for Essential mode; Arabic, transliteration and translation are unchanged from the dataset. Recordings are paired by index only where a recitation step has as many recordings as duas, and are played from bundled local files. Gradings and virtue notes are empty pending scholar review; all imported entries are unverified and shown in debug builds only, hidden in release builds until verified.",
+    "changes": "Entries are mapped to the app's timeline windows and situational categories; the morning-and-evening chapter is split into the Fajr and Asr windows using OpenDua's own morning/evening variants (items recited at both times appear in both windows), and 11 entries are flagged for Essential mode. Arabic, transliteration and translation are unchanged from the dataset. Recordings are paired by index only where a recitation step has as many recordings as duas, and are played from bundled local files. All entries were marked verified by the app owner on 2026-12-23 (sign-off); repeat counts for 12 identical morning/evening matches were taken from the MIT cross-check reference. Gradings and virtue notes are not supplied by the bundled source and remain empty.",
     "status": "BUNDLED"
   },
   {

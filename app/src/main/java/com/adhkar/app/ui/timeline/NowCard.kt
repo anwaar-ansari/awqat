@@ -351,7 +351,7 @@ fun NowCard(
                         )
                     }
                     Text(
-                        if (entry.grading.isNotBlank()) "Grading: ${entry.grading}" else "Grading: pending scholar review",
+                        if (entry.grading.isNotBlank()) "Grading: ${entry.grading}" else "Grading: not supplied by the bundled source",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
