@@ -54,3 +54,26 @@ The seed file is the only way content enters the app. It lives at
 
 Nothing in this pipeline auto-edits religious text. Grading and virtue
 notes are filled by scholars, not by scripts.
+
+## Human review workflow (worksheet)
+
+1. `gradlew :tools-importer:run --args="review-sheet"` → `tools/output/review-sheet.csv`
+   with one row per seed entry (248 rows).
+2. Reviewers edit only these columns: `repeat_count` (whole number ≥ 1),
+   `verified` (`true`/`false`), `grading`, `virtue_note`,
+   `window_override` (a valid window id — e.g. moving a
+   `PENDING_REVIEW_SPLIT` entry to `fajr_morning` or `asr_evening`),
+   `category_override` (`A-Z0-9_`, e.g. `MORNING`, `EVENING`).
+   Text (Arabic, transliteration, translation, source) is never typed here.
+3. `gradlew :tools-importer:run --args="apply-review tools/output/review-sheet.csv"`
+   validates every row (invalid values are reported and skipped), applies
+   the edits to a freshly built seed and writes
+   `tools/output/seed_reviewed.json`.
+4. After sign-off, copy `seed_reviewed.json` over
+   `app/src/main/assets/seed/adhkar_seed.json`, bump the seed version if
+   needed, rebuild. Verified entries now appear in release builds.
+
+`gradlew :tools-importer:run --args="crosscheck"` produces the advisory
+morning/evening comparison against the MIT-licensed Seen-Arabic DB
+(`docs/content-review/crosscheck-morning-evening-v0.0.5.md`), including
+count differences that the review sheet can then record.

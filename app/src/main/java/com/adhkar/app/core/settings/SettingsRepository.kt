@@ -8,7 +8,10 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.adhkar.app.core.model.AdhkarWindow
+import com.adhkar.app.core.prayer.AsrMadhab
+import com.adhkar.app.core.prayer.CalculationPref
 import com.adhkar.app.core.prayer.City
+import com.adhkar.app.core.prayer.PrayerCalculation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -77,6 +80,8 @@ class SettingsRepository(private val context: Context) {
         val SHOW_TRANSLATION = booleanPreferencesKey("show_translation")
         val MASJID_MODE = booleanPreferencesKey("masjid_mode")
         val FAMILY_MODE = booleanPreferencesKey("family_mode")
+        val CALC_METHOD = stringPreferencesKey("calc_method")
+        val ASR_MADHAB = stringPreferencesKey("asr_madhab")
     }
 
     private val prefsFlow: Flow<androidx.datastore.preferences.core.Preferences> =
@@ -104,6 +109,14 @@ class SettingsRepository(private val context: Context) {
         DisplayPrefs(
             showTransliteration = prefs[Keys.SHOW_TRANSLITERATION] ?: true,
             showTranslation = prefs[Keys.SHOW_TRANSLATION] ?: true,
+        )
+    }
+
+    /** Prayer time calculation method and Asr convention. */
+    val calculationFlow: Flow<CalculationPref> = prefsFlow.map { prefs ->
+        CalculationPref(
+            method = PrayerCalculation.fromId(prefs[Keys.CALC_METHOD]),
+            madhab = AsrMadhab.fromId(prefs[Keys.ASR_MADHAB]),
         )
     }
 
@@ -185,6 +198,18 @@ class SettingsRepository(private val context: Context) {
     suspend fun setFamilyMode(on: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[Keys.FAMILY_MODE] = on
+        }
+    }
+
+    suspend fun setCalculationMethod(method: PrayerCalculation) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.CALC_METHOD] = method.id
+        }
+    }
+
+    suspend fun setAsrMadhab(madhab: AsrMadhab) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.ASR_MADHAB] = madhab.id
         }
     }
 

@@ -69,10 +69,22 @@ Requires JDK 17 and the Android SDK (compileSdk 36, minSdk 26).
 
 ```
 .\gradlew.bat :app:assembleDebug     # build
-.\gradlew.bat :app:testDebugUnitTest # WindowEngine matrix + friends
+.\gradlew.bat :app:testDebugUnitTest # unit tests (WindowEngine matrix, planners, search, seed...)
 .\gradlew.bat :tools-importer:test
-.\gradlew.bat :tools-importer:run    # OpenDua dry-run import
 ```
+
+Tooling (`tools-importer`, developer machine only):
+
+```
+.\gradlew.bat :tools-importer:run --args="dry-run"       # download + analyse OpenDua, write report
+.\gradlew.bat :tools-importer:run --args="emit-seed"     # + tools/output/seed_from_opendua.json
+.\gradlew.bat :tools-importer:run --args="crosscheck"    # MIT morning/evening DB + hadith-ref report
+.\gradlew.bat :tools-importer:run --args="review-sheet"  # tools/output/review-sheet.csv for review
+.\gradlew.bat :tools-importer:run --args="apply-review tools/output/review-sheet.csv"
+```
+
+Content review reports live in `docs/content-review/`; manual device QA
+steps are in `docs/qa/device-checklist.md`.
 
 ## Layout
 

@@ -23,6 +23,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -45,8 +46,10 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adhkar.app.AppContainer
 import com.adhkar.app.core.model.AdhkarWindow
+import com.adhkar.app.core.prayer.AsrMadhab
 import com.adhkar.app.core.prayer.City
 import com.adhkar.app.core.prayer.CityCatalog
+import com.adhkar.app.core.prayer.PrayerCalculation
 import com.adhkar.app.core.settings.ReadingMode
 import java.time.Clock
 
@@ -71,6 +74,7 @@ fun SettingsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showCityPicker by remember { mutableStateOf(false) }
+    var showMethodDialog by remember { mutableStateOf(false) }
 
     val locationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -188,15 +192,11 @@ fun SettingsScreen(
 
         // ---- Prayer times -------------------------------------------------------
         Text("Prayer times today", style = MaterialTheme.typography.titleMedium)
-        if (state.times.isEmpty()) {
-            Card {
-                Column(Modifier.padding(16.dp)) {
+        Card {
+            Column(Modifier.padding(16.dp)) {
+                if (state.times.isEmpty()) {
                     Text("Choose a city to see today's times.")
-                }
-            }
-        } else {
-            Card {
-                Column(Modifier.padding(16.dp)) {
+                } else {
                     state.times.forEach { (name, value) ->
                         Row(
                             Modifier
@@ -208,10 +208,57 @@ fun SettingsScreen(
                         }
                     }
                 }
+                HorizontalDivider(Modifier.padding(vertical = 10.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { showMethodDialog = true }
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Calculation method", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            state.calculation.method.label,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    Text("Change", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                }
+                Text(
+                    "Asr time",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
+                )
+                SingleChoiceSegmentedButtonRow {
+                    SegmentedButton(
+                        selected = state.calculation.madhab == AsrMadhab.SHAFI,
+                        onClick = { viewModel.setAsrMadhab(AsrMadhab.SHAFI) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                        label = { Text("Standard") },
+                    )
+                    SegmentedButton(
+                        selected = state.calculation.madhab == AsrMadhab.HANAFI,
+                        onClick = { viewModel.setAsrMadhab(AsrMadhab.HANAFI) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                        label = { Text("Hanafi") },
+                    )
+                }
+                Text(
+                    if (state.calculation.madhab == AsrMadhab.HANAFI) {
+                        "Hanafi: Asr is calculated later."
+                    } else {
+                        "Standard: earlier Asr (Shafi, Maliki, Hanbali)."
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
             }
         }
         Text(
-            "Calculation: ${state.methodLabel}. Adjustable method and Asr settings arrive in a later phase.",
+            "Times are calculated on your device from your location. If your local masjid follows another method or Asr convention, change it above.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -305,6 +352,47 @@ fun SettingsScreen(
             onSelect = { city ->
                 viewModel.setCity(city)
                 showCityPicker = false
+            },
+        )
+    }
+
+    if (showMethodDialog) {
+        AlertDialog(
+            onDismissRequest = { showMethodDialog = false },
+            title = { Text("Calculation method") },
+            confirmButton = {
+                TextButton(onClick = { showMethodDialog = false }) { Text("Close") }
+            },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    PrayerCalculation.entries.forEach { method ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    viewModel.setCalculationMethod(method)
+                                    showMethodDialog = false
+                                }
+                                .padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(
+                                selected = state.calculation.method == method,
+                                onClick = {
+                                    viewModel.setCalculationMethod(method)
+                                    showMethodDialog = false
+                                },
+                            )
+                            Text(method.label, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                    Text(
+                        "High-latitude rule: middle of the night for both Fajr and Isha.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
             },
         )
     }

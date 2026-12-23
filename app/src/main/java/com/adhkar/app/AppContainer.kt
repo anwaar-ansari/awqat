@@ -19,6 +19,8 @@ import com.adhkar.app.data.SourcesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
 
 /**
  * Manual dependency container: no DI framework, everything explicit and
@@ -46,6 +48,14 @@ class AppContainer(context: Context) {
     val windowEngine = WindowEngine()
     val prayerProviderFactory = PrayerProviderFactory()
     val reminderPlanner = ReminderPlanner(windowEngine)
+
+    init {
+        // Keep the factory's calculation convention in sync with Settings.
+        applicationScope.launch {
+            settingsRepository.calculationFlow.collect { prayerProviderFactory.updateCalculation(it) }
+        }
+    }
+
     val reminderScheduler = ReminderScheduler(
         context.applicationContext,
         settingsRepository,

@@ -20,6 +20,7 @@ private data class SourceJson(
     val attribution: String,
     val audioCredit: String? = null,
     val changes: String? = null,
+    val notice: String? = null,
     val status: String,
 )
 
@@ -43,6 +44,7 @@ class SourcesRepository(private val context: Context) {
                     attribution = s.attribution,
                     audioCredit = s.audioCredit,
                     changes = s.changes,
+                    notice = s.notice,
                     status = runCatching { SourceStatus.valueOf(s.status) }
                         .getOrDefault(SourceStatus.COMPARISON_ONLY),
                 )

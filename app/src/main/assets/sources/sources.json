@@ -29,9 +29,10 @@
     "url": "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB",
     "licence": "MIT License",
     "licenceUrl": "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB/blob/main/LICENSE",
-    "version": "latest main at cross-check time",
-    "attribution": "Cross-check reference for the morning and evening adhkar collections. Not bundled.",
+    "version": "main @ 39d422f (2026-11-19), fetched 2026-12-23",
+    "attribution": "Cross-check reference for the morning and evening adhkar collections. Not bundled in the app. Advisory comparison report: docs/content-review/crosscheck-morning-evening-v0.0.5.md.",
     "changes": null,
+    "notice": "MIT License\n\nCopyright (c) 2024 Seen Arabic\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
     "status": "CROSS_CHECK_ONLY"
   },
   {
@@ -40,9 +41,10 @@
     "url": "https://github.com/fawazahmed0/hadith-api",
     "licence": "Unlicense (public domain)",
     "licenceUrl": "https://github.com/fawazahmed0/hadith-api/blob/main/UNLICENSE",
-    "version": "edition recorded at cross-check time",
-    "attribution": "Reference for checking hadith citations. Not bundled.",
+    "version": "not applicable — OpenDua v0.0.5 ships no structured references (checked 2026-12-23)",
+    "attribution": "Reference for checking hadith citations. Not bundled. The bundled dataset carries no structured hadith references, so no comparison was possible for v0.0.5; the check is wired to run when a dataset version ships them.",
     "changes": null,
+    "notice": "This is free and unencumbered software released into the public domain (Unlicense). For more information, please refer to https://unlicense.org",
     "status": "CROSS_CHECK_ONLY"
   },
   {

@@ -13,5 +13,7 @@ data class SourceInfo(
     val attribution: String,
     val audioCredit: String?,
     val changes: String?,
+    /** Full licence notice to display verbatim (e.g. the MIT notice). */
+    val notice: String? = null,
     val status: SourceStatus,
 )

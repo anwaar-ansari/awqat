@@ -5,6 +5,9 @@ import android.location.LocationManager
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adhkar.app.core.model.AdhkarWindow
+import com.adhkar.app.core.prayer.AsrMadhab
+import com.adhkar.app.core.prayer.CalculationPref
+import com.adhkar.app.core.prayer.PrayerCalculation
 import com.adhkar.app.core.prayer.PrayerProviderFactory
 import com.adhkar.app.core.reminders.ReminderScheduler
 import com.adhkar.app.core.settings.DisplayPrefs
@@ -27,11 +30,11 @@ data class SettingsUiState(
     val locationLabel: String? = null,
     val isDeviceMode: Boolean = false,
     val times: List<Pair<String, String>> = emptyList(),
-    val methodLabel: String = "Muslim World League · Shafi Asr",
     val readingMode: ReadingMode = ReadingMode.ESSENTIAL,
     val reminders: RemindersPref = RemindersPref(),
     val display: DisplayPrefs = DisplayPrefs(),
     val familyMode: Boolean = false,
+    val calculation: CalculationPref = CalculationPref(),
 )
 
 class SettingsViewModel(
@@ -43,6 +46,13 @@ class SettingsViewModel(
 
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
+
+    private var currentCalculation = CalculationPref()
+    private var lastLocation: LocationPref? = null
+    private var lastMode: ReadingMode = ReadingMode.ESSENTIAL
+    private var lastReminders: RemindersPref = RemindersPref()
+    private var lastDisplay: DisplayPrefs = DisplayPrefs()
+    private var lastFamily: Boolean = false
 
     init {
         viewModelScope.launch {
@@ -58,6 +68,17 @@ class SettingsViewModel(
                 rebuild(bundle.location, bundle.mode, bundle.reminders, bundle.display, bundle.familyMode)
             }
         }
+        viewModelScope.launch {
+            settingsRepository.calculationFlow.collect { calc ->
+                currentCalculation = calc
+                val location = lastLocation
+                if (location != null) {
+                    rebuild(location, lastMode, lastReminders, lastDisplay, lastFamily)
+                } else {
+                    _state.update { it.copy(calculation = calc) }
+                }
+            }
+        }
     }
 
     private data class SettingsBundle(
@@ -70,6 +91,24 @@ class SettingsViewModel(
 
     fun setFamilyMode(on: Boolean) {
         viewModelScope.launch { settingsRepository.setFamilyMode(on) }
+    }
+
+    fun setReadingMode(mode: ReadingMode) {
+        viewModelScope.launch { settingsRepository.setReadingMode(mode) }
+    }
+
+    fun setCalculationMethod(method: PrayerCalculation) {
+        viewModelScope.launch {
+            settingsRepository.setCalculationMethod(method)
+            reminderScheduler.reschedule()
+        }
+    }
+
+    fun setAsrMadhab(madhab: AsrMadhab) {
+        viewModelScope.launch {
+            settingsRepository.setAsrMadhab(madhab)
+            reminderScheduler.reschedule()
+        }
     }
 
     fun setShowTransliteration(show: Boolean) {
@@ -109,10 +148,6 @@ class SettingsViewModel(
         }
     }
 
-    fun setReadingMode(mode: ReadingMode) {
-        viewModelScope.launch { settingsRepository.setReadingMode(mode) }
-    }
-
     fun setRemindersEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setRemindersEnabled(enabled)
@@ -134,6 +169,12 @@ class SettingsViewModel(
         display: DisplayPrefs,
         familyMode: Boolean,
     ) {
+        lastLocation = location
+        lastMode = mode
+        lastReminders = reminders
+        lastDisplay = display
+        lastFamily = familyMode
+
         if (!location.isUsable || location.latitude == null || location.longitude == null) {
             _state.update {
                 it.copy(
@@ -144,6 +185,7 @@ class SettingsViewModel(
                     reminders = reminders,
                     display = display,
                     familyMode = familyMode,
+                    calculation = currentCalculation,
                 )
             }
             return
@@ -151,7 +193,7 @@ class SettingsViewModel(
 
         val zone = location.resolvedZone
         val times = prayerProviderFactory
-            .providerFor(location.latitude, location.longitude)
+            .providerFor(location.latitude, location.longitude, currentCalculation)
             .timesFor(LocalDate.now(zone), zone)
         val formatter = DateTimeFormatter.ofPattern("HH:mm").withZone(zone)
 
@@ -167,6 +209,7 @@ class SettingsViewModel(
                 reminders = reminders,
                 display = display,
                 familyMode = familyMode,
+                calculation = currentCalculation,
                 times = listOf(
                     "Fajr" to formatter.format(times.fajr),
                     "Sunrise" to formatter.format(times.sunrise),

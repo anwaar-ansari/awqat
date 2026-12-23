@@ -37,15 +37,56 @@ fun main(args: Array<String>) {
     when (args.firstOrNull() ?: "dry-run") {
         "dry-run" -> runImport(emitSeed = false)
         "emit-seed" -> runImport(emitSeed = true)
-        "crosscheck" -> crosscheckSkeleton()
+        "crosscheck" -> runCrossCheck()
+        "review-sheet" -> runReviewSheet()
+        "apply-review" -> runApplyReview(args.drop(1).firstOrNull() ?: "tools/output/review-sheet.csv")
         else -> {
             println(
                 """
                 OpenDua import tool (pinned dataset $DATASET_VERSION, audio $AUDIO_VERSION)
-                Usage: gradlew :tools-importer:run --args="dry-run|emit-seed|crosscheck"
+                Usage: gradlew :tools-importer:run --args="<command>"
+                  dry-run                 download + analyse, write the review report
+                  emit-seed               also write tools/output/seed_from_opendua.json
+                  crosscheck              cross-check morning/evening (MIT DB) + hadith refs report
+                  review-sheet            write tools/output/review-sheet.csv for human review
+                  apply-review <csv>      apply reviewed columns -> tools/output/seed_reviewed.json
                 """.trimIndent(),
             )
         }
+    }
+}
+
+private fun runReviewSheet() {
+    val root = projectRoot()
+    val catalogue = fetchCatalogue(root)
+    val decisions = buildDecisions(parseCatalogue(catalogue.text))
+    val seed = buildSeed(catalogue, decisions)
+    val file = File(root, "tools/output/review-sheet.csv")
+    file.parentFile.mkdirs()
+    file.writeText(ReviewCsv.sheet(seed))
+    println("Review sheet: ${file.path} (${seed.entries.size} rows)")
+    println("Fill repeat_count / verified / grading / virtue_note / window_override / category_override,")
+    println("then run: gradlew :tools-importer:run --args=\"apply-review tools/output/review-sheet.csv\"")
+}
+
+private fun runApplyReview(pathArg: String) {
+    val root = projectRoot()
+    val csvFile = File(pathArg).let { if (it.isAbsolute) it else File(root, pathArg) }
+    check(csvFile.isFile) { "Review sheet not found: ${csvFile.path}. Run review-sheet first." }
+    val catalogue = fetchCatalogue(root)
+    val decisions = buildDecisions(parseCatalogue(catalogue.text))
+    val seed = buildSeed(catalogue, decisions)
+    val result = ReviewCsv.apply(seed, csvFile.readText())
+    val out = File(root, "tools/output/seed_reviewed.json")
+    out.parentFile.mkdirs()
+    out.writeText(SeedJson.json.encodeToString(SeedFile.serializer(), result.seed))
+    println("Reviewed seed written: ${out.path} (NOT bundled; copy into app assets after approval)")
+    println("  verified: ${result.verifiedCount} / ${result.seed.entries.size}")
+    println("  with grading: ${result.gradingCount} · with virtue note: ${result.noteCount}")
+    println("  repeat count changes: ${result.repeatCountChanges} · window moves: ${result.windowMoves} · category moves: ${result.categoryMoves}")
+    if (result.problems.isNotEmpty()) {
+        println("  problems (${result.problems.size}):")
+        result.problems.forEach { println("    - $it") }
     }
 }
 
@@ -461,23 +502,6 @@ private fun printSummary(decisions: List<EntryDecision>) {
     println("  -> audio paired:     ${seedable.sumOf { d -> d.duas.count { it.audioFile != null } }} / ${seedable.sumOf { it.duas.size }} dua entries")
     println()
     println("Review docs/content-review/import-dryrun-$DATASET_VERSION.md before approving anything.")
-}
-
-// ---------------------------------------------------------------- crosscheck
-
-private fun crosscheckSkeleton() {
-    println(
-        """
-        Cross-check skeleton (to be wired in the content phase):
-          1. Morning/evening adhkar vs Seen-Arabic/Morning-And-Evening-Adhkar-DB (MIT)
-          2. Hadith references vs fawazahmed0/hadith-api (Unlicense)
-        Mismatch reports will be written to docs/content-review/ for scholar
-        review. Nothing is merged or "fixed" automatically.
-
-        SunnahSource and UmmahAPI stay comparison-only: any API key belongs
-        in a local environment variable, never in git, the app or the APK.
-        """.trimIndent(),
-    )
 }
 
 // ---------------------------------------------------------------- helpers

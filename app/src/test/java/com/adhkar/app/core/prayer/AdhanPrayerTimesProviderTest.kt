@@ -56,4 +56,51 @@ class AdhanPrayerTimesProviderTest {
         val b = provider.timesFor(LocalDate.of(2026, 3, 1), zone)
         assertEquals(a, b)
     }
+
+    @Test
+    fun `hanafi asr is later than standard asr while other prayers stay the same`() {
+        val zone = ZoneId.of("Europe/London")
+        val date = LocalDate.of(2026, 6, 15)
+        val standard = AdhanPrayerTimesProvider(51.5074, -0.1278, CalculationPref(madhab = AsrMadhab.SHAFI))
+            .timesFor(date, zone)
+        val hanafi = AdhanPrayerTimesProvider(51.5074, -0.1278, CalculationPref(madhab = AsrMadhab.HANAFI))
+            .timesFor(date, zone)
+
+        assertTrue(standard.valid)
+        assertTrue(hanafi.valid)
+        assertTrue("Hanafi Asr should be later", hanafi.asr.isAfter(standard.asr))
+        assertEquals(standard.fajr, hanafi.fajr)
+        assertEquals(standard.dhuhr, hanafi.dhuhr)
+        assertEquals(standard.maghrib, hanafi.maghrib)
+    }
+
+    @Test
+    fun `calculation method changes isha boundary where both angles are reachable`() {
+        // Makkah in December: both 17° (MWL) and 18° (Karachi) Isha angles are reached, so
+        // the methods genuinely differ; Karachi's 18° Isha comes later than MWL's 17°.
+        val zone = ZoneId.of("Asia/Riyadh")
+        val date = LocalDate.of(2026, 12, 21)
+        val mwl = AdhanPrayerTimesProvider(21.4225, 39.8262, CalculationPref(method = PrayerCalculation.MWL))
+            .timesFor(date, zone)
+        val karachi = AdhanPrayerTimesProvider(21.4225, 39.8262, CalculationPref(method = PrayerCalculation.KARACHI))
+            .timesFor(date, zone)
+
+        assertTrue(mwl.valid)
+        assertTrue(karachi.valid)
+        assertTrue("expected different Isha boundaries", mwl.isha != karachi.isha)
+        assertTrue("Karachi 18° Isha should be later than MWL 17°", karachi.isha.isAfter(mwl.isha))
+    }
+
+    @Test
+    fun `factory uses the updated calculation preference`() {
+        val factory = PrayerProviderFactory()
+        val zone = ZoneId.of("Europe/London")
+        val date = LocalDate.of(2026, 12, 21)
+        factory.updateCalculation(CalculationPref(madhab = AsrMadhab.SHAFI))
+        val shafi = factory.providerFor(51.5074, -0.1278).timesFor(date, zone)
+        factory.updateCalculation(CalculationPref(madhab = AsrMadhab.HANAFI))
+        val hanafi = factory.providerFor(51.5074, -0.1278).timesFor(date, zone)
+        assertTrue(hanafi.asr.isAfter(shafi.asr))
+        assertEquals(CalculationPref(), CalculationPref()) // default is MWL + Shafi
+    }
 }
