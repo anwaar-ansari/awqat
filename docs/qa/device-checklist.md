@@ -49,7 +49,7 @@ screens are expected to be empty, which is itself worth confirming).
 - [ ] Change device timezone / time: reschedule receiver runs without crash.
 
 ## Widget
-- [ ] Long-press home screen → Widgets → Adhkar · now: added; shows current window and first dua (Essential mode) or "Nothing for this window…" on empty windows / no city.
+- [ ] Long-press home screen → Widgets → Awqat · now: added; shows current window and first dua (Essential mode) or "Nothing for this window…" on empty windows / no city.
 - [ ] Tap widget → app opens on the Timeline.
 - [ ] Change city or reading mode: widget reflects it within ~30 min or after re-adding.
 - [ ] Check lock screen on a launcher that supports lock-screen widgets (optional; ignored elsewhere).
@@ -96,7 +96,7 @@ screens are expected to be empty, which is itself worth confirming).
 
 ## Share cards
 - [ ] Share icon on Now card / detail / Path opens the Android share sheet with an image preview of the rendered card.
-- [ ] Rendered PNG: Arabic RTL correct, transliteration, translation, source line, "Shared from Adhkar" footer; no clipped text for a long dua.
+- [ ] Rendered PNG: Arabic RTL correct, transliteration, translation, source line, "Shared from Awqat" footer; no clipped text for a long dua.
 - [ ] Sharing to another app works (file provider grants read permission).
 
 ## Accessibility, layout & visual

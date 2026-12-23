@@ -1,15 +1,15 @@
-# Adhkar — daily adhkar timeline (Android)
+# Awqat — daily adhkar timeline (Android)
 
-[![Android build](https://github.com/anwaar-ansari/adhkar/actions/workflows/android.yml/badge.svg)](https://github.com/anwaar-ansari/adhkar/actions/workflows/android.yml)
+[![Android build](https://github.com/anwaar-ansari/awqat/actions/workflows/android.yml/badge.svg)](https://github.com/anwaar-ansari/awqat/actions/workflows/android.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b8cff.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/anwaar-ansari/adhkar?color=5b8cff)](https://github.com/anwaar-ansari/adhkar/releases)
+[![Latest release](https://img.shields.io/github/v/release/anwaar-ansari/awqat?color=5b8cff)](https://github.com/anwaar-ansari/awqat/releases)
 
 A native Android app that guides a Muslim through the day, from waking to
 sleep, as a timeline of adhkar and duas anchored to prayer times. Offline
 first, no account, no tracking — the app requests no INTERNET permission.
 
-**Download:** [Releases](https://github.com/anwaar-ansari/adhkar/releases) —
-`Adhkar-android-0.1.0-debug.apk` (debug-signed, Android 8.0+; SHA-256 in the
+**Download:** [Releases](https://github.com/anwaar-ansari/awqat/releases) —
+`Awqat-android-0.1.0-debug.apk` (debug-signed, Android 8.0+; SHA-256 in the
 release notes).
 
 **Status:** all five build phases are complete. The bundled content is
@@ -26,14 +26,14 @@ from this repository.
 There is no store listing. Pick one of:
 
 1. **Download the APK from Releases:** grab
-   `Adhkar-android-0.1.0-debug.apk` from the
-   [latest release](https://github.com/anwaar-ansari/adhkar/releases/latest)
+   `Awqat-android-0.1.0-debug.apk` from the
+   [latest release](https://github.com/anwaar-ansari/awqat/releases/latest)
    and open it on an Android 8.0+ phone (allow "install unknown apps" for
    your browser/file manager). Debug builds are signed with the standard
    debug key and are fine for personal use.
 2. **Download the CI artifact:** open the latest *Android build* workflow
    run (Actions tab → main → latest run) and download the
-   `adhkar-debug-apk` artifact.
+   `awqat-debug-apk` artifact.
 3. **Build from source** (requires JDK 17 and the Android SDK with
    platform 36):
    ```
@@ -87,7 +87,7 @@ for hadith-api) is in [`CREDITS.md`](CREDITS.md) and in the in-app
   or gradings from its own knowledge. All content comes from the OpenDua
   catalogue or a seed supplied/approved by the owner.
 - **Release builds show only entries with `verified = true`** (filtered in
-  `AdhkarRepository`). On 2026-12-23 the owner signed off every imported
+  `AwqatRepository`). On 2026-12-23 the owner signed off every imported
   entry as verified; the flag stays per-entry so new imports must set it
   explicitly through review.
 - Everything is reproducible from the pinned catalogue: `tools-importer/`
@@ -133,7 +133,7 @@ checklist after installing.
 
 ```
 app/                       the Android app (single module)
-  core/model               AdhkarWindow, AdhkarEntry, SourceInfo
+  core/model               AwqatWindow, AwqatEntry, SourceInfo
   core/db                  Room: entries, seed loader, favourites, routines, progress, private duas
   core/prayer              Adhan wrapper, calculation methods, city catalog
   core/timeline            WindowEngine (pure) — the tested heart of the timeline
@@ -142,7 +142,7 @@ app/                       the Android app (single module)
   core/situational, core/path, core/calendar, core/audio, core/share
   data/                    repositories
   ui/                      Compose screens: timeline, path, search, saved, settings, routines, queue…
-  assets/seed              adhkar_seed.json (OpenDua v0.0.5, reviewed)
+  assets/seed              awqat_seed.json (OpenDua v0.0.5, reviewed)
   assets/audio             hisn/v0.0.3 MP3s + OpenDua README
   assets/sources           sources.json (drives the Sources screen)
 tools-importer/            developer-only Kotlin tool: import, cross-check, review sheet

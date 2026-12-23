@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.adhkar.app"
+    namespace = "com.awqat.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.adhkar.app"
+        applicationId = "com.awqat.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

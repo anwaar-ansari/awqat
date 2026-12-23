@@ -61,5 +61,5 @@ What `prefill-review` + `apply-review` actually changed:
    (`MORNING|EVENING`). Text fields are not editable in the sheet.
 4. `gradlew :tools-importer:run --args="apply-review tools/output/review-sheet-prefilled.csv"`
    writes `tools/output/seed_reviewed.json` (never bundled automatically).
-5. Copy it to `app/src/main/assets/seed/adhkar_seed.json`, rebuild, run the
+5. Copy it to `app/src/main/assets/seed/awqat_seed.json`, rebuild, run the
    tests, and commit.

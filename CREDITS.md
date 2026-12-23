@@ -1,6 +1,6 @@
 # Credits and licences
 
-Adhkar bundles content, audio and code from the sources below. This file
+Awqat bundles content, audio and code from the sources below. This file
 mirrors the in-app **Settings → Sources and licences** screen and the
 `app/src/main/assets/sources/sources.json` metadata.
 
@@ -9,7 +9,7 @@ mirrors the in-app **Settings → Sources and licences** screen and the
 - Website: https://opendua.org · Dataset: **v0.0.5** (2026-11-21)
 - Licence of OpenDua's editorial text, transliteration, translation and
   dataset structure: **CC BY 4.0** — https://creativecommons.org/licenses/by/4.0/
-- Bundled file: `app/src/main/assets/seed/adhkar_seed.json`
+- Bundled file: `app/src/main/assets/seed/awqat_seed.json`
 
 Attribution (as required by OpenDua):
 

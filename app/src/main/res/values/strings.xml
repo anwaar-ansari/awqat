@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Adhkar</string>
-    <string name="widget_label">Adhkar · now</string>
+    <string name="app_name">Awqat</string>
+    <string name="widget_label">Awqat · now</string>
     <string name="widget_description">The current adhkar window and its first dua.</string>
 </resources>

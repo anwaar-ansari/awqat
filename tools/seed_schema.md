@@ -1,7 +1,7 @@
 # Seed schema (v1)
 
 The seed file is the only way content enters the app. It lives at
-`app/src/main/assets/seed/adhkar_seed.json` and mirrors
+`app/src/main/assets/seed/awqat_seed.json` and mirrors
 `app/.../core/db/seed/SeedModels.kt` (and
 `tools-importer/.../SeedModels.kt` — keep them in sync).
 
@@ -48,7 +48,7 @@ The seed file is the only way content enters the app. It lives at
 3. `gradlew :tools-importer:run --args=emit-seed` writes
    `tools/output/seed_from_opendua.json` (gitignored) for hand review.
 4. On approval, the seed file is copied into
-   `app/src/main/assets/seed/adhkar_seed.json`, entries get `verified`
+   `app/src/main/assets/seed/awqat_seed.json`, entries get `verified`
    flipped as reviews complete, and the Sources screen version is updated
    to match the import.
 
@@ -75,7 +75,7 @@ notes are filled by scholars, not by scripts.
    the edits to a freshly built seed and writes
    `tools/output/seed_reviewed.json`.
 4. After sign-off, copy `seed_reviewed.json` over
-   `app/src/main/assets/seed/adhkar_seed.json`, bump the seed version if
+   `app/src/main/assets/seed/awqat_seed.json`, bump the seed version if
    needed, rebuild. Verified entries now appear in release builds.
 
 `gradlew :tools-importer:run --args="crosscheck"` produces the advisory

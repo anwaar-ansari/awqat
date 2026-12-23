@@ -26,6 +26,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AdhkarTimeline"
+rootProject.name = "Awqat"
 include(":app")
 include(":tools-importer")

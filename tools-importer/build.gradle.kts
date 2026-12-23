@@ -12,7 +12,7 @@ dependencies {
 }
 
 application {
-    mainClass = "com.adhkar.tools.importer.ImporterMainKt"
+    mainClass = "com.awqat.tools.importer.ImporterMainKt"
 }
 
 kotlin {
