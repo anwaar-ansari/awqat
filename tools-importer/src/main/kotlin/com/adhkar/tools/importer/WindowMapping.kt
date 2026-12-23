@@ -54,8 +54,8 @@ object WindowMapping {
         // ---- Timeline windows -------------------------------------------------
         "when-you-wake-up" to Mapping.ToWindow("waking", "WAKING"),
         "when-leaving-the-home" to Mapping.ToWindow("duha_daywork", "LEAVING_HOME"),
-        "before-eating" to Mapping.ToWindow("dhuhr_meals", "MEALS"),
-        "after-eating" to Mapping.ToWindow("dhuhr_meals", "MEALS"),
+        "before-eating" to Mapping.ToWindow("dhuhr_meals", "BEFORE_EATING"),
+        "after-eating" to Mapping.ToWindow("dhuhr_meals", "AFTER_EATING"),
         "when-entering-the-home" to Mapping.ToWindow("maghrib_home", "ENTERING_HOME"),
         "seek-allahs-protection-for-children" to Mapping.ToWindow("maghrib_home", "CHILDREN"),
         "before-sleeping" to Mapping.ToWindow("isha_sleep", "SLEEP"),
@@ -88,7 +88,7 @@ object WindowMapping {
         "sitting-between-two-prostrations" to Mapping.Situational("SALAH_FLOW"),
         "prostrating-due-to-recitation-of-the-quran" to Mapping.Situational("SALAH_FLOW"),
         "at-tashahhud-sitting-in-prayer" to Mapping.Situational("SALAH_FLOW"),
-        "recite-blessings-on-the-prophet-after-the-tashahhud" to Mapping.Situational("SALAH_FLOW"),
+        "recite-blessings-on-the-prophet-after-the-tashahhud" to Mapping.Situational("SALAWAT"),
         "after-the-final-tash-ahhud-and-before-ending-the-prayer" to
             Mapping.Situational("SALAH_FLOW"),
         "after-completing-the-prayer" to Mapping.Situational("SALAH_FLOW"),

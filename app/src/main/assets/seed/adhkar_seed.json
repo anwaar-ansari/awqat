@@ -910,7 +910,7 @@
     {
       "id": "entry-000053",
       "window": "none",
-      "category": "SALAH_FLOW",
+      "category": "SALAWAT",
       "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
       "transliteration": "Allāhumma ṣalli ʿalā muḥammadin, wa ʿalā āli muḥammadin, kamā ṣallayta ʿalā ibrāhīma, wa ʿalā āli ibrāhīma, innaka ḥamīdun majīdun, allāhumma bārik ʿalā muḥammadin wa ʿalā āli muḥammadin, kamā bārakta ʿalā ibrāhīma wa ʿalā āli ibrāhīma, innaka ḥamīdun majīd",
       "translation": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.",
@@ -927,7 +927,7 @@
     {
       "id": "entry-000054",
       "window": "none",
-      "category": "SALAH_FLOW",
+      "category": "SALAWAT",
       "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ. وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى أَزْواجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ. إِنَّكَ حَمِيدٌ مَجِيدٌ",
       "transliteration": "Allāhumma ṣalli ʿalā muḥammadin wa ʿalā azwājihi wa dhurriyyatihi, kamā ṣallayta ʿalā āli ibrāhīm. wa bārik ʿalā muḥammadin wa ʿalā azwjihi wa dhurriyyatihi, kamā bārakta ʿalā āli ibrāhīm. innaka ḥamīdun majīd",
       "translation": "O Allah, send prayers upon Muhammad and upon the wives and descendants of Muhammad, just as You sent prayers upon the family of Ibraheem, and send blessings upon Muhammad and upon the wives and descendants of Muhammad, just as You sent blessings upon the family of Ibraheem. Verily, You are full of praise and majesty.",
@@ -3188,7 +3188,7 @@
     {
       "id": "entry-000178-before-eating",
       "window": "dhuhr_meals",
-      "category": "MEALS",
+      "category": "BEFORE_EATING",
       "arabic": "بِسْمِ اللَّهِ",
       "transliteration": "Bismi llāh",
       "translation": "In the name of Allah.",
@@ -3205,7 +3205,7 @@
     {
       "id": "entry-000178-when-forgotten",
       "window": "dhuhr_meals",
-      "category": "MEALS",
+      "category": "BEFORE_EATING",
       "arabic": "بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
       "transliteration": "Bismi llāhi fī awwalihi wa ākhirih",
       "translation": "In the name of Allah at its beginning and its end.",
@@ -3222,7 +3222,7 @@
     {
       "id": "entry-000179-food",
       "window": "dhuhr_meals",
-      "category": "MEALS",
+      "category": "BEFORE_EATING",
       "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ",
       "transliteration": "Allāhumma bārik lanā fīhi wa aṭʿimnā khayran minh",
       "translation": "O Allah, bless it for us and provide us with food better than it.",
@@ -3239,7 +3239,7 @@
     {
       "id": "entry-000179-milk",
       "window": "dhuhr_meals",
-      "category": "MEALS",
+      "category": "BEFORE_EATING",
       "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
       "transliteration": "Allāhumma bārik lanā fīhi wa zidnā minh",
       "translation": "O Allah, bless it for us and give us more of it.",
@@ -3256,7 +3256,7 @@
     {
       "id": "entry-000180",
       "window": "dhuhr_meals",
-      "category": "MEALS",
+      "category": "AFTER_EATING",
       "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ",
       "transliteration": "Al-ḥamdu li-llāhi alladhī aṭʿamanī hādhā, wa razaqanīhi, min ghayri ḥawlin minnī walā quwwah",
       "translation": "All praise is for Allah who fed me this and provided it for me without any might nor power from myself.",
@@ -3273,7 +3273,7 @@
     {
       "id": "entry-000181",
       "window": "dhuhr_meals",
-      "category": "MEALS",
+      "category": "AFTER_EATING",
       "arabic": "الْحَمْدُ لِلَّهِ حَمْداً كَثِيراً طَيِّباً مُبَارَكاً فِيهِ، غَيْرَ [مَكْفِيٍّ وَلاَ ] مُوَدَّعٍ، وَلاَ مُسْتَغْنَىً عَنْهُ رَبَّنَا",
       "transliteration": "Al-ḥamdu li-llāhi ḥamdan ka-thīran ṭayyiban mubārakan fīhi, ghayra makfiyyin walā muwaddaʿin, walā mustaghnayan ʿanhu rabbanā",
       "translation": "Allah be praised with an abundant beautiful blessed praise, a never-ending praise, a praise which we will never bid farewell to and an indispensable praise, He is our Lord. There are other views as regards to the understanding of this supplication, from them: Allah be praised with an abundant beautiful blessed praise. He is The One Who is sufficient, feeds and is not fed. The One Who is longed for, along with that which is with Him and The One Who is needed, He is our Lord.",

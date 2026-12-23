@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -92,6 +93,9 @@ fun NowCard(
     onAudioCycleSpeed: () -> Unit = {},
     onAudioToggleLoop: () -> Unit = {},
     showCounter: Boolean = true,
+    largeText: Boolean = false,
+    hideMeta: Boolean = false,
+    onShare: (() -> Unit)? = null,
 ) {
     val target = entry.repeatCount.coerceAtLeast(1)
     val done = count >= target
@@ -170,6 +174,11 @@ fun NowCard(
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
+                if (onShare != null) {
+                    IconButton(onClick = onShare) {
+                        Icon(Icons.Filled.Share, contentDescription = "Share dua card")
+                    }
+                }
                 if (onToggleFavorite != null) {
                     IconButton(onClick = onToggleFavorite) {
                         Icon(
@@ -212,8 +221,8 @@ fun NowCard(
                             }
                         },
                     style = TextStyle(
-                        fontSize = 30.sp,
-                        lineHeight = 54.sp,
+                        fontSize = if (largeText) 40.sp else 30.sp,
+                        lineHeight = if (largeText) 72.sp else 54.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
                     ),
@@ -256,7 +265,10 @@ fun NowCard(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
                 Text(
                     text = entry.translation,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, lineHeight = 26.sp),
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontSize = if (largeText) 20.sp else 17.sp,
+                        lineHeight = if (largeText) 32.sp else 26.sp,
+                    ),
                 )
             }
 
@@ -329,19 +341,21 @@ fun NowCard(
                 }
             }
 
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                if (entry.source.isNotBlank()) {
+            if (!hideMeta) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    if (entry.source.isNotBlank()) {
+                        Text(
+                            "Source: ${entry.source}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     Text(
-                        "Source: ${entry.source}",
+                        if (entry.grading.isNotBlank()) "Grading: ${entry.grading}" else "Grading: pending scholar review",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(
-                    if (entry.grading.isNotBlank()) "Grading: ${entry.grading}" else "Grading: pending scholar review",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }

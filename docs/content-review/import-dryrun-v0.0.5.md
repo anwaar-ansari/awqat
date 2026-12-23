@@ -1,6 +1,6 @@
 # OpenDua import dry-run — dataset v0.0.5 (audio v0.0.3)
 
-Generated: 2026-12-22T12:59:25.822453700Z
+Generated: 2026-12-23T11:05:11.136581100Z
 Pinned URL: https://opendua.org/v0.0.5/catalogue.json
 SHA-256: `3178b3d06c4248e25454f762b36814480c40c34a76558542e756eeab3c3d15f8` · 746193 bytes (cached at `tools\cache\catalogue-v0.0.5.json`)
 
@@ -44,7 +44,8 @@ come from the morning-and-evening chapter once its entry-level split is approved
 | ILLNESS_HARDSHIP | 4 | 7 | 8 |
 | PURIFICATION_DRESS | 7 | 9 | 9 |
 | RAMADAN_FASTING | 4 | 5 | 4 |
-| SALAH_FLOW | 15 | 56 | 62 |
+| SALAH_FLOW | 14 | 54 | 60 |
+| SALAWAT | 1 | 2 | 2 |
 | SOCIAL | 15 | 16 | 15 |
 | TRAVEL | 11 | 12 | 12 |
 | WEATHER_NATURE | 7 | 10 | 10 |
@@ -234,8 +235,8 @@ Rule: first invocation of each timeline collection plus the single repentance du
 | `prostrating-due-to-recitation-of-the-quran` | situational: SALAH_FLOW | slug-prefix |
 | `prostrating-due-to-recitation-of-the-quran` | situational: SALAH_FLOW | slug-prefix |
 | `at-tashahhud-sitting-in-prayer` | situational: SALAH_FLOW | slug-prefix |
-| `recite-blessings-on-the-prophet-after-the-tashahhud` | situational: SALAH_FLOW | slug-prefix |
-| `recite-blessings-on-the-prophet-after-the-tashahhud` | situational: SALAH_FLOW | slug-prefix |
+| `recite-blessings-on-the-prophet-after-the-tashahhud` | situational: SALAWAT | slug-prefix |
+| `recite-blessings-on-the-prophet-after-the-tashahhud` | situational: SALAWAT | slug-prefix |
 | `after-the-final-tash-ahhud-and-before-ending-the-prayer` | situational: SALAH_FLOW | slug-prefix |
 | `after-the-final-tash-ahhud-and-before-ending-the-prayer` | situational: SALAH_FLOW | slug-prefix |
 | `after-the-final-tash-ahhud-and-before-ending-the-prayer` | situational: SALAH_FLOW | slug-prefix |
@@ -359,10 +360,10 @@ Rule: first invocation of each timeline collection plus the single repentance du
 | `sighting-the-new-moon` | situational: WEATHER_NATURE | slug-prefix |
 | `breaking-the-fast` | situational: RAMADAN_FASTING | slug-prefix |
 | `breaking-the-fast` | situational: RAMADAN_FASTING | slug-prefix |
-| `before-eating` | window: dhuhr_meals (MEALS) | slug-prefix |
-| `before-eating` | window: dhuhr_meals (MEALS) | slug-prefix |
-| `after-eating` | window: dhuhr_meals (MEALS) | slug-prefix |
-| `after-eating` | window: dhuhr_meals (MEALS) | slug-prefix |
+| `before-eating` | window: dhuhr_meals (BEFORE_EATING) | slug-prefix |
+| `before-eating` | window: dhuhr_meals (BEFORE_EATING) | slug-prefix |
+| `after-eating` | window: dhuhr_meals (AFTER_EATING) | slug-prefix |
+| `after-eating` | window: dhuhr_meals (AFTER_EATING) | slug-prefix |
 | `a-dinner-guests-invocation-for-his-host` | situational: HOSPITALITY | slug-prefix |
 | `someone-who-gives-you-drink-or-offers-it-to-you` | situational: HOSPITALITY | slug-prefix |
 | `a-family-who-invites-you-to-break-your-fast-with-them` | situational: RAMADAN_FASTING | slug-prefix |

@@ -12,6 +12,8 @@ import com.adhkar.app.core.settings.SettingsRepository
 import com.adhkar.app.core.timeline.WindowEngine
 import com.adhkar.app.data.AdhkarRepository
 import com.adhkar.app.data.PathProgressRepository
+import com.adhkar.app.data.PrivateDuaRepository
+import com.adhkar.app.data.ProgressRepository
 import com.adhkar.app.data.RoutineRepository
 import com.adhkar.app.data.SourcesRepository
 import kotlinx.coroutines.CoroutineScope
@@ -34,6 +36,7 @@ class AppContainer(context: Context) {
                 AdhkarDatabase.MIGRATION_2_3,
                 AdhkarDatabase.MIGRATION_3_4,
                 AdhkarDatabase.MIGRATION_4_5,
+                AdhkarDatabase.MIGRATION_5_6,
             )
             .build()
 
@@ -54,6 +57,8 @@ class AppContainer(context: Context) {
     val adhkarRepository = AdhkarRepository(database.adhkarDao(), database.favoriteDao(), includeUnverified)
     val routineRepository = RoutineRepository(database.routineDao(), includeUnverified)
     val pathProgressRepository = PathProgressRepository(database.pathProgressDao())
+    val privateDuaRepository = PrivateDuaRepository(database.privateDuaDao())
+    val progressRepository = ProgressRepository(database.completionDao())
     val sourcesRepository = SourcesRepository(context)
     val audioController = AudioController(context.applicationContext)
 }

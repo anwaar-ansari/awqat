@@ -8,6 +8,7 @@ import com.adhkar.app.core.settings.DisplayPrefs
 import com.adhkar.app.core.settings.SettingsRepository
 import com.adhkar.app.data.AdhkarRepository
 import com.adhkar.app.data.PathProgressRepository
+import com.adhkar.app.data.ProgressRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,6 +37,7 @@ data class PathUiState(
 class PathViewModel(
     private val adhkarRepository: AdhkarRepository,
     private val pathProgressRepository: PathProgressRepository,
+    private val progressRepository: ProgressRepository,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
@@ -122,9 +124,21 @@ class PathViewModel(
 
     fun onTapEntry(entry: AdhkarEntry) {
         val target = entry.repeatCount.coerceAtLeast(1)
+        var justCompleted = false
         counts.update { map ->
             val current = map[entry.id] ?: 0
-            if (current >= target) map else map + (entry.id to current + 1)
+            if (current >= target) {
+                map
+            } else {
+                val next = current + 1
+                if (next >= target) justCompleted = true
+                map + (entry.id to next)
+            }
+        }
+        if (justCompleted) {
+            viewModelScope.launch {
+                progressRepository.logCompletion(java.time.LocalDate.now(), entry.id)
+            }
         }
     }
 

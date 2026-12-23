@@ -33,7 +33,8 @@ class ReminderScheduler(
         cancel()
         val reminders = settingsRepository.remindersFlow.first()
         val location = settingsRepository.locationFlow.first()
-        if (!reminders.enabled || !location.isUsable) return
+        val masjidMode = settingsRepository.masjidModeFlow.first()
+        if (!reminders.enabled || !location.isUsable || masjidMode) return
 
         val latitude = location.latitude ?: return
         val longitude = location.longitude ?: return

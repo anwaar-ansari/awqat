@@ -31,6 +31,7 @@ data class SettingsUiState(
     val readingMode: ReadingMode = ReadingMode.ESSENTIAL,
     val reminders: RemindersPref = RemindersPref(),
     val display: DisplayPrefs = DisplayPrefs(),
+    val familyMode: Boolean = false,
 )
 
 class SettingsViewModel(
@@ -50,10 +51,11 @@ class SettingsViewModel(
                 settingsRepository.readingModeFlow,
                 settingsRepository.remindersFlow,
                 settingsRepository.displayPrefsFlow,
-            ) { location, mode, reminders, display ->
-                SettingsBundle(location, mode, reminders, display)
+                settingsRepository.familyModeFlow,
+            ) { location, mode, reminders, display, family ->
+                SettingsBundle(location, mode, reminders, display, family)
             }.collect { bundle ->
-                rebuild(bundle.location, bundle.mode, bundle.reminders, bundle.display)
+                rebuild(bundle.location, bundle.mode, bundle.reminders, bundle.display, bundle.familyMode)
             }
         }
     }
@@ -63,7 +65,12 @@ class SettingsViewModel(
         val mode: ReadingMode,
         val reminders: RemindersPref,
         val display: DisplayPrefs,
+        val familyMode: Boolean,
     )
+
+    fun setFamilyMode(on: Boolean) {
+        viewModelScope.launch { settingsRepository.setFamilyMode(on) }
+    }
 
     fun setShowTransliteration(show: Boolean) {
         viewModelScope.launch { settingsRepository.setShowTransliteration(show) }
@@ -125,6 +132,7 @@ class SettingsViewModel(
         mode: ReadingMode,
         reminders: RemindersPref,
         display: DisplayPrefs,
+        familyMode: Boolean,
     ) {
         if (!location.isUsable || location.latitude == null || location.longitude == null) {
             _state.update {
@@ -135,6 +143,7 @@ class SettingsViewModel(
                     readingMode = mode,
                     reminders = reminders,
                     display = display,
+                    familyMode = familyMode,
                 )
             }
             return
@@ -157,6 +166,7 @@ class SettingsViewModel(
                 readingMode = mode,
                 reminders = reminders,
                 display = display,
+                familyMode = familyMode,
                 times = listOf(
                     "Fajr" to formatter.format(times.fajr),
                     "Sunrise" to formatter.format(times.sunrise),

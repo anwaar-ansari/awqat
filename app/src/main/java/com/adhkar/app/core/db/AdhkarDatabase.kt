@@ -13,8 +13,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         RoutineEntity::class,
         RoutineItemEntity::class,
         PathProgressEntity::class,
+        PrivateDuaEntity::class,
+        CompletionEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class AdhkarDatabase : RoomDatabase() {
@@ -23,6 +25,8 @@ abstract class AdhkarDatabase : RoomDatabase() {
     abstract fun favoriteDao(): FavoriteDao
     abstract fun routineDao(): RoutineDao
     abstract fun pathProgressDao(): PathProgressDao
+    abstract fun privateDuaDao(): PrivateDuaDao
+    abstract fun completionDao(): CompletionDao
 
     companion object {
         const val NAME = "adhkar.db"
@@ -74,6 +78,22 @@ abstract class AdhkarDatabase : RoomDatabase() {
                 db.execSQL(
                     "CREATE TABLE IF NOT EXISTS `path_progress` (" +
                         "`day` INTEGER NOT NULL, `completedAt` INTEGER NOT NULL, PRIMARY KEY(`day`))",
+                )
+            }
+        }
+
+        /** v6 adds private duas and the private completion log. */
+        val MIGRATION_5_6: Migration = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `private_duas` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, " +
+                        "`text` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `completions` (" +
+                        "`day` TEXT NOT NULL, `entryId` TEXT NOT NULL, `completedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`day`, `entryId`))",
                 )
             }
         }

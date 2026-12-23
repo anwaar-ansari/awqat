@@ -22,8 +22,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adhkar.app.AppContainer
 import com.adhkar.app.ui.common.EntryRow
 
+/** Favourites tab content, hosted by the Saved hub. */
 @Composable
-fun FavouritesScreen(
+fun FavouritesContent(
     container: AppContainer,
     onOpenEntry: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -35,44 +36,37 @@ fun FavouritesScreen(
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Column(modifier.fillMaxSize()) {
-        Text(
-            "Favourites",
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
-        )
-        if (state.entries.isEmpty()) {
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
+    if (state.entries.isEmpty()) {
+        Card(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+        ) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text("No favourites yet", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "Tap the heart on any dua in the timeline, search or a dua's page and it will wait for you here.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                Text("No favourites yet", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Tap the heart on any dua in the timeline, search or a dua's page and it will wait for you here.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(state.entries, key = { it.id }) { entry ->
-                    EntryRow(
-                        entry = entry,
-                        isFavorite = entry.id in state.favouriteIds,
-                        onToggleFavorite = { viewModel.remove(entry.id) },
-                        onClick = { onOpenEntry(entry.id) },
-                    )
-                }
+        }
+    } else {
+        LazyColumn(
+            modifier = modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            items(state.entries, key = { it.id }) { entry ->
+                EntryRow(
+                    entry = entry,
+                    isFavorite = entry.id in state.favouriteIds,
+                    onToggleFavorite = { viewModel.remove(entry.id) },
+                    onClick = { onOpenEntry(entry.id) },
+                )
             }
         }
     }

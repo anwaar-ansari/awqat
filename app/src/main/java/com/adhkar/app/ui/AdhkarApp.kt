@@ -2,7 +2,7 @@ package com.adhkar.app.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Search
@@ -23,15 +23,21 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.adhkar.app.AppContainer
+import com.adhkar.app.ui.calendar.CalendarScreen
 import com.adhkar.app.ui.detail.EntryDetailScreen
-import com.adhkar.app.ui.favourites.FavouritesScreen
 import com.adhkar.app.ui.path.PathScreen
+import com.adhkar.app.ui.private_duas.PrivateDuasScreen
+import com.adhkar.app.ui.queue.AutoQueueKind
+import com.adhkar.app.ui.queue.AutoQueueScreen
 import com.adhkar.app.ui.routines.EntryPickerScreen
 import com.adhkar.app.ui.routines.RoutineEditorScreen
 import com.adhkar.app.ui.routines.RoutineReaderScreen
 import com.adhkar.app.ui.routines.RoutinesScreen
+import com.adhkar.app.ui.saved.SavedScreen
 import com.adhkar.app.ui.search.SearchScreen
 import com.adhkar.app.ui.settings.SettingsScreen
+import com.adhkar.app.ui.situational.MasjidModeScreen
+import com.adhkar.app.ui.situational.SituationalScreen
 import com.adhkar.app.ui.sources.SourcesScreen
 import com.adhkar.app.ui.tasbih.TasbihScreen
 import com.adhkar.app.ui.timeline.TimelineScreen
@@ -42,7 +48,7 @@ private val topRoutes = listOf(
     TopRoute("timeline", "Timeline", Icons.Filled.Home),
     TopRoute("path", "Path", Icons.Filled.MenuBook),
     TopRoute("search", "Search", Icons.Filled.Search),
-    TopRoute("favourites", "Favourites", Icons.Filled.Favorite),
+    TopRoute("favourites", "Saved", Icons.Filled.Bookmark),
     TopRoute("settings", "Settings", Icons.Filled.Settings),
 )
 
@@ -86,6 +92,12 @@ fun AdhkarApp(container: AppContainer) {
                     onOpenSettings = { navController.navigate("settings") },
                     onOpenTasbih = { navController.navigate("tasbih") },
                     onOpenRoutines = { navController.navigate("routines") },
+                    onOpenPrivateDuas = { navController.navigate("private-duas") },
+                    onOpenCalendar = { navController.navigate("calendar") },
+                    onOpenSituation = { set -> navController.navigate("situations/${set.id}") },
+                    onOpenCommute = { navController.navigate("commute") },
+                    onOpenHandsFree = { navController.navigate("hands-free") },
+                    onOpenMasjid = { navController.navigate("masjid") },
                 )
             }
             composable("path") {
@@ -98,7 +110,7 @@ fun AdhkarApp(container: AppContainer) {
                 )
             }
             composable("favourites") {
-                FavouritesScreen(
+                SavedScreen(
                     container = container,
                     onOpenEntry = { entryId -> navController.navigate("entry/$entryId") },
                 )
@@ -114,6 +126,41 @@ fun AdhkarApp(container: AppContainer) {
             }
             composable("tasbih") {
                 TasbihScreen(onBack = { navController.popBackStack() })
+            }
+            composable("private-duas") {
+                PrivateDuasScreen(container = container, onBack = { navController.popBackStack() })
+            }
+            composable("calendar") {
+                CalendarScreen(container = container, onBack = { navController.popBackStack() })
+            }
+            composable("commute") {
+                AutoQueueScreen(
+                    container = container,
+                    kind = AutoQueueKind.COMMUTE,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable("hands-free") {
+                AutoQueueScreen(
+                    container = container,
+                    kind = AutoQueueKind.HANDS_FREE,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable("masjid") {
+                MasjidModeScreen(container = container, onBack = { navController.popBackStack() })
+            }
+            composable(
+                route = "situations/{setId}",
+                arguments = listOf(navArgument("setId") { type = NavType.StringType }),
+            ) { entry ->
+                val setId = entry.arguments?.getString("setId").orEmpty()
+                SituationalScreen(
+                    container = container,
+                    setId = setId,
+                    onBack = { navController.popBackStack() },
+                    onOpenEntry = { entryId -> navController.navigate("entry/$entryId") },
+                )
             }
             composable("routines") {
                 RoutinesScreen(

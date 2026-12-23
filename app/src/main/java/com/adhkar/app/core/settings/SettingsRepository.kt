@@ -75,6 +75,8 @@ class SettingsRepository(private val context: Context) {
         val REMINDERS_WINDOWS = stringPreferencesKey("reminders_windows")
         val SHOW_TRANSLITERATION = booleanPreferencesKey("show_transliteration")
         val SHOW_TRANSLATION = booleanPreferencesKey("show_translation")
+        val MASJID_MODE = booleanPreferencesKey("masjid_mode")
+        val FAMILY_MODE = booleanPreferencesKey("family_mode")
     }
 
     private val prefsFlow: Flow<androidx.datastore.preferences.core.Preferences> =
@@ -104,6 +106,12 @@ class SettingsRepository(private val context: Context) {
             showTranslation = prefs[Keys.SHOW_TRANSLATION] ?: true,
         )
     }
+
+    /** Masjid (silent) mode: audio and reminders stay quiet while on. */
+    val masjidModeFlow: Flow<Boolean> = prefsFlow.map { it[Keys.MASJID_MODE] ?: false }
+
+    /** Family mode (children): Essential duas, large text, no technical footers. */
+    val familyModeFlow: Flow<Boolean> = prefsFlow.map { it[Keys.FAMILY_MODE] ?: false }
 
     val remindersFlow: Flow<RemindersPref> = prefsFlow.map { prefs ->
         val stored = prefs[Keys.REMINDERS_WINDOWS]
@@ -165,6 +173,18 @@ class SettingsRepository(private val context: Context) {
     suspend fun setShowTranslation(show: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[Keys.SHOW_TRANSLATION] = show
+        }
+    }
+
+    suspend fun setMasjidMode(on: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.MASJID_MODE] = on
+        }
+    }
+
+    suspend fun setFamilyMode(on: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.FAMILY_MODE] = on
         }
     }
 

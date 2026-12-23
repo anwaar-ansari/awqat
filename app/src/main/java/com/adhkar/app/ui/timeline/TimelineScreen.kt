@@ -1,6 +1,8 @@
 package com.adhkar.app.ui.timeline
 
+import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
@@ -22,28 +25,40 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,18 +70,27 @@ import com.adhkar.app.core.audio.AudioController
 import com.adhkar.app.core.audio.AudioState
 import com.adhkar.app.core.model.AdhkarWindow
 import com.adhkar.app.core.settings.ReadingMode
+import com.adhkar.app.core.share.DuaCardSharer
+import com.adhkar.app.core.situational.SituationalSet
 import com.adhkar.app.ui.audio.audioStateFor
 import com.adhkar.app.ui.shortWindowLabel
 import com.adhkar.app.ui.theme.skyGradientFor
 import kotlinx.coroutines.launch
 import java.time.Clock
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimelineScreen(
     container: AppContainer,
     onOpenSettings: () -> Unit = {},
     onOpenTasbih: () -> Unit = {},
     onOpenRoutines: () -> Unit = {},
+    onOpenPrivateDuas: () -> Unit = {},
+    onOpenCalendar: () -> Unit = {},
+    onOpenSituation: (SituationalSet) -> Unit = {},
+    onOpenCommute: () -> Unit = {},
+    onOpenHandsFree: () -> Unit = {},
+    onOpenMasjid: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val viewModel: TimelineViewModel = viewModel(
@@ -77,34 +101,155 @@ fun TimelineScreen(
                     adhkarRepository = container.adhkarRepository,
                     settingsRepository = container.settingsRepository,
                     prayerProviderFactory = container.prayerProviderFactory,
+                    privateDuaRepository = container.privateDuaRepository,
+                    progressRepository = container.progressRepository,
                     clock = Clock.systemDefaultZone(),
                     includeUnverified = container.includeUnverified,
                 )
             }
         },
     )
-
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val audioState by container.audioController.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var showSituations by rememberSaveable { mutableStateOf(false) }
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
         onPauseOrDispose { }
     }
 
-    Column(
+    Box(
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        TimelineHeader(state, onOpenTasbih, onOpenRoutines)
-        if (!state.hasLocation) {
-            ChooseCityCard(onOpenSettings)
-        } else {
-            ModeRow(state, onMode = viewModel::setReadingMode, onBackToNow = viewModel::followNow)
-            WindowChipsRow(state, onSelect = viewModel::selectWindow)
-            if (state.showUnverifiedBanner) UnverifiedBanner()
-            NowPager(state, viewModel, audioState, container.audioController, Modifier.weight(1f))
+        Column(Modifier.fillMaxSize()) {
+            TimelineHeader(state, onOpenTasbih, onOpenRoutines)
+            if (!state.hasLocation) {
+                ChooseCityCard(onOpenSettings)
+            } else {
+                if (state.familyMode) {
+                    FamilyModeNote()
+                } else {
+                    ModeRow(state, onMode = viewModel::setReadingMode, onBackToNow = viewModel::followNow)
+                }
+                WindowChipsRow(state, onSelect = viewModel::selectWindow)
+                if (state.showUnverifiedBanner) UnverifiedBanner()
+                if (state.showPrivateDuasCard) {
+                    PrivateDuasCard(
+                        count = state.privateDuaCount,
+                        preview = state.privateDuaPreview,
+                        onClick = onOpenPrivateDuas,
+                    )
+                }
+                if (state.showRecapCard) {
+                    RecapCard(count = state.todayCompletedCount, onClick = onOpenCalendar)
+                }
+                NowPager(
+                    state = state,
+                    viewModel = viewModel,
+                    audioState = audioState,
+                    audioController = container.audioController,
+                    context = context,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+
+        FloatingActionButton(
+            onClick = { showSituations = true },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp),
+        ) {
+            Icon(Icons.Filled.Explore, contentDescription = "Situational duas, seasons and modes")
+        }
+    }
+
+    if (showSituations) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { showSituations = false },
+            sheetState = sheetState,
+        ) {
+            SituationsSheet(
+                onDismiss = { showSituations = false },
+                onOpenSituation = onOpenSituation,
+                onOpenCommute = onOpenCommute,
+                onOpenHandsFree = onOpenHandsFree,
+                onOpenMasjid = onOpenMasjid,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SituationsSheet(
+    onDismiss: () -> Unit,
+    onOpenSituation: (SituationalSet) -> Unit,
+    onOpenCommute: () -> Unit,
+    onOpenHandsFree: () -> Unit,
+    onOpenMasjid: () -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(bottom = 28.dp),
+    ) {
+        item {
+            Text(
+                "Situations & seasons",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
+            )
+        }
+        items(SituationalSet.entries, key = { it.id }) { set ->
+            ListItem(
+                headlineContent = { Text(set.title) },
+                supportingContent = { Text(set.subtitle) },
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onOpenSituation(set)
+                },
+            )
+        }
+        item {
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            Text(
+                "Modes",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
+            )
+        }
+        item {
+            ListItem(
+                headlineContent = { Text("Commute mode") },
+                supportingContent = { Text("Large text; recitation plays and moves on by itself") },
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onOpenCommute()
+                },
+            )
+        }
+        item {
+            ListItem(
+                headlineContent = { Text("Hands-free listening") },
+                supportingContent = { Text("An auto-advancing queue of the recorded duas for this window") },
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onOpenHandsFree()
+                },
+            )
+        }
+        item {
+            ListItem(
+                headlineContent = { Text("Masjid mode") },
+                supportingContent = { Text("Silence audio and pause reminders while you are in the masjid") },
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onOpenMasjid()
+                },
+            )
         }
     }
 }
@@ -146,6 +291,8 @@ private fun TimelineHeader(
                 state.currentWindowLabel,
                 color = textColor,
                 style = MaterialTheme.typography.headlineMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             if (state.currentWindowTimeLabel.isNotEmpty()) {
                 Text(
@@ -248,6 +395,16 @@ private fun ModeRow(
 }
 
 @Composable
+private fun FamilyModeNote() {
+    Text(
+        "Family mode: Essential duas with larger text. Change it in Settings.",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+    )
+}
+
+@Composable
 private fun WindowChipsRow(state: TimelineUiState, onSelect: (AdhkarWindow) -> Unit) {
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -276,11 +433,70 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AdhkarWindow) -> U
 }
 
 @Composable
+private fun PrivateDuasCard(count: Int, preview: String?, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "Your private duas · $count",
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                if (preview != null) {
+                    Text(
+                        preview,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Text("Open", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@Composable
+private fun RecapCard(count: Int, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Today's recap: $count ${if (count == 1) "dua" else "duas"} completed — a quiet note, not a score.",
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f),
+            )
+            Text("Calendar", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@Composable
 private fun NowPager(
     state: TimelineUiState,
     viewModel: TimelineViewModel,
     audioState: AudioState,
     audioController: AudioController,
+    context: Context,
     modifier: Modifier = Modifier,
 ) {
     val entries = state.entries
@@ -295,7 +511,7 @@ private fun NowPager(
 
     val pagerState = rememberPagerState(pageCount = { entries.size })
     val scope = rememberCoroutineScope()
-    LaunchedEffect(state.selectedWindow, state.readingMode) {
+    LaunchedEffect(state.selectedWindow, state.readingMode, state.familyMode) {
         pagerState.scrollToPage(0)
     }
 
@@ -313,10 +529,13 @@ private fun NowPager(
                 entry = entry,
                 count = state.counts[entry.id] ?: 0,
                 hasNext = page < entries.lastIndex,
+                largeText = state.familyMode,
+                hideMeta = state.familyMode,
                 showTransliteration = state.showTransliteration,
                 showTranslation = state.showTranslation,
                 isFavorite = entry.id in state.favouriteIds,
                 onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
+                onShare = { DuaCardSharer.share(context, entry) },
                 audioState = audioStateFor(entry, audioState),
                 onAudioToggle = { entry.audioPath?.let { audioController.toggle(entry.id, it) } },
                 onAudioCycleSpeed = { audioController.cycleSpeed() },
@@ -374,7 +593,7 @@ private fun EmptyWindowState(
 ) {
     val window = state.selectedWindow
     val essentialEmptyButFullHasEntries =
-        state.readingMode == ReadingMode.ESSENTIAL && state.fullCountForSelected > 0
+        !state.familyMode && state.readingMode == ReadingMode.ESSENTIAL && state.fullCountForSelected > 0
     val message = when {
         essentialEmptyButFullHasEntries ->
             "No Essential picks for ${state.selectedWindowLabel} yet. Full mode has " +

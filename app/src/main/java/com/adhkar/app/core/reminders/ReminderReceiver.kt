@@ -29,11 +29,14 @@ class ReminderReceiver : BroadcastReceiver() {
             try {
                 val container = app.container
                 val reminders = container.settingsRepository.remindersFlow.first()
+                val masjidMode = container.settingsRepository.masjidModeFlow.first()
                 val fresh = scheduledAt == 0L || abs(System.currentTimeMillis() - scheduledAt) <= MAX_LATENESS_MS
-                if (reminders.isOn(window) && fresh) {
+                if (!masjidMode && reminders.isOn(window) && fresh) {
                     ReminderNotifications.showReminder(context, window)
                 }
-                container.reminderScheduler.reschedule()
+                if (!masjidMode) {
+                    container.reminderScheduler.reschedule()
+                }
             } finally {
                 pending.finish()
             }

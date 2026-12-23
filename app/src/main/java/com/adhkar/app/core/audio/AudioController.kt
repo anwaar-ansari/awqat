@@ -25,6 +25,8 @@ data class AudioState(
     val positionMs: Int = 0,
     val durationMs: Int = 0,
     val error: String? = null,
+    /** True once the current track reached its natural end (drives auto-advance). */
+    val completed: Boolean = false,
 )
 
 /**
@@ -81,6 +83,7 @@ class AudioController(context: Context) {
                 positionMs = 0,
                 durationMs = 0,
                 error = null,
+                completed = false,
             )
         }
     }
@@ -99,10 +102,13 @@ class AudioController(context: Context) {
         setSpeed(next)
     }
 
-    fun toggleLoop() {
-        val loop = !_state.value.loop
+    fun setLoop(loop: Boolean) {
         _state.update { it.copy(loop = loop) }
         player?.let { runCatching { it.isLooping = loop } }
+    }
+
+    fun toggleLoop() {
+        setLoop(!_state.value.loop)
     }
 
     private fun load(entryId: String, audioPath: String) {
@@ -117,6 +123,7 @@ class AudioController(context: Context) {
                 positionMs = 0,
                 durationMs = 0,
                 error = null,
+                completed = false,
             )
         }
         loadJob = scope.launch {
@@ -144,7 +151,9 @@ class AudioController(context: Context) {
                 runCatching { mp.isLooping = _state.value.loop }
                 mp.setOnCompletionListener {
                     stopTicker()
-                    _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
+                    _state.update {
+                        it.copy(isPlaying = false, positionMs = it.durationMs, completed = true)
+                    }
                 }
                 mp.setOnErrorListener { _, _, _ ->
                     stopTicker()
@@ -171,7 +180,7 @@ class AudioController(context: Context) {
             mp.start()
         }
         if (started.isSuccess) {
-            _state.update { it.copy(isPlaying = true, error = null) }
+            _state.update { it.copy(isPlaying = true, error = null, completed = false) }
             startTicker()
         } else {
             _state.update { it.copy(isPlaying = false, error = "Audio unavailable") }

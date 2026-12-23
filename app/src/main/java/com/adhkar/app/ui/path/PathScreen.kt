@@ -24,12 +24,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adhkar.app.AppContainer
+import com.adhkar.app.core.share.DuaCardSharer
 import com.adhkar.app.ui.audio.audioStateFor
 import com.adhkar.app.ui.timeline.NowCard
 
@@ -48,6 +50,7 @@ fun PathScreen(
                 PathViewModel(
                     adhkarRepository = container.adhkarRepository,
                     pathProgressRepository = container.pathProgressRepository,
+                    progressRepository = container.progressRepository,
                     settingsRepository = container.settingsRepository,
                 )
             }
@@ -55,6 +58,7 @@ fun PathScreen(
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val audioState by container.audioController.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     Column(
         modifier = modifier
@@ -125,6 +129,7 @@ fun PathScreen(
                     showTranslation = state.display.showTranslation,
                     isFavorite = entry.id in state.favouriteIds,
                     onToggleFavorite = { viewModel.toggleFavorite(entry.id) },
+                    onShare = { DuaCardSharer.share(context, entry) },
                     audioState = audioStateFor(entry, audioState),
                     onAudioToggle = { entry.audioPath?.let { container.audioController.toggle(entry.id, it) } },
                     onAudioCycleSpeed = { container.audioController.cycleSpeed() },

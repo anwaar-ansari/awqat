@@ -28,8 +28,12 @@ DataStore · Adhan Kotlin (on-device prayer times) · WorkManager/AlarmManager
    hidden gradually, tap to peek), tap-an-Arabic-word meanings (data-driven
    from seed `wordMeanings`), custom routines with reordering, continuous
    one-tap routine reader. *(done)*
-5. Phase 5 — situational/seasonal sets, private duas, progress calendar,
-   family mode, shareable cards.
+5. **Phase 5** — situational floating button (travel, rain, illness,
+   anxiety, exams, "I have 2 minutes", Ramadan, Friday, Dhul Hijjah, Hajj &
+   Umrah, a day without salah), masjid mode, commute mode + hands-free audio
+   queue, private duas surfaced after salah and in the last third, private
+   progress calendar + end-of-day recap, family mode, shareable dua cards.
+   *(done)*
 
 ## Content rules (read before touching content)
 

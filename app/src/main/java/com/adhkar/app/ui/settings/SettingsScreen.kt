@@ -132,6 +132,12 @@ fun SettingsScreen(
                     checked = state.display.showTranslation,
                     onChange = viewModel::setShowTranslation,
                 )
+                HorizontalDivider()
+                DisplayToggleRow(
+                    label = "Family mode (children): Essential duas, larger text, no source footers",
+                    checked = state.familyMode,
+                    onChange = viewModel::setFamilyMode,
+                )
             }
         }
 
