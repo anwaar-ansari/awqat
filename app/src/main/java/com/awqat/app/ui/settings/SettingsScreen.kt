@@ -58,8 +58,8 @@ import java.time.Clock
 @Composable
 fun SettingsScreen(
     container: AppContainer,
-    onOpenSources: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenSources: () -> Unit = {},
 ) {
     val viewModel: SettingsViewModel = viewModel(
         factory = viewModelFactory {

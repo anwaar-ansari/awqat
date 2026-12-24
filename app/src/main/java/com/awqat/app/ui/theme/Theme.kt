@@ -34,6 +34,13 @@ private val LightColors = lightColorScheme(
     surfaceTint = Terracotta,
     inverseSurface = Ink,
     inverseOnSurface = Paper,
+    surfaceDim = Color(0xFFE9DDC9),
+    surfaceBright = Color(0xFFFFFCF5),
+    surfaceContainerLowest = Color(0xFFFFFEFA),
+    surfaceContainerLow = Color(0xFFFBF4E8),
+    surfaceContainer = Color(0xFFF8F0E1),
+    surfaceContainerHigh = Color(0xFFF4EAD9),
+    surfaceContainerHighest = Color(0xFFEFE4D1),
 )
 
 private val DarkColors = darkColorScheme(
@@ -60,6 +67,13 @@ private val DarkColors = darkColorScheme(
     surfaceTint = Color(0xFFE7A77D),
     inverseSurface = Cream,
     inverseOnSurface = NightInk,
+    surfaceDim = Color(0xFF130C02),
+    surfaceBright = Color(0xFF33291A),
+    surfaceContainerLowest = Color(0xFF0E0902),
+    surfaceContainerLow = Color(0xFF1A1208),
+    surfaceContainer = Color(0xFF1F1609),
+    surfaceContainerHigh = Color(0xFF261C0F),
+    surfaceContainerHighest = Color(0xFF2E2213),
 )
 
 val AwqatShapes = Shapes(

@@ -16,6 +16,16 @@ import kotlinx.coroutines.launch
 class ReminderRescheduleReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        // Only react to the system broadcasts we registered for (an explicit
+        // action check avoids handling spoofed or unrelated intents).
+        val action = intent.action
+        if (action != Intent.ACTION_BOOT_COMPLETED &&
+            action != Intent.ACTION_TIME_CHANGED &&
+            action != Intent.ACTION_TIMEZONE_CHANGED &&
+            action != Intent.ACTION_MY_PACKAGE_REPLACED
+        ) {
+            return
+        }
         val app = context.applicationContext as? AwqatApplication ?: return
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {

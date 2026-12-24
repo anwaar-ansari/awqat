@@ -60,6 +60,27 @@ class SearchTextTest {
     }
 
     @Test
+    fun `run-together latin queries match hyphenated or spaced transliteration`() {
+        // Data-driven: the bundled waking dua transliteration is "Al-ḥamdu li-llāhi ...".
+        val entry = entries.first { it.transliteration.startsWith("Al-") }
+        assertTrue(SearchText.matches(entry, "alhamdu"))
+        assertTrue(SearchText.matches(entry, "al-hamdu"))
+        assertTrue(SearchText.matches(entry, "alhamdulillah"))
+        // Generic: join the first two words of any multi-word transliteration
+        // into one run-together query (dropping spaces/hyphens) and expect a match.
+        val spaced = entries.first { it.transliteration.split(' ').size >= 4 }
+        val firstTwoWords = spaced.transliteration.split(' ').take(2).joinToString(" ")
+        val runTogetherQuery = Normalizer.normalize(firstTwoWords, Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+            .filter { it.isLetterOrDigit() }
+        assertTrue(runTogetherQuery.length >= 5)
+        assertTrue(
+            "run-together query '$runTogetherQuery' should match '${spaced.transliteration.take(30)}'",
+            SearchText.matches(spaced, runTogetherQuery),
+        )
+    }
+
+    @Test
     fun `empty query never matches and unrelated text is rejected`() {
         val entry = entries.first()
         assertFalse(SearchText.matches(entry, ""))

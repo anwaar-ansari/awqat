@@ -17,6 +17,8 @@ data class CardAudioState(
     val positionMs: Int = 0,
     val durationMs: Int = 0,
     val error: String? = null,
+    /** True once the current recording reached its natural end. */
+    val completed: Boolean = false,
 )
 
 fun audioStateFor(entry: AwqatEntry, state: AudioState): CardAudioState {
@@ -31,5 +33,6 @@ fun audioStateFor(entry: AwqatEntry, state: AudioState): CardAudioState {
         positionMs = if (active) state.positionMs else 0,
         durationMs = if (active) state.durationMs else 0,
         error = if (active) state.error else null,
+        completed = active && state.completed && !state.isPlaying,
     )
 }

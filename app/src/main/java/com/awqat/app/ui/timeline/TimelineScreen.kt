@@ -105,6 +105,7 @@ import java.time.Clock
 @Composable
 fun TimelineScreen(
     container: AppContainer,
+    modifier: Modifier = Modifier,
     onOpenSettings: () -> Unit = {},
     onOpenTasbih: () -> Unit = {},
     onOpenRoutines: () -> Unit = {},
@@ -114,7 +115,6 @@ fun TimelineScreen(
     onOpenCommute: () -> Unit = {},
     onOpenHandsFree: () -> Unit = {},
     onOpenMasjid: () -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     val viewModel: TimelineViewModel = viewModel(
         factory = viewModelFactory {
@@ -150,7 +150,7 @@ fun TimelineScreen(
         Column(Modifier.fillMaxSize()) {
             TimelineHeader(state, onOpenTasbih, onOpenRoutines)
             if (!state.hasLocation) {
-                ChooseCityCard(onOpenSettings)
+                if (!state.loading) ChooseCityCard(onOpenSettings)
             } else {
                 if (state.familyMode) {
                     FamilyModeNote()
@@ -336,12 +336,12 @@ private fun TimelineHeader(
         dark = dark,
         modifier = Modifier
             .fillMaxWidth()
-            .height(290.dp),
+            .height(216.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 22.dp, end = 18.dp, top = 12.dp, bottom = 20.dp),
+                .padding(start = 22.dp, end = 18.dp, top = 10.dp, bottom = 14.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -386,8 +386,8 @@ private fun TimelineHeader(
                 state.currentWindowLabel,
                 color = text,
                 style = MaterialTheme.typography.displaySmall.copy(
-                    fontSize = 47.sp,
-                    lineHeight = 49.sp,
+                    fontSize = 42.sp,
+                    lineHeight = 44.sp,
                     letterSpacing = (-0.4).sp,
                 ),
                 maxLines = 2,
@@ -445,7 +445,7 @@ private fun ModeRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SingleChoiceSegmentedButtonRow {
@@ -498,7 +498,7 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AwqatWindow) -> Un
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.padding(vertical = 8.dp),
+        modifier = Modifier.padding(vertical = 4.dp),
     ) {
         items(state.chips, key = { it.window.id }) { chip ->
             val selected = chip.window == state.selectedWindow
@@ -510,7 +510,7 @@ private fun WindowChipsRow(state: TimelineUiState, onSelect: (AwqatWindow) -> Un
                 border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (chip.isCurrent && !selected) {

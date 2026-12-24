@@ -9,7 +9,10 @@ import java.text.Normalizer
  *    variants, ى -> ي and ة -> ه so a plain keyboard query matches the
  *    fully vocalised Uthmani-style text;
  *  - Latin: lowercases and drops accents (ḥ -> h, ā -> a, ...) so
- *    "alhamdu" matches "Al-ḥamdu".
+ *    "alhamdu" matches "Al-ḥamdu";
+ *  - Compact comparison ignores spaces, hyphens and punctuation, so
+ *    "alhamdu" also matches "Al-ḥamdu", and "subhanallah" matches
+ *    "Subḥāna llāhi..." as people naturally type it.
  */
 object SearchText {
 
@@ -35,13 +38,29 @@ object SearchText {
         return folded.replace(WHITESPACE, " ").trim()
     }
 
+    /** Letters and digits only — blind to spaces, hyphens and punctuation. */
+    fun compact(normalized: String): String = buildString(normalized.length) {
+        for (ch in normalized) {
+            if (ch.isLetterOrDigit()) append(ch)
+        }
+    }
+
     fun matches(entry: AwqatEntry, query: String): Boolean {
         val q = normalize(query)
         if (q.isEmpty()) return false
-        return normalize(entry.translation).contains(q) ||
-            normalize(entry.transliteration).contains(q) ||
-            normalize(entry.arabic).contains(q) ||
-            normalize(entry.category).contains(q) ||
-            normalize(entry.source).contains(q)
+        val compactQuery = compact(q)
+        val useCompact = compactQuery.length >= 3
+        return fieldsOf(entry).any { field ->
+            val normalized = normalize(field)
+            normalized.contains(q) || (useCompact && compact(normalized).contains(compactQuery))
+        }
     }
+
+    private fun fieldsOf(entry: AwqatEntry): List<String> = listOf(
+        entry.translation,
+        entry.transliteration,
+        entry.arabic,
+        entry.category,
+        entry.source,
+    )
 }

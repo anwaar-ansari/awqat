@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -87,10 +88,17 @@ fun AwqatApp(container: AppContainer) {
                 AwqatNavBar(
                     currentRoute = currentRoute,
                     onSelect = { route ->
+                        val isHome = route == "timeline"
                         navController.navigate(route) {
-                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            // Never save/restore the home tab's stack: otherwise a
+                            // screen opened from the home button (e.g. Settings) would
+                            // be restored when tapping the Timeline tab again.
+                            popUpTo(navController.graph.startDestinationId) {
+                                saveState = !isHome
+                                inclusive = false
+                            }
                             launchSingleTop = true
-                            restoreState = true
+                            restoreState = !isHome
                         }
                     },
                 )
@@ -244,6 +252,7 @@ private fun AwqatNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.background)
+            .navigationBarsPadding()
             .padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 10.dp),
     ) {
         Surface(

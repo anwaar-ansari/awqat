@@ -36,8 +36,8 @@ import com.awqat.app.core.model.SourceStatus
 @Composable
 fun SourcesScreen(
     container: AppContainer,
-    onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     val viewModel: SourcesViewModel = viewModel(
         factory = viewModelFactory {

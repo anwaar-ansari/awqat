@@ -42,7 +42,7 @@ data class TimelineUiState(
     val hasLocation: Boolean = false,
     val locationLabel: String? = null,
     val currentWindow: AwqatWindow? = null,
-    val currentWindowLabel: String = "Choose a city to begin",
+    val currentWindowLabel: String = "",
     val currentWindowTimeLabel: String = "",
     val selectedWindow: AwqatWindow? = null,
     val selectedWindowLabel: String = "",

@@ -37,21 +37,23 @@ fun FavouritesContent(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     if (state.entries.isEmpty()) {
-        Card(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+        Column(modifier) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
             ) {
-                Text("No favourites yet", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "Tap the heart on any dua in the timeline, search or a dua's page and it will wait for you here.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text("No favourites yet", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Tap the heart on any dua in the timeline, search or a dua's page and it will wait for you here.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     } else {

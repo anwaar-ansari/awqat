@@ -113,16 +113,21 @@ fun SituationalScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 state.sections.forEach { section ->
-                    item(key = "header-${section.title}") {
-                        Column(Modifier.padding(top = 8.dp)) {
-                            Text(section.title, style = MaterialTheme.typography.titleMedium)
-                            section.note?.let { note ->
-                                Text(
-                                    note,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 2.dp),
-                                )
+                    val repeatsPageTitle = state.sections.size == 1 &&
+                        section.title.equals(state.title, ignoreCase = true) &&
+                        section.note == null
+                    if (!repeatsPageTitle) {
+                        item(key = "header-${section.title}") {
+                            Column(Modifier.padding(top = 8.dp)) {
+                                Text(section.title, style = MaterialTheme.typography.titleMedium)
+                                section.note?.let { note ->
+                                    Text(
+                                        note,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(top = 2.dp),
+                                    )
+                                }
                             }
                         }
                     }
